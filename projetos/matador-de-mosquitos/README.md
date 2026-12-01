@@ -1,49 +1,49 @@
 # Matador de mosquitos
 
-Armadilha eletromecânica de baixo custo projetada para ambientes internos (como salas da Ufes): utiliza seis LEDs ultravioleta para atrair os insetos, uma ventoinha (*cooler* 12 V) montada para gerar fluxo de sucção para baixo e um compartimento inferior com tela mosqueteira para retenção.
+Construa uma armadilha eletromecânica de baixo custo usando **6 LEDs ultravioleta** para atrair mosquitos, uma **ventoinha (*cooler*) de 12 V** para gerar sucção para baixo e uma câmara inferior com tela mosqueteira para retenção dos insetos. Não usa microcontrolador nem programação.
 
-| Campo | Estado |
+| Informação | Detalhe |
 | --- | --- |
-| Documentação | Em elaboração; revisão pendente |
-| Validação técnica | Não verificado |
-| Responsável atual | A definir pelo EletroPET |
-| Preparação documental | 01/12/2026 |
-| Plataforma | Circuito CC 12 V (sem microcontrolador) |
+| Plataforma | Circuito CC 12 V (sem microcontrolador / sem software) |
+| Nível sugerido | Iniciante (corte de recipiente plástico, solda simples e ligação em 12 V) |
+| Demonstração em vídeo | [YouTube — Matador de Mosquitos em funcionamento](https://www.youtube.com/watch?v=ppOH6jXPSS0) |
+| Tutorial original | [Instructables — Matador De Mosquitos](https://www.instructables.com/Matador-De-Mosquitos/) |
+| Estado neste acervo | Em elaboração; revisão pendente · Validação técnica: Não verificado |
 
-## Navegação
+## O que você vai precisar
 
-- [Materiais](materiais.csv)
-- [Montagem e segurança elétrica](docs/montagem.md)
-- [Plano e registro de testes](docs/testes.md)
-- [Inventário de arquivos e pendências](docs/inventario.md)
-- [Créditos e fontes](CREDITOS.md)
+- **6× LEDs ultravioleta** (5 mm) + **6× Resistores de 470 Ω** (1/4 W ou 1/2 W — um por LED)
+- **1× Cooler de computador 12 V**
+- **1× Fonte de alimentação 12 V CC** (>= 1 A) + **1× Chave gangorra** (liga/desliga)
+- **1× Pote cilíndrico fosco** (diâmetro interno igual ou maior que a diagonal do cooler), **1× pote menor** (ex.: iogurte) para fixar os LEDs, **tela mosqueteira**, fios, arame/abraçadeiras e fita isolante ou *silver tape*
 
-## Software e configuração
+Veja a lista estruturada em [materiais.csv](materiais.csv).
 
-**Não aplicável.** Este projeto é puramente eletromecânico (alimentação 12 V CC, chave liga/desliga, ventoinha e conjunto de LEDs UV com resistores), não contendo microcontrolador, firmware ou aplicação auxiliar.
+## Passo a passo para replicar
 
-## Funcionamento identificado
+1. **Separe os componentes e recipientes:** confira todos os materiais e a especificação dos resistores individuais em [materiais.csv](materiais.csv).
+2. **Monte o corpo mecânico e o circuito 12 V:** corte o pote fosco, posicione o cooler soprando **para baixo**, solde os 6 LEDs UV com resistores de 470 Ω e ligue à fonte 12 V pela chave seguindo [docs/montagem.md](docs/montagem.md).
+3. **Software e configuração:** **não aplicável** — o projeto é puramente elétrico/mecânico (sem microcontrolador ou firmware).
+4. **Teste na bancada:** confira polaridade, sentido do fluxo de ar e aquecimento dos resistores usando [docs/testes.md](docs/testes.md).
 
-Pela leitura do tutorial [Matador De Mosquitos](https://www.instructables.com/Matador-De-Mosquitos/):
+## Como usar
 
-1. O recipiente cilíndrico fosco é cortado a um terço da base (de cabeça para baixo) e recebe a ventoinha de 12 V fixada internamente com fluxo de ar apontado para baixo.
-2. Seis LEDs ultravioleta são montados de forma distribuída em um suporte circular superior (no tutorial, um pote de iogurte reutilizado) com resistores de 470 Ω.
-3. Os ramos dos LEDs e a ventoinha são ligados em paralelo através de uma chave gangorra à fonte de 12 V.
-4. Na parte inferior com tampa, uma abertura coberta com tela mosqueteira retém os insetos sugados pelo fluxo de ar.
+1. Posicione a armadilha em um ponto estratégico do ambiente interno, de preferência em local com pouca luz concorrente à noite.
+2. Acione a chave gangorra para ligar os LEDs UV e o cooler.
+3. Para esvaziar ou limpar a câmara inferior, desligue a chave, retire a tampa inferior com tela mosqueteira e descarte os insetos capturados.
 
-Não houve montagem nem ensaio físico nesta etapa.
+## Dicas e pontos de atenção
 
-## Limitações e pendências conhecidas
+- **Use 1 resistor de 470 Ω por LED (em 12 V):** nunca ligue vários LEDs em paralelo dividindo um único resistor. Um resistor de 470 Ω por LED garante cerca de `18,5 mA` em 12 V (`~0,16 W`), evitando sobrecarga.
+- **Pote fosco funciona melhor:** se o recipiente for transparente, a luz UV vaza para os lados errados; um pote fosco concentra a atração perto da entrada de sucção do cooler.
+- **Proteja as mãos:** caso a ventoinha fique acessível por cima ou pelos lados, instale uma grade simples de proteção.
 
-- **Ausência de esquema elétrico formal:** o tutorial descreve a ligação em texto e fotos, sem esquemático vetorial. Em especial, é necessário deixar explícito que cada LED UV em 12 V deve possuir resistor individual (não compartilhar um único resistor entre múltiplos LEDs em paralelo).
-- **Segurança mecânica e óptica:** as pás da ventoinha não possuem grade de proteção no arranjo básico e LEDs UV não devem ser observados diretamente a curta distância.
-- **Eficácia dependente do ambiente:** o tutorial observa a necessidade de múltiplas unidades em pontos estratégicos e não apresenta medição quantitativa controlada.
+## Referências e transparência
 
-## Pendências prioritárias
+- [Inventário de fotos e pendências](docs/inventario.md)
+- [Créditos, fontes e situação de licenças](CREDITOS.md)
 
-- [ ] Elaborar esquema elétrico simples (`.png`/`.svg`) confirmando 1 resistor de 470 Ω por LED em 12 V.
-- [ ] Conferir corrente total da ventoinha + 6 LEDs frente à capacidade da fonte de 12 V e da chave gangorra.
-- [ ] Prever grade ou anteparo mecânico na ventoinha e isolamento adequado das emendas/soldas.
-- [ ] Executar e registrar os testes em [testes](docs/testes.md).
+> [!NOTE]
+> Validação técnica atual: **Não verificado** neste repositório até o registro dos ensaios na bancada em [docs/testes.md](docs/testes.md).
 
 [Voltar ao catálogo](../../README.md)
