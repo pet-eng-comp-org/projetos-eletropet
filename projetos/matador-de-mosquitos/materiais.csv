@@ -1,0 +1,10 @@
+item,quantidade,unidade,especificacao,observacoes
+LED ultravioleta,6,unidade,LED UV 5 mm (tipicamente ~3.2 V a 3.4 V / 20 mA),Quantidade de 6 LEDs informada no passo de montagem do tutorial
+Resistor 470 Ohm,6,unidade,470 Ohm 1/4 W (ou 1/2 W),Usar 1 resistor em série por LED na alimentação de 12 V (confirmar na revisão)
+Cooler de computador,1,unidade,Ventoinha CC 12 V (tamanho compatível com o diâmetro do recipiente),Informado no tutorial; verificar corrente nominal (tipicamente 100 mA a 300 mA)
+Fonte de alimentação 12 V,1,unidade,Fonte CC 12 V estabilizada (>= 1 A),Informado no tutorial; verificar polaridade antes de ligar
+Chave gangorra,1,unidade,Interruptor liga/desliga compatível com 12 V CC,Citada no passo de montagem (ausente na lista resumida inicial do tutorial)
+Recipiente cilíndrico fosco,1,unidade,Pote plástico opaco com raio >= diagonal da ventoinha,Estrutura principal e câmara inferior de retenção
+Pote pequeno / suporte superior,1,unidade,Pote plástico pequeno (ex. iogurte) ou disco para fixar os 6 LEDs,Suporte para distribuição uniforme dos LEDs UV
+Tela mosqueteira,1,recorte,Tela fina para a tampa inferior,Permite saída do fluxo de ar retendo os insetos
+Fios e material de fixação,,conjunto,Fios elétricos / fita isolante / silver tape / arame ou abraçadeiras,Para vedação lateral da ventoinha e ligação elétrica
