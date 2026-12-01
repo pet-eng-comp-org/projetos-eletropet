@@ -1,14 +1,15 @@
 # Sensor de ré
 
-Monte um simulador de sensor de estacionamento automotivo com **Arduino Uno**, sensor ultrassônico **HC-SR04**, **display LCD 16×2**, **4 LEDs indicadores** por faixa de distância e um **buzzer piezoelétrico** que varia o tom conforme o obstáculo se aproxima.
+Monte um simulador de sensor de estacionamento automotivo desenvolvido pelo **EletroPET** com **Arduino Uno**, sensor ultrassônico **HC-SR04**, **display LCD 16×2**, **4 LEDs indicadores** por faixa de distância e um **buzzer piezoelétrico** que varia o tom conforme o obstáculo se aproxima.
 
 | Informação | Detalhe |
 | --- | --- |
 | Plataforma | Arduino Uno |
 | Nível sugerido | Iniciante (HC-SR04, LCD 16×2 e LEDs) |
 | Simulação interativa | [Projeto no Tinkercad](https://www.tinkercad.com/things/aId6H0RIsX6) |
-| Código original | [BellaGratts/SensorDeRe](https://github.com/BellaGratts/SensorDeRe) |
-| Tutorial original | [Instructables — Sensor De Ré](https://www.instructables.com/Sensor-De-R%C3%A9/) |
+| Firmware neste repositório | [firmware/SensorPET/SensorPET.ino](firmware/SensorPET/SensorPET.ino) |
+| Esquemático neste repositório | [hardware/esquemas/Esquematico_SensorPET.jpg](hardware/esquemas/Esquematico_SensorPET.jpg) |
+| Tutorial no Instructables | [Instructables — Sensor De Ré](https://www.instructables.com/Sensor-De-R%C3%A9/) |
 | Estado neste acervo | Em elaboração; revisão pendente · Validação técnica: Não verificado |
 
 ## O que você vai precisar
@@ -25,8 +26,8 @@ Veja a lista completa com observações em [materiais.csv](materiais.csv).
 ## Passo a passo para replicar
 
 1. **Separe os componentes:** confira todos os itens e resistores em [materiais.csv](materiais.csv).
-2. **Monte o circuito na protoboard:** conecte o LCD 16×2 (`D2`–`D7`), HC-SR04 (`D8`/`D9`), buzzer (`D10`) e os 4 LEDs (`A0`–`A3`) seguindo a tabela completa de pinos em [docs/montagem.md](docs/montagem.md).
-3. **Ajuste e grave `Código_SensorPET.ino`:** baixe o código no repositório original, confira a dica importante sobre o buzzer (`tone`) e grave no Arduino Uno seguindo [docs/software.md](docs/software.md).
+2. **Monte o circuito na protoboard:** conecte o LCD 16×2 (`D2`–`D7`), HC-SR04 (`D8`/`D9`), buzzer (`D10`) e os 4 LEDs (`A0`–`A3`) seguindo o esquemático e a tabela completa de pinos em [docs/montagem.md](docs/montagem.md).
+3. **Ajuste e grave `SensorPET.ino`:** abra [firmware/SensorPET/SensorPET.ino](firmware/SensorPET/SensorPET.ino), confira a dica importante sobre o buzzer (`tone`) e grave no Arduino Uno seguindo [docs/software.md](docs/software.md).
 4. **Teste as faixas de distância na bancada:** aproxime um objeto de 100 cm até 10 cm e valide cada LED, o LCD e o buzzer em [docs/testes.md](docs/testes.md).
 
 ## Como funciona na prática
@@ -42,7 +43,7 @@ O sensor ultrassônico mede a distância em centímetros e atualiza o display LC
 ## Dicas e pontos de atenção antes de montar
 
 > [!TIP]
-> **Buzzer mudo no arquivo original do GitHub:** na linha 45 de `Código_SensorPET.ino`, a chamada `//tone(buz,re,500);` está **comentada** (`//`). Se você quiser que o buzzer apite ao se aproximar de 100 cm, basta remover as barras `//` dessa linha antes de compilar!
+> **Buzzer mudo no arquivo original:** na linha 45 de [firmware/SensorPET/SensorPET.ino](firmware/SensorPET/SensorPET.ino), a chamada `//tone(buz,re,500);` está **comentada** (`//`). Se você quiser que o buzzer apite ao se aproximar de 100 cm, basta remover as barras `//` dessa linha antes de compilar!
 
 - **Cor do primeiro LED:** o texto do Instructables menciona "verde, amarelo, laranja e vermelho", mas o código real declara `LedAzul` (`A0`), `LedVerde` (`A1`), `LedAmarelo` (`A2`) e `LedVermelho` (`A3`).
 - **Simule antes de montar:** você pode testar e copiar a montagem virtual diretamente no [Tinkercad](https://www.tinkercad.com/things/aId6H0RIsX6).
