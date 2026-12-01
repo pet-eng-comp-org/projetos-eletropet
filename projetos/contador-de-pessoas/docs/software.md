@@ -6,7 +6,7 @@ Este projeto tem **três partes de software** já consolidadas neste repositóri
 
 - **Para o servidor web (seu computador ou servidor local):**
   - [Node.js](https://nodejs.org/) e `npm`
-  - Dependências declaradas em [package.json](../software/websocket_web_page/package.json): `express` (`^4.17.1`), `ws` (`^7.4.1`) e `nodemon` (`^2.0.6`).
+  - Dependências declaradas em [package.json](../software/websocket_web_page/package.json): `express` (`^4.21.2`) e `ws` (`^8.18.0`).
 - **Para o NodeMCU (Arduino IDE ou Arduino CLI):**
   - Pacote de placa **ESP8266** (selecione **NodeMCU 1.0 (ESP-12E Module)**)
   - Bibliotecas Arduino:
@@ -37,9 +37,9 @@ Os arquivos deste projeto estão em:
 2. O arquivo [public/index.js](../software/websocket_web_page/public/index.js) já foi adaptado para conectar automaticamente ao mesmo host e porta em que a página for aberta (`window.location.host`).
 3. Inicie o servidor:
    ```bash
-   node index.js
+   npm start
    ```
-   O terminal deve exibir `listening on port 4000`. Abra `http://localhost:4000` no navegador para confirmar que a página **Sala PET** carrega. Descubra também o IP local desse computador na rede Wi-Fi (ex.: com `ip a` ou `ipconfig`).
+   (Ou `node index.js`.) O terminal deve exibir `listening on port 4000`. Abra `http://localhost:4000` no navegador para confirmar que a página **Sala PET** carrega. Descubra também o IP local desse computador na rede Wi-Fi (ex.: com `ip a` ou `ipconfig`).
 
 ## 4. Passo B — Configurar e gravar o firmware no NodeMCU
 
@@ -70,4 +70,3 @@ Abra [firmware/websocket_nodemcu/websocket_nodemcu.ino](../firmware/websocket_no
 
 - **Espere alguns segundos na obstrução dos sensores:** na função `contaPessoas()`, existe um `while (1)` aguardando a conclusão da passagem. Se você bloquear os dois sensores juntos por muito tempo sem soltar, o watchdog (WDT) do ESP8266 pode reiniciar a placa. Adicionar `yield();` dentro do `while (1)` resolve esse risco.
 - **Conexão WebSocket caindo:** no código original, `webSocket.loop()` só é chamado quando há mudança de dados; mover `webSocket.loop()` para rodar livremente no `loop()` mantém o *handshake* e o *heartbeat* do WebSocket muito mais estáveis.
-- **Limpeza de conexões no servidor:** em `index.js`, o `setInterval` dentro de `wss.on('connection')` não é encerrado quando o navegador fecha a aba; adicionar `ws.on('close', () => clearInterval(timer))` evita acúmulo de memória em uso prolongado.

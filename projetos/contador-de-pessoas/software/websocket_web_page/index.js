@@ -1,37 +1,37 @@
-// server.js
 const express = require('express');
-const app = express();
-const server = require('http').createServer(app)
-const { send } = require('process');
-const WebSocket = require('ws')
-var port = process.env.PORT || 4000;
+const http = require('http');
+const WebSocket = require('ws');
 
-const wss = new WebSocket.Server({ server })
+const app = express();
+const server = http.createServer(app);
+const port = process.env.PORT || 4000;
+
+const wss = new WebSocket.Server({ server });
 
 app.use(express.static('public'));
 
-
-let dados = "0,0,Segunda - 00:00,0"
+let dados = '0,0,Segunda - 00:00,0';
 
 wss.on('connection', ws => {
-    console.log('Nova conexão')
-    ws.send(dados);
+  console.log('Nova conexão');
+  ws.send(dados);
 
-    ws.on('message', message => {
-        dados = message
-    })
+  ws.on('message', message => {
+    dados = message.toString();
+  });
 
-    // every 100ms examine the socket and send more data
-    // only if all the existing data was sent out
-    setInterval(() => {
-        if (ws.bufferedAmount == 0) {
-        ws.send(dados);
-        }
-    }, 100);
+  // A cada 100 ms verifica o socket e reenvia os dados se o buffer estiver livre
+  const timer = setInterval(() => {
+    if (ws.readyState === WebSocket.OPEN && ws.bufferedAmount === 0) {
+      ws.send(dados);
+    }
+  }, 100);
 
-})
+  ws.on('close', () => {
+    clearInterval(timer);
+  });
+});
 
-server.listen(port, function () {
-    console.log('listening on port 4000')
-})
-  
+server.listen(port, () => {
+  console.log(`listening on port ${port}`);
+});
