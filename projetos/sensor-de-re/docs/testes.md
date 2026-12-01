@@ -1,20 +1,23 @@
-# Plano e registro de testes — Sensor de ré
+# Roteiro e registro de testes — Sensor de ré
 
-Estado inicial: **não executado**. A simulação no Tinkercad ou demonstração original não substituem testes atuais.
+Depois de montar na protoboard e gravar o Arduino Uno, use os testes abaixo para conferir display, LEDs e buzzer.
 
-## Ambiente a registrar
+> [!NOTE]
+> Estado atual no acervo: **não executado / pendente**. Preencha os resultados obtidos na sua bancada.
+
+## Ambiente do teste (preencha ao executar)
 
 - Data, responsável e revisor: pendentes.
-- Revisão do firmware e decisão sobre `tone(buz, re, 500)`: pendentes.
-- Placa, montagem e versão da Arduino IDE/CLI e `LiquidCrystal`: pendentes.
+- Revisão do firmware (com ou sem `tone` reativado) e montagem: pendentes.
+- Versão da Arduino IDE/CLI e biblioteca `LiquidCrystal`: pendentes.
 
-| ID | Procedimento | Resultado esperado | Resultado observado | Estado | Evidência |
+| ID | O que testar | Resultado esperado | Resultado observado | Estado | Evidência |
 | --- | --- | --- | --- | --- | --- |
-| T01 | Compilar `Código_SensorPET.ino` para Arduino Uno | Compilação concluída sem erros | Não executado | Pendente | — |
-| T02 | Energizar circuito e ajustar contraste no potenciômetro do LCD | Display 16×2 exibe leitura legível com `"Cm"` | Não executado | Pendente | — |
-| T03 | Posicionar obstáculo plano em `85 cm`, `60 cm`, `35 cm` e `15 cm` | Acendem respectivamente Azul (`A0`), Verde (`A1`), Amarelo (`A2`) e Vermelho (`A3`) | Não executado | Pendente | — |
-| T04 | Posicionar obstáculo acima de `100 cm` | Todos os 4 LEDs apagam e `noTone(buz)` mantém buzzer em silêncio | Não executado | Pendente | — |
-| T05 | Reduzir distância de `105 cm` para `9 cm` observando o LCD | Verificar presença de caracteres residuais na tela por ausência de limpeza | Não executado | Pendente | — |
-| T06 | Validar comportamento sonoro do buzzer (com revisão da linha `tone`) | Frequência aumenta progressivamente conforme o objeto se aproxima abaixo de 100 cm | Não executado | Pendente | — |
+| T01 | Compilar e gravar `Código_SensorPET.ino` no Arduino Uno | Upload concluído sem erros | Não executado | Pendente | — |
+| T02 | Ajustar potenciômetro de contraste do LCD 16×2 | Distância em `Cm` exibida com nitidez na primeira linha | Não executado | Pendente | — |
+| T03 | Posicionar anteparo plano a `85 cm`, `60 cm`, `35 cm` e `15 cm` do HC-SR04 | Acendem respectivamente Azul (`A0`), Verde (`A1`), Amarelo (`A2`) e Vermelho (`A3`) | Não executado | Pendente | — |
+| T04 | Apontar o sensor para área livre (`> 100 cm`) | Todos os LEDs apagam e o buzzer silencia (`noTone`) | Não executado | Pendente | — |
+| T05 | Aproximar o anteparo de `105 cm` até `9 cm` | Conferir no LCD se sobram caracteres antigos à direita de `"Cm"` | Não executado | Pendente | — |
+| T06 | Testar som com `tone(buz, re, 500)` ativado | Frequência do buzzer fica mais aguda à medida que o objeto se aproxima | Não executado | Pendente | — |
 
-Atualizar o README e o catálogo apenas após registrar evidências nesta tabela.
+Atualize o `README.md` e o catálogo principal apenas após registrar as evidências nesta tabela.

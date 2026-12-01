@@ -1,39 +1,51 @@
-# Software — Sensor de ré
+# Software e configuração — Sensor de ré
 
-## Fonte consultada
+Este guia mostra como baixar, ajustar (inclusive reativando o buzzer, se desejar) e gravar `Código_SensorPET.ino` no **Arduino Uno**.
 
-- [`Código_SensorPET.ino`](https://github.com/BellaGratts/SensorDeRe/blob/main/Código_SensorPET.ino) em [`BellaGratts/SensorDeRe`](https://github.com/BellaGratts/SensorDeRe) (commit `3fbbb2fd422f0fab76652ea0a870857b2aa22971`, blob SHA `d4b431e2947fbee61d09805f718ce77673bcb474`).
+## 1. O que você precisa instalar
 
-O código não foi incorporado para `firmware/` nesta etapa.
+- **Arduino IDE** (ou Arduino CLI) com suporte à placa **Arduino Uno**.
+- **Biblioteca:** `LiquidCrystal.h` (já vem instalada nativamente com a Arduino IDE).
 
-## Dependências identificadas
+## 2. Como obter o código
 
-| Biblioteca | Finalidade | Versão validada |
-| --- | --- | --- |
-| `LiquidCrystal.h` | Controle do display LCD 16×2 em modo 4 bits | Biblioteca padrão da Arduino IDE (versão do core AVR pendente) |
+1. Baixe [`Código_SensorPET.ino`](https://github.com/BellaGratts/SensorDeRe/blob/main/Código_SensorPET.ino) no repositório [`BellaGratts/SensorDeRe`](https://github.com/BellaGratts/SensorDeRe).
+2. Ao salvar no seu computador, coloque em uma pasta com o mesmo nome do arquivo `.ino` (dica: evite acentos no nome da pasta/arquivo se alguma versão da Arduino IDE reclamar, por exemplo `SensorPET/SensorPET.ino`).
 
-## Parâmetros e lógica identificados
+## 3. Ajuste recomendado antes de gravar (reativar o buzzer)
 
-- **Serial:** `9600` baud (inicializada em `setup()`, sem impressões no `loop()`).
-- **Leitura ultrassônica:** gera pulso `HIGH` por `10` ms em `gatilho` (pino `9`), lê duração em `echo` (pino `8`) com `pulseIn(echo, HIGH)` e calcula `cm = tempo / 29.4 / 2`.
-- **Faixas de acionamento dos LEDs (`ligarLED(int cm)`):**
-  - `75..100` cm: LED Azul (`A0`)
-  - `50..74` cm: LED Verde (`A1`)
-  - `25..49` cm: LED Amarelo (`A2`)
-  - `0..24` cm: LED Vermelho (`A3`)
-  - Fora da faixa `0..100` cm: todos apagados
-- **Buzzer:** quando `cm < 100`, calcula `re = (cm - 100) * -25` (variando de `0` Hz em 100 cm até `2500` Hz em 0 cm), mas a chamada `//tone(buz,re,500);` está comentada no arquivo original; quando `cm >= 100`, chama `noTone(buz)`.
-- **Display LCD:** escreve na coluna `5`, linha `0` o valor `float cm` seguido de `"Cm"`.
+No arquivo original do GitHub, a linha `45` que faz o buzzer apitar está comentada:
 
-## Observações de manutenção para futura importação
+```cpp
+if(cm<100){
+  re=cm-100;
+  re=re*-25;
+  //tone(buz,re,500);
+  delay(75);
+}
+```
 
-1. Avaliar com a comissão se a linha `//tone(buz,re,500);` deve ser reativada na futura cópia mantida pelo EletroPET.
-2. Ajustar o pulso de disparo do HC-SR04 para `delayMicroseconds(10)` (padrão do datasheet) e adicionar timeout em `pulseIn`.
-3. Formatar a linha do LCD (limpeza de caracteres residuais) para evitar dígitos sobrando quando a distância diminui.
-4. Usar nome de pasta/arquivo compatível com as regras do sketch Arduino e sem acentuação caso seja migrado para `firmware/sensor_de_re/sensor_de_re.ino`.
+Se quiser o alerta sonoro funcionando, **remova o `//`** para ficar assim:
 
-## Roteiro de preparação — ainda não executado
+```cpp
+tone(buz, re, 500);
+```
 
-1. Definir licença e política de manutenção em relação a `BellaGratts/SensorDeRe`.
-2. Instalar Arduino IDE/CLI e registrar a versão do core `arduino:avr` e da biblioteca `LiquidCrystal`.
-3. Compilar para Arduino Uno (`arduino:avr:uno`), gravar e executar [testes](testes.md).
+## 4. Como compilar e gravar
+
+1. Conecte o Arduino Uno na porta USB.
+2. Em **Ferramentas → Placa**, selecione **Arduino Uno** e escolha a porta serial.
+3. Clique em **Carregar (Upload)**.
+4. Após gravar, gire o potenciômetro do LCD até os caracteres `"XX.XXCm"` aparecerem com nitidez na primeira linha.
+
+## 5. Como o código funciona
+
+- A cada ciclo do `loop()`, envia um pulso em `gatilho` (`D9`), mede o tempo de retorno em `echo` (`D8`) com `pulseIn(echo, HIGH)` e converte para centímetros: `cm = tempo / 29.4 / 2`.
+- Chama `ligarLED(cm)` para acender o LED correspondente à faixa (`75–100`, `50–74`, `25–49`, `0–24` cm) e apagar os demais.
+- Quando `cm < 100`, calcula a frequência `re = (cm - 100) * -25` (tom fica mais agudo quanto menor a distância, chegando a `2500` Hz perto de `0` cm); acima de `100` cm, chama `noTone(buz)`.
+
+## 6. Melhorias fáceis para suas próximas versões
+
+- **Limpar dígitos antigos no LCD:** como o código imprime direto com `lcd.setCursor(5, 0); lcd.print(cm); lcd.print("Cm");`, quando a distância cai de `100.00Cm` para `9.00Cm` pode sobrar um `"m"` antigo à direita. Imprimir `"   "` logo após `"Cm"` resolve o problema sem causar piscamento.
+- **Pulso padrão do HC-SR04:** trocar `delay(10)` no pino `gatilho` por `delayMicroseconds(10)` segue o datasheet do HC-SR04 e deixa a leitura mais rápida.
+- **Timeout no `pulseIn`:** usar `pulseIn(echo, HIGH, 30000)` evita esperar 1 segundo inteiro caso não haja obstáculo na frente do sensor.
