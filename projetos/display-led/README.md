@@ -6,7 +6,7 @@ Projeto de sinalização para a sala do PET: uma matriz de LEDs apresenta mensag
 | --- | --- |
 | Documentação | Piloto documentado; revisão pendente |
 | Validação técnica | Não verificado |
-| Responsável atual | A definir pelo EletroPet |
+| Responsável atual | A definir pelo EletroPET |
 | Preparação documental | 09/11/2026 |
 | Fontes locais de firmware/CAD | Ainda não importadas |
 

@@ -20,7 +20,7 @@ Todo README de projeto deve apresentar objetivo, estado, materiais, instruções
 | Testado em hardware | Além da configuração, montagem usada, casos de teste e resultados |
 | Não aplicável | Justificativa para uma verificação específica, como compilação sem firmware |
 
-Uma demonstração publicada pelo autor não equivale a teste atual do EletroPet. Manter estados de cada subsistema quando necessário. Ao mudar código ou circuito, reavaliar se a evidência anterior ainda é válida.
+Uma demonstração publicada pelo autor não equivale a teste atual do EletroPET. Manter estados de cada subsistema quando necessário. Ao mudar código ou circuito, reavaliar se a evidência anterior ainda é válida.
 
 ## Arquivos
 

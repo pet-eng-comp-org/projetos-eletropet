@@ -8,7 +8,7 @@ O tutorial do display LED declara [CC BY 4.0](https://creativecommons.org/licens
 
 | Material | Situação nesta entrega | Ação futura |
 | --- | --- | --- |
-| Documentação nova e modelos | Produzidos para revisão do EletroPet | Definir licença e responsáveis |
+| Documentação nova e modelos | Produzidos para revisão do EletroPET | Definir licença e responsáveis |
 | Texto original do display | Referenciado e resumido; não copiado integralmente | Preservar atribuição e indicação de adaptações |
 | Firmware e bibliotecas do display | Apenas referenciados | Conferir licenças e origem antes de incorporar |
 | Arquivos CAD e fotos | Apenas referenciados | Conferir licença e autoria por arquivo |

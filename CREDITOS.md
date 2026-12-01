@@ -1,7 +1,7 @@
 # Créditos do acervo
 
-- Organização proposta: **EletroPet**, conforme identificação fornecida pela comissão.
-- Origem dos tutoriais: perfil **Pet EngComp**, associado ao PET Engenharia de Computação da UFES.
+- Organização proposta: **EletroPET**, conforme identificação fornecida pela comissão.
+- Origem dos tutoriais: perfil **Pet EngComp**, associado ao PET Engenharia de Computação da Ufes.
 - Fonte: [catálogo no Instructables](https://www.instructables.com/member/Pet%20EngComp/instructables/).
 - Documentação inicial: estruturada com apoio de IA em 09/11/2026, para revisão pela comissão.
 - Revisores e responsáveis atuais: a definir pela comissão.

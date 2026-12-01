@@ -1,6 +1,6 @@
-# Projetos EletroPet
+# Projetos EletroPET
 
-Acervo de projetos organizado pelo **EletroPet**, comissão do PET Engenharia de Computação responsável por esses projetos.
+Acervo de projetos organizado pelo **EletroPET**, comissão do PET Engenharia de Computação da Ufes (Programa de Educação Tutorial) responsável pelos projetos de eletrônica, automação e IoT.
 
 Este pacote entrega a primeira etapa de organização: catálogo, padrão de documentação, modelos de contribuição e documentação inicial do projeto piloto Display LED. Preparado em **9 de novembro de 2026** para revisão interna e publicado em **1 de dezembro de 2026** em [pet-eng-comp-org/projetos-eletropet](https://github.com/pet-eng-comp-org/projetos-eletropet).
 
@@ -48,6 +48,6 @@ O piloto contém documentação baseada no tutorial e na leitura do código orig
 
 ## Fontes e direitos
 
-Acervo original: [PET EngComp no Instructables](https://www.instructables.com/member/Pet%20EngComp/instructables/).
+Acervo original: [Pet EngComp no Instructables](https://www.instructables.com/member/Pet%20EngComp/instructables/).
 
 Consulte [créditos](CREDITOS.md), [fontes](docs/fontes.md) e [política de licenças](LICENSES/README.md). Este pacote não atribui uma licença global aos materiais de terceiros.

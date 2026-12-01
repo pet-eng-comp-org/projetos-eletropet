@@ -1,6 +1,6 @@
 # SemáforoPet
 
-Ficha de catálogo do acervo EletroPet.
+Ficha de catálogo do acervo EletroPET.
 
 | Campo | Estado |
 | --- | --- |

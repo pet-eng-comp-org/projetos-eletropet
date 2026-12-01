@@ -1,6 +1,6 @@
 # Alimentador automático com ATtiny85
 
-Ficha de catálogo do acervo EletroPet.
+Ficha de catálogo do acervo EletroPET.
 
 | Campo | Estado |
 | --- | --- |

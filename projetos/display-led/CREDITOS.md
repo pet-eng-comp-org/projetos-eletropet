@@ -1,7 +1,7 @@
 # Créditos e proveniência — Display LED
 
-- Publicação original: **Pet EngComp**, PET Engenharia de Computação da UFES.
-- Organização desta documentação: EletroPet, com apoio de IA; revisão humana pendente.
+- Publicação original: **Pet EngComp**, PET Engenharia de Computação da Ufes.
+- Organização desta documentação: EletroPET, com apoio de IA; revisão humana pendente.
 - Autores individuais e equipe/ano: a confirmar pela comissão.
 - Repositório referenciado pelo tutorial: `joanavloureiro/Display_LED_matriz`. A titularidade da conta não foi usada para inferir autoria exclusiva.
 

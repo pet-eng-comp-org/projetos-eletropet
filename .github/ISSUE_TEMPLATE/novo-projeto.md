@@ -1,6 +1,6 @@
 ---
 name: Novo projeto ou migração
-about: Propor a inclusão de um projeto no acervo EletroPet
+about: Propor a inclusão de um projeto no acervo EletroPET
 title: "[Projeto] "
 ---
 

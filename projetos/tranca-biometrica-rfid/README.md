@@ -1,6 +1,6 @@
 # Tranca elétrica com biometria e RFID
 
-Ficha de catálogo do acervo EletroPet.
+Ficha de catálogo do acervo EletroPET.
 
 | Campo | Estado |
 | --- | --- |
