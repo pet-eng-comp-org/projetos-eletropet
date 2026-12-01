@@ -1,0 +1,8 @@
+item,quantidade,unidade,especificacao,observacoes
+NodeMCU,1,placa,ESP8266 (ESP-12),Informado nos tutoriais PT e EN; confirmar revisão exata da placa
+Sensor de temperatura e umidade,1,módulo,DHT11,Informado nos tutoriais PT e EN; confirmar se é módulo de 3 pinos (com pull-up) ou componente de 4 pinos
+Sensor de obstáculo reflexivo infravermelho,2,módulo,IR reflexivo com saída digital,Informado nos tutoriais PT e EN; confirmar modelo (ex. FC-51 / TCRT5000) e tensão de operação
+Alimentação,1,conjunto,Fonte 5 V via USB ou regulada conforme PCB,Complemento necessário não detalhado na lista resumida do tutorial; confirmar em ContadorDePessoas.fzz e sensorpessoas.brd
+Protoboard e jumpers,,conjunto,Para montagem de teste,Referenciado no passo de hardware dos tutoriais
+Placa de circuito impresso,1,unidade,Conforme sensorpessoas.brd,Opcional após validação em protoboard; desenho não auditado nesta etapa
+Suporte ou caixa para sensores,,conjunto,Para alinhamento dos dois sensores IR na porta,Complemento mecânico necessário para detecção sequencial de entrada e saída
