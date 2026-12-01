@@ -1,50 +1,57 @@
 # Display LED matriz 8×32 com NodeMCU
 
-Projeto de sinalização para a sala do PET: uma matriz de LEDs apresenta mensagens selecionadas por uma página web na rede local. O tutorial original utiliza NodeMCU ESP8266 e matriz MAX7219.
+Monte um painel luminoso de LEDs 8×32 controlado pelo celular ou computador na mesma rede Wi-Fi. Desenvolvido para a porta da sala do PET Engenharia de Computação da Ufes, o projeto usa um **NodeMCU ESP8266** para hospedar uma página web protegida por senha e exibir mensagens deslizantes em uma matriz **MAX7219**.
 
-| Campo | Estado |
+| Informação | Detalhe |
 | --- | --- |
-| Documentação | Piloto documentado; revisão pendente |
-| Validação técnica | Não verificado |
-| Responsável atual | A definir pelo EletroPET |
-| Preparação documental | 09/11/2026 |
-| Fontes locais de firmware/CAD | Ainda não importadas |
+| Plataforma | NodeMCU ESP8266 (ESP-12) |
+| Nível sugerido | Intermediário (Wi-Fi + SPI + bibliotecas ZIP) |
+| Demonstração em vídeo | [YouTube — Display LED em funcionamento](https://www.youtube.com/watch?v=5f4u0qrlE7Y) |
+| Código original | [joanavloureiro/Display_LED_matriz](https://github.com/joanavloureiro/Display_LED_matriz) |
+| Tutorial original | [Instructables (PT)](https://www.instructables.com/Display-LED-Matriz-8x32-Com-NodeMCU/) · [Instructables (EN)](https://www.instructables.com/8x32-LED-Matrix-Display-With-NODEMCU/) |
+| Estado neste acervo | Piloto documentado; revisão pendente · Validação técnica: Não verificado |
 
-## Navegação
+## O que você vai precisar
 
-- [Materiais](materiais.csv)
-- [Montagem e conferências pendentes](docs/montagem.md)
-- [Software, dependências e configuração](docs/software.md)
-- [Plano e registro de testes](docs/testes.md)
-- [Inventário de arquivos e pendências](docs/inventario.md)
-- [Créditos e fontes](CREDITOS.md)
+- **1× Módulo matriz de LEDs 8×32 com controlador MAX7219** (4 módulos 8×8 encadeados)
+- **1× Placa NodeMCU ESP8266 (ESP-12)**
+- **1× Chave seletora de 2 posições (3 pinos)**
+- Protoboard, jumpers, cabo micro-USB / fonte 5 V e, opcionalmente, placa PCB
 
-## Funcionamento identificado
+Confira a lista estruturada com especificações e observações em [materiais.csv](materiais.csv).
 
-A leitura do sketch original mostra quatro módulos de matriz, controle de seleção em D8 e atualização periódica do texto. Após conectar ao Wi-Fi, o programa inicia o display, mostra uma mensagem inicial e disponibiliza uma página HTTP com autenticação. Os botões selecionam mensagens predefinidas ou limpam o display.
+## Passo a passo para replicar
 
-Não houve compilação nem teste em hardware. Esta descrição registra o comportamento previsto pelo fonte consultado; as conexões completas e as versões compatíveis ainda precisam ser confirmadas.
+1. **Separe os componentes:** garanta uma fonte 5 V estável e confira todos os itens em [materiais.csv](materiais.csv).
+2. **Monte o circuito na protoboard:** ligue a matriz MAX7219 ao NodeMCU (pino `CS` em `D8` / GPIO15 e barramento SPI) seguindo o guia e os cuidados elétricos em [docs/montagem.md](docs/montagem.md).
+3. **Instale as bibliotecas e configure o código:** baixe `DISPLAY_PET.ino` e os dois pacotes ZIP de bibliotecas, ajuste seu Wi-Fi e sua senha de acesso web e grave na placa conforme [docs/software.md](docs/software.md).
+4. **Teste passo a passo:** confirme o IP no Monitor Serial (`115200` baud), faça login no navegador e valide todas as mensagens usando [docs/testes.md](docs/testes.md).
 
-## Como avançar para a reprodução
+## Como usar no dia a dia
 
-1. Recuperar os materiais relacionados no inventário, registrando revisão, origem e licença.
-2. Conferir a alimentação e os sinais de dados/clock no esquema e na biblioteca antes de montar.
-3. Preparar o ambiente seguindo o roteiro de software, preenchendo as versões ainda desconhecidas.
-4. Executar os casos de teste e registrar resultados.
+1. Ao ligar o circuito, a matriz exibe `"Ligado"` enquanto o NodeMCU se conecta ao Wi-Fi.
+2. Abra o Monitor Serial a `115200` baud para descobrir o endereço IP local obtido pela placa.
+3. No navegador de um celular ou computador conectado à **mesma rede Wi-Fi**, acesse `http://<IP_DO_NODEMCU>/`.
+4. Informe o usuário e a senha configurados no sketch para abrir o painel **DISPLAY PET** e clique em um dos botões:
+   - **BEM VINDO AO PET** (`/3`)
+   - **EM REUNIAO** (`/0`)
+   - **EM ALMOCO** (`/1`)
+   - **SALA VAZIA** (`/2`)
+   - **LIMPAR DISPLAY** (`/4`)
+   - **Sair** (`/logout`)
 
-## Limitações identificadas por leitura
+## Dicas e pontos de atenção
 
-- O sketch aguarda a conexão Wi-Fi em um laço antes de iniciar o display; o comportamento sem rede precisa ser verificado.
-- O serviço usa HTTP na porta 80. A autenticação existente não fornece criptografia de transporte; a documentação atual se limita ao uso em rede local.
-- Dependências e core não têm versões validadas nesta entrega.
-- Os fontes e anexos ainda estão nas referências externas; este pacote documental não é um projeto compilável.
+- **Conexão Wi-Fi obrigatória no boot:** no código original, o NodeMCU fica aguardando o Wi-Fi conectar antes de iniciar o display (`display.begin()`). Se a rede estiver fora do ar, o painel não exibirá a mensagem inicial.
+- **Uso apenas em rede local:** o servidor web roda em HTTP simples (porta `80`) com autenticação básica sem criptografia TLS; não exponha diretamente na internet e use senhas próprias na configuração.
+- **Conferência antes de montar:** os arquivos Fritzing/EAGLE (`displayPET.fzz`, `DisplayPET.brd`) estão anexados no tutorial do Instructables e ainda não foram importados para este repositório — confira os pinos físicos de alimentação e da chave no arquivo `.fzz` antes da montagem definitiva.
 
-## Pendências prioritárias
+## Referências e transparência
 
-- [ ] Confirmar licenças e incorporar os arquivos necessários.
-- [ ] Verificar esquema e alimentação; completar pinagem e lista de materiais.
-- [ ] Registrar versões e verificar compilação.
-- [ ] Testar mensagens, autenticação, reinicialização e ausência de Wi-Fi.
-- [ ] Registrar revisor e responsável pela manutenção.
+- [Inventário completo de arquivos e anexos](docs/inventario.md)
+- [Créditos, fontes e situação de licenças](CREDITOS.md)
+
+> [!NOTE]
+> Este projeto atua como piloto documental do repositório. Compilação com core atual e ensaios físicos em bancada ainda estão marcados como **Não verificado** até o registro de testes pela equipe.
 
 [Voltar ao catálogo](../../README.md)
