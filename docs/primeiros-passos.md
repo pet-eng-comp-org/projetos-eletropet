@@ -1,14 +1,20 @@
 # Primeiros passos
 
-Este guia serve tanto para **quem quer montar um projeto do repositório** quanto para **quem quer escrever um novo tutorial** para o EletroPET.
+Este guia serve tanto para **quem quer montar um projeto do repositório** quanto para **quem quer validar um protótipo ou escrever um novo tutorial** para o EletroPET.
 
 ## Para replicar um projeto
 
-1. Escolha um projeto no [catálogo principal](../README.md) e leia o `README.md` da pasta correspondente.
+1. Escolha um projeto no [catálogo principal](../README.md) (se estiver começando, siga a trilha sugerida para iniciantes) e leia o `README.md` da pasta correspondente.
 2. Separe todos os componentes, cabos e fonte de alimentação listados em `materiais.csv`.
-3. Siga as ligações e alertas elétricos em `docs/montagem.md` **antes de ligar a alimentação** (atenção especial a módulos de 3,3 V como ESP8266 e MFRC522).
-4. Baixe o código na origem indicada em `docs/software.md`, substitua os placeholders de Wi-Fi/chaves em ambiente local e grave no microcontrolador.
+3. Siga os diagramas, tabelas de pinos e alertas elétricos em `docs/montagem.md` **antes de ligar a alimentação** (atenção especial a módulos de 3,3 V como ESP8266 e MFRC522).
+4. Abra o código já consolidado em `firmware/` ou `software/` deste repositório seguindo `docs/software.md`, substitua os placeholders de Wi-Fi/chaves apenas no ambiente local e grave no microcontrolador *(observação: `genius-arduino` e `alimentador-automatico` ainda aguardam recuperação do código-fonte)*.
 5. Valide cada etapa seguindo `docs/testes.md`. Se encontrar um erro ou melhorar algo, abra uma issue ou pull request!
+
+## Para validar um projeto na bancada e enviar fotos
+
+1. Monte o circuito seguindo `docs/montagem.md` e execute cada item de verificação de `docs/testes.md`.
+2. Tire uma foto nítida da montagem (e, se possível, do protótipo funcionando) evitando mostrar senhas Wi-Fi, rótulos com dados pessoais ou telas sensíveis.
+3. Registre o ambiente usado (placa, versão da IDE/core, fonte) em `docs/testes.md` ou abra uma issue usando o modelo [Registro de teste em bancada](../.github/ISSUE_TEMPLATE/validacao-bancada.md).
 
 ## Para criar um novo tutorial
 
