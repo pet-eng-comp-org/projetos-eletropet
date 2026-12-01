@@ -2,22 +2,22 @@
 
 Acervo de projetos organizado pelo **EletroPET**, comissão do PET Engenharia de Computação da Ufes (Programa de Educação Tutorial) responsável pelos projetos de eletrônica, automação e IoT.
 
-Este pacote entrega a primeira etapa de organização: catálogo, padrão de documentação, modelos de contribuição e documentação inicial do projeto piloto Display LED. Preparado em **9 de novembro de 2026** para revisão interna e publicado em **1 de dezembro de 2026** em [pet-eng-comp-org/projetos-eletropet](https://github.com/pet-eng-comp-org/projetos-eletropet).
+Estrutura inicial preparada em **9 de novembro de 2026**, publicada em **1 de dezembro de 2026** em [pet-eng-comp-org/projetos-eletropet](https://github.com/pet-eng-comp-org/projetos-eletropet) e ampliada em **1 de dezembro de 2026** com a documentação estruturada dos dez projetos do catálogo a partir das 15 publicações originais no Instructables e dos repositórios externos acessíveis.
 
 ## Catálogo
 
 | Projeto | Área | Documentação | Validação técnica |
 | --- | --- | --- | --- |
-| [Arcade de jogos antigos](projetos/arcade/README.md) | Raspberry Pi e montagem | Catalogado; migração pendente | Não verificado |
-| [Jogo Genius com Arduino](projetos/genius-arduino/README.md) | Jogos e eletrônica | Catalogado; migração pendente | Não verificado |
-| [Sensor de ré](projetos/sensor-de-re/README.md) | Sensoriamento | Catalogado; migração pendente | Não verificado |
-| [Matador de mosquitos](projetos/matador-de-mosquitos/README.md) | Eletrônica e montagem | Catalogado; migração pendente | Não verificado |
-| [Contador de pessoas](projetos/contador-de-pessoas/README.md) | IoT e aplicação web | Catalogado; migração pendente | Não verificado |
-| [SemáforoPet](projetos/semaforo-pet/README.md) | A confirmar na revisão | Catalogado; migração pendente | Não verificado |
+| [Arcade de jogos antigos](projetos/arcade/README.md) | Raspberry Pi e montagem | Em elaboração; revisão pendente | Não verificado |
+| [Jogo Genius com Arduino](projetos/genius-arduino/README.md) | Jogos e eletrônica | Em elaboração; revisão pendente | Não verificado |
+| [Sensor de ré](projetos/sensor-de-re/README.md) | Sensoriamento | Em elaboração; revisão pendente | Não verificado |
+| [Matador de mosquitos](projetos/matador-de-mosquitos/README.md) | Eletrônica e montagem | Em elaboração; revisão pendente | Não verificado |
+| [Contador de pessoas](projetos/contador-de-pessoas/README.md) | IoT e aplicação web | Em elaboração; revisão pendente | Não verificado |
+| [SemáforoPet](projetos/semaforo-pet/README.md) | Eletrônica e controle com Arduino | Em elaboração; revisão pendente | Não verificado |
 | [Display LED matriz 8×32](projetos/display-led/README.md) | IoT e sinalização | Piloto documentado; revisão pendente | Não verificado |
-| [Detector de gás e temperatura](projetos/detector-de-gas/README.md) | IoT e sensoriamento | Catalogado; migração pendente | Não verificado |
-| [Alimentador automático com ATtiny85](projetos/alimentador-automatico/README.md) | Automação | Catalogado; migração pendente | Não verificado |
-| [Tranca elétrica com biometria e RFID](projetos/tranca-biometrica-rfid/README.md) | Controle de acesso | Catalogado; migração pendente | Não verificado |
+| [Detector de gás e temperatura](projetos/detector-de-gas/README.md) | IoT e sensoriamento | Em elaboração; revisão pendente | Não verificado |
+| [Alimentador automático com ATtiny85](projetos/alimentador-automatico/README.md) | Automação | Em elaboração; revisão pendente | Não verificado |
+| [Tranca elétrica com biometria e RFID](projetos/tranca-biometrica-rfid/README.md) | Controle de acesso | Em elaboração; revisão pendente | Não verificado |
 
 Os 15 tutoriais do perfil foram agrupados em dez projetos. Contador de pessoas, display LED, detector de gás, alimentador e tranca têm publicações em português e inglês. As traduções devem compartilhar os mesmos arquivos técnicos.
 
@@ -44,7 +44,7 @@ Cada pasta pode conter README.md, CREDITOS.md, materiais.csv, firmware/, softwar
 
 ## Escopo desta entrega
 
-O piloto contém documentação baseada no tutorial e na leitura do código original. Não inclui cópia do firmware, bibliotecas, fotos ou arquivos CAD. Os demais projetos têm fichas de catálogo, sem alegação de migração concluída. Não houve compilação nem teste físico. Pendências estão registradas por projeto.
+Os dez projetos possuem documentação estruturada (`README.md`, `CREDITOS.md`, `materiais.csv`, `docs/montagem.md`, `docs/software.md` quando aplicável, `docs/testes.md` e `docs/inventario.md`) baseada na leitura direta das 15 publicações no Instructables e dos 7 repositórios externos acessíveis no GitHub. Não inclui cópia de firmwares, bibliotecas `.zip` de terceiros, fotos ou arquivos CAD, uma vez que pendem confirmação de licenças, recuperação de dois repositórios em HTTP 404 (`jogo_genius` e `AtTiny85_Relogio`), descarga autenticada de anexos do Instructables e decisão da comissão sobre consolidação. Não houve compilação nem teste físico em hardware.
 
 ## Fontes e direitos
 

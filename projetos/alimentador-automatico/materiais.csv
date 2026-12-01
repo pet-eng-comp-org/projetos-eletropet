@@ -1,0 +1,10 @@
+item,quantidade,unidade,especificacao,observacoes
+Microcontrolador ATtiny85,1,CI,ATtiny85 (DIP-8 ou placa compatível - confirmar no esquema),Informado nos tutoriais PT e EN; requer programador ISP (ex. Arduino como ISP)
+Display OLED 0.96 polegadas,1,módulo,OLED 0.96 pol. (provável SSD1306 I2C - confirmar em relogio.sch),Informado nos tutoriais PT e EN
+Pilha botão CR2032 e suporte,1,conjunto,Bateria 3 V CR2032 com soquete,Modelo CR2032 especificado no tutorial EN
+Push button,2,unidade,Chave tátil momentânea,Informado nos tutoriais PT e EN para ajuste de horário
+Placa de fenolite / PCB,1,unidade,Placa padrão/fenolite ou PCB conforme relogio.brd,Informada no tutorial PT
+Relé e etapa de acionamento,1,conjunto,Módulo relé ou relé + transistor/diodo flyback (a confirmar em relogio.sch),Citado no Passo 4 do tutorial EN; omitido na lista resumida de componentes
+Motor vibracall / dispensador,1,unidade,Motor vibracall e mecanismo alimentador (a confirmar),Citado no Passo 4 do tutorial EN; confirmar alimentação e consumo
+Componentes passivos e soquete DIP-8,,conjunto,Resistores pull-up / desacoplamento e soquete 8 pinos,A confirmar após abrir relogio.sch e RelogioATtiny85.fzz
+Programador ISP,1,unidade,Arduino Uno como ISP ou gravador USBasp (apenas para gravação),Ferramenta de gravação citada via tutorial externo

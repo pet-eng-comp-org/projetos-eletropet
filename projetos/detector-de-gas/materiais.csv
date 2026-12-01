@@ -1,0 +1,9 @@
+item,quantidade,unidade,especificacao,observacoes
+Módulo Wi-Fi ESP-01,1,unidade,ESP8266 ESP-01 (3.3 V),Informado nos tutoriais PT e EN; requer adaptador USB-Serial 3.3 V para gravação
+Sensor de gás,1,módulo,MQ-9 (saída digital DO utilizada),Informado nos tutoriais PT e EN; alimentado tipicamente em 5 V (~150 mA no aquecedor)
+Sensor de temperatura e umidade,1,módulo,DHT11,Informado nos tutoriais PT e EN; confirmar resistor pull-up se usado componente avulso
+Regulador de tensão,1,unidade,AMS1117 3.3 V (5 V para 3.3 V),Informado nos tutoriais PT e EN; conferir capacitores de desacoplamento e pacote no esquema
+Fonte de alimentação 5 V,1,unidade,Fonte CC 5 V estabilizada (>= 500 mA recomendado),Complemento necessário para alimentar o regulador AMS1117 e o aquecedor do módulo MQ-9
+Resistores / divisor de nível,,conjunto,Para adaptação 5 V->3.3 V e pull-ups de boot se aplicável,A confirmar em Detector_Vazamento_Gas.fzz e GASKicad/GAS.sch
+Protoboard / adaptador gravador ESP-01,,conjunto,Para testes e gravação de firmware,Necessário gravador USB-UART 3.3 V com botão/jumper de modo flash
+Placa de circuito impresso,1,unidade,Conforme detector.brd ou GASKicad/GAS.kicad_pcb,Opcional após testes em protoboard; desenho não auditado nesta etapa

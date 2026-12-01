@@ -1,0 +1,12 @@
+item,quantidade,unidade,especificacao,observacoes
+Arduino Nano,1,placa,Arduino Nano (ATmega328P - 5 V),Informado nos tutoriais PT e EN
+Sensor biométrico óptico,1,módulo,FPM10A (interface UART 57600 baud - memória até 128 digitais),Informado nos tutoriais PT e EN
+Leitor RFID,1,módulo,MFRC522 (13.56 MHz - interface SPI - alimentação 3.3 V),Informado nos tutoriais PT e EN; atenção à alimentação exclusiva de 3.3 V
+Display OLED,1,módulo,OLED 0.91 pol. 128x32 I2C (endereço 0x3C),Informado nos tutoriais PT e EN
+Fecho elétrico,1,unidade,Fecho elétrico HDL FEC-91 CA,Informado nos tutoriais PT e EN; requer alimentação externa compatível
+Módulo relé / driver,1,unidade,Módulo relé 5 V (ou estágio driver com isolamento/flyback),Confirmado pelo pino trancaRele (D7) no código; omitido na lista textual resumida
+LEDs indicadores,2,unidade,1 LED verde + 1 LED vermelho (5 mm),Informados nos tutoriais PT e EN
+Resistores limitadores,2,unidade,Resistores para os 2 LEDs (ex. 220 Ohm ou 330 Ohm 1/4 W),Complemento necessário não listado na seção resumida; confirmar em Esquematico_PET_Tranca.fzz
+Fontes de alimentação,,conjunto,Fonte para Arduino Nano/sensores + fonte dedicada para o fecho HDL,Confirmar tensão/corrente do fecho HDL FEC-91 CA e separação de terras/relé
+Caixa protetora 3D,1,unidade,Gabinete impresso em 3D (parceria citada FindesLab),Citada no Passo 8 do tutorial; arquivos STL/CAD não localizados nos repositórios auditados
+Protoboard PCB e jumpers,,conjunto,Para testes e montagem definitiva (placa EAGLE citada),Opcional PCB após validação em protoboard

@@ -1,0 +1,10 @@
+item,quantidade,unidade,especificacao,observacoes
+Arduino Uno,1,placa,Arduino Uno R3 (ATmega328P - 5 V),Informado no tutorial
+LEDs coloridos,4,unidade,5 mm (4 cores distintas),Informado no tutorial; atentar à polaridade
+Resistores de 330 Ohm,4,unidade,330 Ohm 1/4 W,Informado no tutorial (limitação de corrente dos 4 LEDs)
+Resistor de 1 kOhm,1,unidade,1 kOhm 1/4 W,Informado no tutorial; confirmar função no esquema (buzzer ou pull-up/pull-down)
+Botões táteis (pushbutton),6,unidade,Chave tátil momentânea,4 para cores do jogo + 2 para seleção de dificuldade
+Buzzer,1,unidade,Buzzer 5 V (ativo ou passivo - confirmar no código),Informado no tutorial para efeitos sonoros/músicas
+Protoboard e jumpers,,conjunto,Para montagem de teste,Recomendado no passo de hardware antes da PCB
+Placa de circuito impresso,1,unidade,Conforme Genius-PCB-SCHEMATIC-BREADBOARD.fzz,Opcional após validação em protoboard; desenho não aberto nesta etapa
+Alimentação 5 V,,unidade,Cabo USB ou fonte externa compatível com Arduino Uno,Complemento necessário não listado na seção resumida do tutorial

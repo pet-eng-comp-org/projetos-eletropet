@@ -1,0 +1,11 @@
+item,quantidade,unidade,especificacao,observacoes
+Arduino Uno,1,placa,Arduino Uno R3 (ATmega328P - 5 V),Omitido na lista textual resumida do tutorial; confirmado no código e esquemático
+Sensor ultrassônico,1,módulo,HC-SR04 (5 V),Informado no tutorial
+Display LCD,1,módulo,LCD 16x2 paralelo (controlador HD44780),Informado no tutorial; 6 pinos de sinal ligados diretamente ao Arduino
+Potenciômetro,1,unidade,1 kOhm (ou 10 kOhm) para ajuste de contraste do LCD,Informado como 1 kOhm no tutorial; confirmar ligação no pino V0 do LCD
+LEDs indicadores,4,unidade,5 mm (azul verde amarelo e vermelho no código),Tutorial lista laranja no texto mas o firmware usa LedAzul LedVerde LedAmarelo e LedVermelho
+Piezo buzzer,1,unidade,Buzzer piezoelétrico 5 V,Informado no tutorial; ligado ao pino 10
+Resistores de 330 Ohm,5,unidade,330 Ohm 1/4 W,Informado no tutorial (4 LEDs + 1 para o buzzer ou backlight - confirmar no esquema)
+Resistor de 220 Ohm,1,unidade,220 Ohm 1/4 W,Informado no tutorial (provavelmente backlight do LCD - confirmar em Esquematico_SensorPET.jpg)
+Protoboard e jumpers,,conjunto,Para montagem de teste,Necessário para interligação física
+Cabo USB / fonte 5 V,1,unidade,Cabo USB tipo B ou fonte 5 V para Arduino Uno,Complemento de alimentação
