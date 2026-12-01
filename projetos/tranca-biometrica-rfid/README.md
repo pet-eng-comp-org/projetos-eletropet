@@ -1,48 +1,55 @@
 # Tranca elétrica com biometria e RFID
 
-Sistema de controle de acesso para a sala do PET Engenharia de Computação da Ufes utilizando Arduino Nano, leitor biométrico óptico FPM10A, leitor RFID MFRC522 (13,56 MHz), display OLED 0,91" I2C, LEDs de status e acionamento de fecho elétrico HDL FEC-91 CA via relé, acondicionado em caixa impressa em 3D.
+Monte um sistema de controle de acesso com **Arduino Nano**, **leitor biométrico óptico FPM10A** e **leitor RFID MFRC522 (13,56 MHz)** para destravar um **fecho elétrico HDL FEC-91 CA** via relé — permitindo entrar por impressão digital, cartão/tag RFID ou celular com NFC, com mensagens em um **display OLED 0,91"**.
 
-| Campo | Estado |
+| Informação | Detalhe |
 | --- | --- |
-| Documentação | Em elaboração; revisão pendente |
-| Validação técnica | Não verificado |
-| Responsável atual | A definir pelo EletroPET |
-| Preparação documental | 01/12/2026 |
 | Plataforma | Arduino Nano (ATmega328P — 5 V) |
-| Fontes locais de firmware/CAD | Ainda não importadas |
+| Nível sugerido | Intermediário / Avançado (SPI 3,3 V + UART + I2C + fecho elétrico) |
+| Demonstração em vídeo | [YouTube — Tranca em funcionamento](https://youtu.be/R6g6OCcaGnA) |
+| Código original | [andreocunha/PET_Tranca_EngComp](https://github.com/andreocunha/PET_Tranca_EngComp) |
+| Esquemático original | [andreocunha/Esquematico_Tranca](https://github.com/andreocunha/Esquematico_Tranca) |
+| Tutorial original | [Instructables (PT)](https://www.instructables.com/Tranca-El%C3%A9trica-Com-Biometria-E-Leitor-RFID/) · [Instructables (EN)](https://www.instructables.com/Electric-Door-Lock-With-Fingerprint-Scanner-and-RF/) |
+| Estado neste acervo | Em elaboração; revisão pendente · Validação técnica: Não verificado |
 
-## Navegação
+## O que você vai precisar
 
-- [Materiais](materiais.csv)
-- [Montagem, pinagem e segurança elétrica](docs/montagem.md)
-- [Software, fluxos de cadastro e leitura](docs/software.md)
-- [Plano e registro de testes](docs/testes.md)
-- [Inventário de arquivos e pendências](docs/inventario.md)
-- [Créditos e fontes](CREDITOS.md)
+- **1× Arduino Nano** + cabo mini-USB / fonte para eletrônica
+- **1× Sensor biométrico óptico FPM10A** (memória interna para até 128 digitais)
+- **1× Leitor RFID MFRC522 (13,56 MHz)** + cartões/tags MIFARE
+- **1× Display OLED 0,91" 128×32 I2C** (endereço `0x3C`)
+- **1× Fecho elétrico HDL FEC-91 CA** + **1× Módulo relé 5 V** + fonte dedicada para o fecho
+- **1× LED verde + 1× LED vermelho** + **2× Resistores limitadores** (ex.: `220 Ω` a `330 Ω`)
+- Protoboard, jumpers e, opcionalmente, PCB + caixa impressa em 3D
 
-## Funcionamento identificado
+Veja a lista completa em [materiais.csv](materiais.csv).
 
-Pela leitura direta dos três sketches em [`andreocunha/PET_Tranca_EngComp`](https://github.com/andreocunha/PET_Tranca_EngComp) e dos tutoriais PT/EN:
+## Passo a passo para replicar
 
-1. **Separação em 3 sketches por limite de memória do Arduino Nano:**
-   - `Cadastro_Biometria`: menu via serial (`9600` baud) para cadastrar, remover e listar digitais na memória interna do módulo FPM10A (até 128 digitais).
-   - `Cadastro_RFID`: lê cartões/tags/NFC e imprime o identificador hexadecimal (`UID`) no monitor serial para inclusão manual no sketch principal.
-   - `Leitura_Cartao_e_Biometria`: programa principal de operação contínua que consulta o FPM10A e o MFRC522 em sequência, exibe feedback no display OLED 128×32 (`"AUTORIZADO!"`, `"NEGADO!"` ou saudação), aciona LEDs verde (`6`) ou vermelho (`5`) e pulsa o relé (`trancaRele`, pino `7`) em nível `HIGH` por `250` ms para destravar o fecho elétrico HDL FEC-91 CA.
+1. **Separe os componentes e a fonte do fecho:** confira todos os itens e atenções sobre o módulo relé em [materiais.csv](materiais.csv).
+2. **Monte o circuito na protoboard:** ligue o FPM10A (`D2`/`D3`), o MFRC522 (`D9`–`D13` em **3,3 V**!), o OLED (`A4`/`A5`), os LEDs (`D5`/`D6`) e o relé (`D7`) seguindo [docs/montagem.md](docs/montagem.md).
+3. **Execute os 3 programas na ordem certa:** como a memória do Arduino Nano é pequena, o cadastro e a leitura ficam em 3 sketches separados — siga a sequência (1. `Cadastro_Biometria` → 2. `Cadastro_RFID` → 3. `Leitura_Cartao_e_Biometria`) em [docs/software.md](docs/software.md).
+4. **Teste na bancada antes de instalar na porta:** valide o relé sem o fecho conectado, teste autorizados/negados e só depois acople o fecho HDL usando [docs/testes.md](docs/testes.md).
 
-Não houve compilação, gravação nem teste em hardware físico nesta etapa.
+## Como funciona na prática
 
-## Limitações e riscos identificados por leitura
+- **Por biometria:** ao encostar o dedo no FPM10A, o Arduino busca o `ID` na memória do sensor. Se encontrar, exibe o nome correspondente no OLED, acende o LED verde e pulsa o relé (`D7`) por `250` ms para destravar a porta. Se não reconhecer, exibe `"NEGADO!"` e acende o LED vermelho.
+- **Por RFID / NFC:** ao aproximar uma tag cadastrada no MFRC522, exibe `"AUTORIZADO!"`, acende o LED verde e aciona o relé por `250` ms. Tags não cadastradas mostram `"NEGADO!"`.
 
-- **Compatibilidade de tensão do leitor RFID MFRC522 (3,3 V vs. 5 V):** o MFRC522 opera exclusivamente com alimentação de **3,3 V** e seus pinos SPI não são especificados para 5 V pelo fabricante; a ligação direta ao Arduino Nano (5 V) requer verificação de conversor de nível ou divisores resistivos em `Esquematico_PET_Tranca.fzz`.
-- **Acionamento do fecho elétrico e estado seguro no boot:** o código não inicializa explicitamente `digitalWrite(trancaRele, LOW)` no `setup()`, e um módulo relé ativo em nível baixo (*active-low*) pode disparar o fecho elétrico durante a inicialização ou inversão lógica. Além disso, o fecho HDL FEC-91 CA é uma carga indutiva externa (tipicamente 12 V CA / fonte dedicada) que exige isolamento por relé/driver e plano de acesso mecânico por chave em caso de queda de energia.
-- **Lista hardcoded de UIDs e nomes pessoais:** o sketch original armazena UIDs RFID diretamente no código (`leituraRfid.ino`) e nomes de integrantes em `nomeDoUsuario.ino`; esses dados pessoais não foram reproduzidos aqui e devem ser substituídos por exemplos fictícios ou configuração local antes de eventual importação.
-- **Bibliotecas ZIP de terceiros:** `PET_Tranca_EngComp` inclui `Adafruit-Fingerprint-Sensor-Library-master.zip` e `MFRC522.zip` sem arquivo `LICENSE` na raiz do repositório.
+## Dicas e pontos de atenção críticos
 
-## Pendências prioritárias
+> [!WARNING]
+> **Leia antes de ligar qualquer fio:**
+> 1. **O leitor MFRC522 usa `3,3 V` — nunca ligue no `5V`!** Confira também em `Esquematico_PET_Tranca.fzz` como os sinais SPI (`D9`–`D13`) do Arduino Nano (5 V) são adaptados para o MFRC522.
+> 2. **Não ligue o fecho HDL direto no pino `D7`:** o fecho elétrico HDL FEC-91 CA precisa de fonte própria compatível e deve ser chaveado pelos contatos isolados do módulo relé.
+> 3. **Mantenha chave mecânica reserva:** caso falte energia elétrica na sala, tenha sempre abertura mecânica tradicional funcionando.
 
-- [ ] Confirmar licenças dos repositórios externos e das bibliotecas `.zip` antes de importar arquivos.
-- [ ] Inspecionar `Esquematico_PET_Tranca.fzz` e `Esquematico_PET_Tranca_bb.png` para validar alimentação 3,3 V do MFRC522, módulo relé e fonte externa do fecho HDL.
-- [ ] Anonimizar `nomeDoUsuario.ino` e parametrizar UIDs/configurações privadas caso o firmware seja consolidado neste acervo.
-- [ ] Verificar estado inicial de `trancaRele` no `setup()` e executar os testes em [testes](docs/testes.md).
+## Referências e transparência
+
+- [Inventário de arquivos, bibliotecas e pendências](docs/inventario.md)
+- [Créditos, fontes e situação de licenças](CREDITOS.md)
+
+> [!NOTE]
+> Validação técnica atual: **Não verificado** neste repositório até o registro dos ensaios na bancada em [docs/testes.md](docs/testes.md).
 
 [Voltar ao catálogo](../../README.md)
