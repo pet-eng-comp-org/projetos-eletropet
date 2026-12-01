@@ -1,6 +1,6 @@
 # Software e configuração — Detector de gás e temperatura
 
-Este guia orienta como preparar a Arduino IDE, configurar suas credenciais e o webhook de alerta, gravar `gas_alert.ino` no **ESP-01** e lidar com compatibilidades atuais.
+Este guia orienta como preparar a Arduino IDE, configurar suas credenciais e o webhook de alerta, e gravar o firmware local [gas_alert.ino](../firmware/gas_alert/gas_alert.ino) no **ESP-01**.
 
 ## 1. O que você precisa instalar
 
@@ -9,13 +9,19 @@ Este guia orienta como preparar a Arduino IDE, configurar suas credenciais e o w
    - `DHT sensor library` (`DHT.h`) — da Adafruit (requer `Adafruit Unified Sensor`)
    - `ESP8266WiFi.h` e `ESP8266HTTPClient.h` (já incluídas no pacote ESP8266)
 
-## 2. Como obter o código
+## 2. Como abrir o código
 
-Baixe `gas_alert.ino` no repositório [`andreocunha/Detector_Vazamento_Gas_ESP-01_IFTTT`](https://github.com/andreocunha/Detector_Vazamento_Gas_ESP-01_IFTTT) e salve dentro de uma pasta com o mesmo nome: `gas_alert/gas_alert.ino`.
+O sketch já está consolidado neste repositório:
+
+1. Clone o repositório oficial do EletroPET:
+   ```bash
+   git clone https://github.com/pet-eng-comp-org/projetos-eletropet.git
+   ```
+2. Abra o arquivo [firmware/gas_alert/gas_alert.ino](../firmware/gas_alert/gas_alert.ino) na Arduino IDE.
 
 ## 3. Configurando Wi-Fi e webhook antes de gravar
 
-No início de `gas_alert.ino`, preencha suas credenciais locais e a chave do serviço de notificação:
+No início de [gas_alert.ino](../firmware/gas_alert/gas_alert.ino), preencha suas credenciais locais e a chave do serviço de notificação (**não faça commit com seus segredos reais**):
 
 ```cpp
 char ssid[] = "SUA_REDE_WIFI";         // Nome da sua rede Wi-Fi
@@ -26,8 +32,14 @@ String event_name1 = "Alerta_Gas";     // Nome do evento para gás
 String event_name2 = "Alerta_Fogo";    // Nome do evento para alta temperatura
 ```
 
+### Como funcionava a integração com IFTTT Webhooks
+
+1. No IFTTT, o fluxo era criado com **If This → Webhooks (`Receive a web request`)** definindo os nomes de evento `Alerta_Gas` e `Alerta_Fogo`.
+2. Em **Then That → Notifications**, configurava-se a mensagem enviada ao aplicativo no celular.
+3. A chave secreta ficava disponível em **Webhooks → Documentation** e era copiada para a variável `key`.
+
 > [!NOTE]
-> **Sobre o IFTTT Webhooks:** no tutorial original (2020), o `README.md` do repositório mostra o passo a passo para criar uma *applet* **Webhooks → Notifications** gratuita no IFTTT. Atualmente, o uso de Webhooks no IFTTT requer plano pago; para replicar sem custo, você pode substituir as URLs em `sendAlarmGas()` e `sendAlarmFogo()` por outro serviço compatível (como ntfy.sh, bot do Telegram ou um servidor local na sua rede).
+> **Sobre o IFTTT Webhooks:** atualmente, o uso de Webhooks no IFTTT exige plano pago; para replicar gratuitamente hoje, você pode substituir as URLs em `sendAlarmGas()` e `sendAlarmFogo()` por outro serviço compatível (como ntfy.sh, bot do Telegram ou um servidor local na sua rede).
 
 ## 4. Como gravar no ESP-01
 
