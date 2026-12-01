@@ -1,16 +1,16 @@
-# Registro de testes
+# Roteiro e registro de testes — [Nome do projeto]
 
-Estado inicial: **não executado**. Planejar um teste não significa que ele passou.
+Use a tabela abaixo para validar sua montagem passo a passo na bancada. Estado inicial: **não executado** — registre os resultados reais obtidos após montar o circuito.
 
-## Ambiente
+## Ambiente do teste
 
 - Data e responsável: a preencher.
 - Revisão de firmware/software/hardware: a preencher.
-- Placa e alimentação: a preencher.
-- Ferramentas, core e versões de bibliotecas: a preencher.
+- Placa e alimentação utilizadas: a preencher.
+- Versão da IDE/CLI, core da placa e bibliotecas: a preencher.
 
-| Caso | Procedimento | Resultado esperado | Resultado observado | Estado | Evidência |
+| Caso | O que testar | Resultado esperado | Resultado observado | Estado | Evidência |
 | --- | --- | --- | --- | --- | --- |
-| [Identificador] | [Passos] | [Critério verificável] | Não executado | Pendente | — |
+| [T01] | [Descreva o passo a executar] | [O que deve acontecer na prática] | Não executado | Pendente | — |
 
-Estados: pendente, aprovado, reprovado ou não aplicável com justificativa. Anexar logs sem credenciais e fotos quando úteis. Atualizar o README e o catálogo somente após registrar a evidência.
+Estados válidos: `Pendente`, `Aprovado`, `Reprovado` ou `Não aplicável` (com justificativa). Anexe logs (sem senhas) e fotos quando útil e atualize o `README.md` somente após registrar evidências reais.

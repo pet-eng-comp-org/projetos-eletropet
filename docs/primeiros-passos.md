@@ -1,20 +1,20 @@
 # Primeiros passos
 
-## Para revisar esta entrega
+Este guia serve tanto para **quem quer montar um projeto do repositório** quanto para **quem quer escrever um novo tutorial** para o EletroPET.
 
-1. Abra o README principal e percorra os dez itens do catálogo.
-2. Leia o piloto `projetos/display-led/README.md` e suas pendências.
-3. Confira o padrão em `docs/padrao-documentacao.md`.
-4. Escolha um responsável e um revisor para cada projeto que será migrado.
+## Para replicar um projeto
 
-## Para começar uma documentação
+1. Escolha um projeto no [catálogo principal](../README.md) e leia o `README.md` da pasta correspondente.
+2. Separe todos os componentes, cabos e fonte de alimentação listados em `materiais.csv`.
+3. Siga as ligações e alertas elétricos em `docs/montagem.md` **antes de ligar a alimentação** (atenção especial a módulos de 3,3 V como ESP8266 e MFRC522).
+4. Baixe o código na origem indicada em `docs/software.md`, substitua os placeholders de Wi-Fi/chaves em ambiente local e grave no microcontrolador.
+5. Valide cada etapa seguindo `docs/testes.md`. Se encontrar um erro ou melhorar algo, abra uma issue ou pull request!
 
-Copie a pasta `templates/projeto/` para `projetos/<nome-do-projeto>/`. Preencha os campos entre colchetes. O modelo funciona nessa localização; revise os links se optar por outra estrutura.
+## Para criar um novo tutorial
 
-Mantenha os dados de componentes em `materiais.csv` e os detalhes de montagem e teste nos documentos correspondentes. Inclua o projeto no catálogo principal. Use “a confirmar” quando a informação não tiver sido obtida e explique como resolver a pendência.
-
-A pasta de um projeto não precisa conter código para ser útil: projetos de montagem podem conter apenas esquemas, materiais, medidas e instruções.
-
-## Para uma futura publicação
-
-A comissão deve primeiro revisar o pacote, definir o titular do repositório e decidir a licença da documentação nova. Depois poderá publicar a estrutura, mesmo que alguns projetos continuem catalogados com migração pendente. A publicação não torna os projetos automaticamente validados.
+1. Copie a pasta `templates/projeto/` para `projetos/<nome-do-projeto>/` (use letras minúsculas, sem acentos e com hífens).
+2. Preencha o `README.md`, `materiais.csv`, `docs/montagem.md`, `docs/software.md` (se houver código), `docs/testes.md` e `CREDITOS.md` em linguagem clara e passo a passo, removendo as instruções do modelo.
+3. Crie apenas as subpastas com conteúdo útil (`firmware/`, `software/`, `hardware/`, `imagens/`).
+4. Nunca publique senhas Wi-Fi, tokens ou dados pessoais no código ou nos prints.
+5. Registre apenas testes realmente executados na bancada; itens ainda não testados devem ficar como `Pendente`.
+6. Adicione o novo projeto na tabela do [README principal](../README.md) e peça a revisão de outro integrante pelo Pull Request.

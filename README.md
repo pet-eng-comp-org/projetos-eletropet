@@ -1,53 +1,63 @@
 # Projetos EletroPET
 
-Acervo de projetos organizado pelo **EletroPET**, comissão do PET Engenharia de Computação da Ufes (Programa de Educação Tutorial) responsável pelos projetos de eletrônica, automação e IoT.
+Bem-vindo ao acervo de tutoriais práticos do **EletroPET** — comissão de eletrônica, automação e IoT do **PET Engenharia de Computação da Ufes** (Programa de Educação Tutorial).
 
-Estrutura inicial preparada em **9 de novembro de 2026**, publicada em **1 de dezembro de 2026** em [pet-eng-comp-org/projetos-eletropet](https://github.com/pet-eng-comp-org/projetos-eletropet) e ampliada em **1 de dezembro de 2026** com a documentação estruturada dos dez projetos do catálogo a partir das 15 publicações originais no Instructables e dos repositórios externos acessíveis.
+Aqui você encontra guias passo a passo para montar, programar e testar nossos projetos com Arduino, ESP8266, ATtiny85 e Raspberry Pi, reunidos a partir dos tutoriais publicados no [perfil Pet EngComp no Instructables](https://www.instructables.com/member/Pet%20EngComp/instructables/) e dos repositórios de código associados.
 
-## Catálogo
+> [!NOTE]
+> **Transparência sobre os testes:** a documentação foi organizada e revisada a partir dos códigos-fonte e tutoriais originais para servir como guia de montagem. A validação física em bancada na etapa atual está em andamento (`Não verificado` por padrão até o registro de um novo teste em `docs/testes.md`). Confira os alertas elétricos de cada projeto antes de energizar seu circuito.
 
-| Projeto | Área | Documentação | Validação técnica |
-| --- | --- | --- | --- |
-| [Arcade de jogos antigos](projetos/arcade/README.md) | Raspberry Pi e montagem | Em elaboração; revisão pendente | Não verificado |
-| [Jogo Genius com Arduino](projetos/genius-arduino/README.md) | Jogos e eletrônica | Em elaboração; revisão pendente | Não verificado |
-| [Sensor de ré](projetos/sensor-de-re/README.md) | Sensoriamento | Em elaboração; revisão pendente | Não verificado |
-| [Matador de mosquitos](projetos/matador-de-mosquitos/README.md) | Eletrônica e montagem | Em elaboração; revisão pendente | Não verificado |
-| [Contador de pessoas](projetos/contador-de-pessoas/README.md) | IoT e aplicação web | Em elaboração; revisão pendente | Não verificado |
-| [SemáforoPet](projetos/semaforo-pet/README.md) | Eletrônica e controle com Arduino | Em elaboração; revisão pendente | Não verificado |
-| [Display LED matriz 8×32](projetos/display-led/README.md) | IoT e sinalização | Piloto documentado; revisão pendente | Não verificado |
-| [Detector de gás e temperatura](projetos/detector-de-gas/README.md) | IoT e sensoriamento | Em elaboração; revisão pendente | Não verificado |
-| [Alimentador automático com ATtiny85](projetos/alimentador-automatico/README.md) | Automação | Em elaboração; revisão pendente | Não verificado |
-| [Tranca elétrica com biometria e RFID](projetos/tranca-biometrica-rfid/README.md) | Controle de acesso | Em elaboração; revisão pendente | Não verificado |
+---
 
-Os 15 tutoriais do perfil foram agrupados em dez projetos. Contador de pessoas, display LED, detector de gás, alimentador e tranca têm publicações em português e inglês. As traduções devem compartilhar os mesmos arquivos técnicos.
+## Escolha um projeto para montar
 
-## Por onde começar
+| Projeto | O que você vai construir | Plataforma | Tutorial | Revisão |
+| --- | --- | --- | --- | --- |
+| [Display LED matriz 8×32](projetos/display-led/README.md) | Painel de mensagens controlável pelo navegador na rede Wi-Fi local | NodeMCU ESP8266 | [Abrir tutorial](projetos/display-led/README.md) | Piloto em revisão |
+| [Contador de pessoas](projetos/contador-de-pessoas/README.md) | Contador bidirecional com sensores IR, DHT11 e painel WebSocket | NodeMCU ESP8266 + Node.js | [Abrir tutorial](projetos/contador-de-pessoas/README.md) | Tutorial em revisão |
+| [Detector de gás e temperatura](projetos/detector-de-gas/README.md) | Monitor residencial com MQ-9, DHT11 e alertas via webhook (IFTTT) | ESP-01 (ESP8266) | [Abrir tutorial](projetos/detector-de-gas/README.md) | Tutorial em revisão |
+| [Arcade de jogos antigos](projetos/arcade/README.md) | Fliperama retrô de mesa com controles USB e sistema RetroPie | Raspberry Pi | [Abrir tutorial](projetos/arcade/README.md) | Tutorial em revisão |
+| [Matador de mosquitos](projetos/matador-de-mosquitos/README.md) | Armadilha eletromecânica com LEDs UV e ventoinha 12 V | Circuito 12 V (sem código) | [Abrir tutorial](projetos/matador-de-mosquitos/README.md) | Tutorial em revisão |
+| [Jogo Genius com Arduino](projetos/genius-arduino/README.md) | Jogo de memória com 4 LEDs, 6 botões, buzzer e 2 níveis | Arduino Uno | [Abrir tutorial](projetos/genius-arduino/README.md) | Tutorial em revisão |
+| [Sensor de ré](projetos/sensor-de-re/README.md) | Sensor de distância ultrassônico com LCD 16×2, LEDs e buzzer | Arduino Uno | [Abrir tutorial](projetos/sensor-de-re/README.md) | Tutorial em revisão |
+| [SemáforoPet](projetos/semaforo-pet/README.md) | Semáforo didático de 3 cores acionado por botão | Arduino Uno | [Abrir tutorial](projetos/semaforo-pet/README.md) | Tutorial em revisão |
+| [Alimentador automático com ATtiny85](projetos/alimentador-automatico/README.md) | Relógio programável de baixo consumo com OLED para acionar dispensador | ATtiny85 | [Abrir tutorial](projetos/alimentador-automatico/README.md) | Tutorial em revisão |
+| [Tranca elétrica com biometria e RFID](projetos/tranca-biometrica-rfid/README.md) | Controle de acesso com leitor FPM10A, MFRC522, OLED e fecho HDL | Arduino Nano | [Abrir tutorial](projetos/tranca-biometrica-rfid/README.md) | Tutorial em revisão |
 
-- Para consultar o piloto: [Display LED](projetos/display-led/README.md).
-- Para documentar um projeto: [primeiros passos](docs/primeiros-passos.md) e [modelo reutilizável](templates/projeto/README.md).
-- Para contribuir: [guia de contribuição](CONTRIBUTING.md).
-- Para organizar a comissão: [manutenção e passagem de gestão](docs/manutencao.md).
-- Para acompanhar a migração: [plano de implantação](docs/plano-implantacao.md).
-- Para interpretar os estados: [padrão de documentação](docs/padrao-documentacao.md).
+---
 
-## Organização
+## Como usar este repositório para replicar um projeto
+
+Cada pasta em `projetos/` segue a mesma estrutura para facilitar a montagem do zero:
+
+1. **Escolha o projeto** na tabela acima e leia o `README.md` para entender o funcionamento e os pontos de atenção.
+2. **Separe os componentes** consultando a lista completa em `materiais.csv`.
+3. **Monte o circuito** seguindo o guia passo a passo de ligação e os cuidados de segurança em `docs/montagem.md`.
+4. **Configure e grave o código** (quando aplicável) seguindo o passo a passo em `docs/software.md` — sempre isolando suas senhas Wi-Fi em arquivos locais ignorados pelo Git.
+5. **Teste etapa por etapa** usando o roteiro de verificação em `docs/testes.md` antes da montagem definitiva em PCB ou gabinete.
+
+---
+
+## Organização do repositório
 
 ```text
-.github/       Modelos de issues e pull requests para uso futuro
-LICENSES/      Política e controle de licenças
-docs/         Guias gerais, fontes e plano de implantação
-templates/    Modelo para documentar novos projetos
-projetos/     Uma pasta por projeto
+projetos/     Tutoriais completos (1 pasta por projeto)
+templates/    Modelo pronto para criar novos tutoriais
+docs/         Guias de autoria, fontes originais e plano de implantação
+LICENSES/     Regras de licenciamento e atribuição dos materiais
+.github/      Modelos de issues e pull requests
 ```
 
-Cada pasta pode conter README.md, CREDITOS.md, materiais.csv, firmware/, software/, hardware/, imagens/ e docs/. Criar apenas as pastas necessárias. O modelo define o conteúdo esperado.
+---
 
-## Escopo desta entrega
+## Contribuindo com novos tutoriais ou melhorias
 
-Os dez projetos possuem documentação estruturada (`README.md`, `CREDITOS.md`, `materiais.csv`, `docs/montagem.md`, `docs/software.md` quando aplicável, `docs/testes.md` e `docs/inventario.md`) baseada na leitura direta das 15 publicações no Instructables e dos 7 repositórios externos acessíveis no GitHub. Não inclui cópia de firmwares, bibliotecas `.zip` de terceiros, fotos ou arquivos CAD, uma vez que pendem confirmação de licenças, recuperação de dois repositórios em HTTP 404 (`jogo_genius` e `AtTiny85_Relogio`), descarga autenticada de anexos do Instructables e decisão da comissão sobre consolidação. Não houve compilação nem teste físico em hardware.
+Quer documentar um projeto novo do EletroPET, atualizar um esquema ou registrar o resultado de um teste na bancada?
 
-## Fontes e direitos
+- Comece pelo guia de [primeiros passos](docs/primeiros-passos.md) e copie o [modelo de tutorial](templates/projeto/README.md).
+- Veja como enviar alterações no [guia de contribuição](CONTRIBUTING.md) e siga os critérios de qualidade em [padrão de documentação](docs/padrao-documentacao.md).
+- Acompanhe o andamento da migração no [plano de implantação](docs/plano-implantacao.md) e na [organização da comissão](docs/manutencao.md).
 
-Acervo original: [Pet EngComp no Instructables](https://www.instructables.com/member/Pet%20EngComp/instructables/).
+## Fontes, créditos e direitos
 
-Consulte [créditos](CREDITOS.md), [fontes](docs/fontes.md) e [política de licenças](LICENSES/README.md). Este pacote não atribui uma licença global aos materiais de terceiros.
+Todo o acervo original deriva do perfil [Pet EngComp no Instructables](https://www.instructables.com/member/Pet%20EngComp/instructables/) e dos repositórios vinculados a cada projeto. Consulte [créditos](CREDITOS.md), [fontes consultadas](docs/fontes.md) e a [política de licenças](LICENSES/README.md).

@@ -1,46 +1,43 @@
 # [Nome do projeto]
 
-[Explique o objetivo e o contexto de uso em duas ou três frases.]
+[Explique em duas ou três frases o que este projeto faz, como funciona na prática e em qual contexto ele é útil.]
 
 | Campo | Informação |
 | --- | --- |
+| Plataforma | [Ex.: Arduino Uno / NodeMCU ESP8266 / Raspberry Pi] |
 | Documentação | Em elaboração |
 | Validação técnica | Não verificado |
 | Responsável atual | [Nome ou a definir] |
 | Última revisão | [AAAA-MM-DD, revisor] |
-| Plataforma | [Placa/microcontrolador ou não aplicável] |
 
-## Materiais
+## O que você vai precisar
 
-Preencha [materiais.csv](materiais.csv), incluindo alimentação, conectores e elementos mecânicos necessários. Não usar preços antigos como orçamento atual.
+Consulte a lista completa com quantidades e especificações em [materiais.csv](materiais.csv), incluindo fonte de alimentação, resistores, conectores e estrutura mecânica.
 
-## Montagem
+## Passo a passo para replicar
 
-Consulte [montagem](docs/montagem.md). Adicione os arquivos editáveis de circuito e uma exportação legível quando disponíveis. Liste alimentação, conexões e correspondência entre rótulo da placa e GPIO.
+1. **Separe os componentes:** confira todos os itens em [materiais.csv](materiais.csv).
+2. **Monte o circuito:** siga a tabela de ligações e os cuidados elétricos em [docs/montagem.md](docs/montagem.md).
+3. **Configure e grave o software:** siga o roteiro de bibliotecas, configuração e upload em [docs/software.md](docs/software.md) *(se não houver software, substitua por "Não aplicável" com justificativa)*.
+4. **Teste na bancada:** execute as verificações descritas em [docs/testes.md](docs/testes.md).
 
-## Software e configuração
+## Como usar
 
-[Informe origem dos fontes, revisão, placa/core, ferramentas, dependências e respectivas versões. Descreva como configurar, compilar e gravar. Se não houver software, explique aqui.]
+[Explique o que acontece ao energizar o projeto, como interagir com botões/sensores/interface web e qual resultado visual ou funcional esperar.]
 
-[Quando necessário, disponibilize um arquivo de configuração de exemplo com valores fictícios.]
+## Dicas, limitações e pontos de atenção
 
-## Uso e resultado esperado
-
-[Descreva o acionamento, as entradas, as saídas e o comportamento esperado. Inclua imagem ou link de demonstração apenas quando disponível.]
-
-## Testes e limitações
-
-Preencha o [registro de testes](docs/testes.md). Identifique o que não foi executado. [Liste limitações conhecidas, sem supor validação.]
+- [Liste limitações conhecidas, cuidados de alimentação/tensão ou ajustes recomendados antes de reproduzir.]
 
 ## Pendências
 
 - [ ] Completar materiais e montagem.
 - [ ] Identificar arquivos e versões.
 - [ ] Conferir autoria e licença.
-- [ ] Executar e registrar validação aplicável.
+- [ ] Executar e registrar validação na bancada.
 
 ## Créditos e fontes
 
-Preencha [CREDITOS.md](CREDITOS.md), preservando a origem e o histórico das adaptações.
+Consulte a origem, autores e licenças em [CREDITOS.md](CREDITOS.md).
 
 [Voltar ao catálogo](../../README.md)
