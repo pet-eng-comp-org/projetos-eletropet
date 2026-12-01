@@ -1,17 +1,20 @@
-# Plano e registro de testes — SemáforoPet
+# Roteiro e registro de testes — SemáforoPet
 
-Estado inicial: **não executado**. O vídeo do tutorial original não substitui validação atual.
+Depois de montar os LEDs e o botão na protoboard e gravar `Semaforo.ino`, execute os testes abaixo.
 
-## Ambiente a registrar
+> [!NOTE]
+> Estado atual no acervo: **não executado / pendente**. Preencha após testar na bancada.
+
+## Ambiente do teste (preencha ao executar)
 
 - Data, responsável e revisor: pendentes.
-- Placa, montagem (protoboard/PCB) e versão da Arduino IDE/CLI e core AVR: pendentes.
+- Placa, valores exatos dos resistores usados e versão da Arduino IDE/CLI: pendentes.
 
-| ID | Procedimento | Resultado esperado | Resultado observado | Estado | Evidência |
+| ID | O que testar | Resultado esperado | Resultado observado | Estado | Evidência |
 | --- | --- | --- | --- | --- | --- |
-| T01 | Compilar `Semaforo.ino` para Arduino Uno | Compilação concluída sem erros ou avisos | Não executado | Pendente | — |
-| T02 | Energizar o circuito sem pressionar o botão (`D4`) | Os 3 LEDs permanecem apagados (pull-down evita disparo falso) | Não executado | Pendente | — |
-| T03 | Pressionar e soltar o botão em `D4` | Inicia ciclo: Verde (4 s) → Amarelo (1 s) → Vermelho (3 s) e repete continuamente | Não executado | Pendente | — |
-| T04 | Acionar botão de reset do Arduino (ou segundo botão, se ligado ao reset) | Sistema reinicia para o estado apagado aguardando novo acionamento em `D4` | Não executado | Pendente | — |
+| T01 | Compilar e enviar `Semaforo.ino` para Arduino Uno | Upload concluído sem erros | Não executado | Pendente | — |
+| T02 | Ligar o Arduino sem tocar no botão (`D4`) | Todos os 3 LEDs permanecem apagados (pull-down funcionando) | Não executado | Pendente | — |
+| T03 | Pressionar e soltar o botão em `D4` | Inicia ciclo contínuo: Verde (4 s) → Amarelo (1 s) → Vermelho (3 s) | Não executado | Pendente | — |
+| T04 | Pressionar o botão `RESET` do Arduino | Ciclo para e os LEDs permanecem apagados até novo clique em `D4` | Não executado | Pendente | — |
 
-Atualizar o README e o catálogo apenas após registrar evidências nesta tabela.
+Atualize o `README.md` e o catálogo principal apenas após registrar as evidências nesta tabela.

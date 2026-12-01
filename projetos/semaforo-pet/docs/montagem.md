@@ -1,29 +1,31 @@
 # Montagem — SemáforoPet
 
-Estado: **em elaboração; pinagem principal confirmada em `Semaforo.ino`, aguardando inspeção de `Semaforo 1.0 - fitzing.fzz` e `semaforo.brd` para confirmar função do segundo botão e valores exatos dos resistores**.
+Este guia mostra como ligar os três LEDs e o botão de partida no **Arduino Uno** de forma segura na protoboard.
 
-## Referências
+> [!NOTE]
+> O tutorial original inclui o arquivo Fritzing `Semaforo 1.0 - fitzing.fzz` e a placa `semaforo.brd` nos anexos do [Instructables](https://www.instructables.com/Sem%C3%A1foroPet/). Confira o `.fzz` caso queira verificar se o segundo pushbutton citado na lista de materiais está conectado ao pino `RESET` do Arduino.
 
-- Tutorial original: [SemáforoPet](https://www.instructables.com/Sem%C3%A1foroPet/).
-- Arquivos referenciados: `Semaforo 1.0 - fitzing.fzz`, `semaforo.brd`, `kicad1.png`, `kicad2.png`, `kicad3.jpg`.
+## Ferramentas e alimentação
 
-## Conexões identificadas pelo firmware (`Semaforo.ino`)
+- Protoboard, cabos jumper e cabo USB para o Arduino Uno (`5 V`).
 
-| Origem (Arduino Uno) | Destino | Função / Sinal | Evidência e observação |
+## Tabela de conexões (confirmada em `Semaforo.ino`)
+
+| Pino no Arduino Uno | Componente | Ligação e polaridade | Observação |
 | --- | --- | --- | --- |
-| `D11` | LED verde (anodo via resistor) | Saída digital (`OUTPUT`) | `int verde = 11` |
-| `D12` | LED amarelo (anodo via resistor) | Saída digital (`OUTPUT`) | `int amarelo = 12` |
-| `D13` | LED vermelho (anodo via resistor) | Saída digital (`OUTPUT`) | `int vermelho = 13` (compartilha o LED `L` interno da placa) |
-| `D4` | Botão de início + pull-down `10 kΩ` | Entrada digital (`INPUT`) | `pinMode(4, INPUT)`; aciona quando vai a `HIGH` |
-| `5V` e `GND` | Botão e catodos dos LEDs | Alimentação 5 V e terra comum | Confirmar no `.fzz`/`.brd` a ligação do segundo pushbutton listado no tutorial |
+| `D11` | LED Verde | Anodo (`+`) via resistor (`220 Ω` a `1 kΩ`) → catodo (`-`) no `GND` | `int verde = 11;` |
+| `D12` | LED Amarelo | Anodo (`+`) via resistor (`220 Ω` a `1 kΩ`) → catodo (`-`) no `GND` | `int amarelo = 12;` |
+| `D13` | LED Vermelho | Anodo (`+`) via resistor (`220 Ω` a `1 kΩ`) → catodo (`-`) no `GND` | `int vermelho = 13;` |
+| `D4` | Botão de partida | Um lado do botão vai em `5V`; o outro lado vai em `D4` **e** ao `GND` através de um resistor de `10 kΩ` (pull-down) | `pinMode(4, INPUT);` |
+
+## Passo a passo da montagem
+
+1. **Posicione os 3 LEDs em sequência na protoboard** (Vermelho, Amarelo e Verde).
+2. **Ligue o catodo (`-`, perna menor) de cada LED** ao barramento `GND` da protoboard.
+3. **Ligue um resistor (`220 Ω` a `1 kΩ`) em série no anodo (`+`, perna maior)** de cada LED e conecte aos pinos `D11` (Verde), `D12` (Amarelo) e `D13` (Vermelho).
+4. **Monte o botão de partida com pull-down:** encaixe o pushbutton atravessando a fenda central da protoboard; ligue um terminal ao `5V` e o outro terminal simultaneamente ao pino `D4` e a um resistor de `10 kΩ` ligado ao `GND`.
+5. **Confira todas as ligações** antes de conectar o cabo USB ao Arduino Uno.
 
 ## Cuidados de segurança elétrica
 
-1. **Resistores limitadores obrigatórios:** garantir que os três LEDs utilizem resistores em série (`220 Ω` a `1 kΩ`) antes de energizar; no pino `13`, considerar que o Arduino Uno já possui LED indicador integrado.
-2. **Pull-down no botão (`D4`):** sem o resistor de pull-down de `10 kΩ` para `GND`, o pino `4` ficará flutuando e o semáforo pode iniciar espontaneamente por ruído elétrico.
-
-## Roteiro para concluir a montagem documentada
-
-1. Baixar `Semaforo 1.0 - fitzing.fzz` e `semaforo.brd` autenticados no Instructables e exportar o esquemático para `hardware/esquemas/`.
-2. Confirmar se o segundo botão listado no tutorial está ligado ao pino `RESET` ou se sobrou de uma versão anterior.
-3. Montar em protoboard e registrar resultados em [testes](testes.md).
+- **Não omita os resistores dos LEDs** nem o **resistor de pull-down de `10 kΩ`** no pino `D4` — sem o pull-down, o pino `D4` fica flutuando e o semáforo pode disparar sozinho apenas por estática ao encostar no fio.

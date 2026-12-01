@@ -1,27 +1,20 @@
-# Software — SemáforoPet
+# Software e configuração — SemáforoPet
 
-## Fonte consultada
+Este projeto usa apenas funções padrão do Arduino — **não precisa instalar nenhuma biblioteca externa**.
 
-- [`Semaforo.ino`](https://github.com/aandrelouis/SemaforoPet/blob/main/Semaforo.ino) em [`aandrelouis/SemaforoPet`](https://github.com/aandrelouis/SemaforoPet) (commit `9b843723f1cc45f222d1c4e8d9439a498a6b286f`, blob SHA `63a2df6b37031c20d4b656c8b26088a47f701bbb`).
+## 1. Como obter e gravar o código
 
-O arquivo não foi importado para `firmware/` nesta etapa.
+1. Baixe o arquivo [`Semaforo.ino`](https://github.com/aandrelouis/SemaforoPet/blob/main/Semaforo.ino) no repositório [`aandrelouis/SemaforoPet`](https://github.com/aandrelouis/SemaforoPet).
+2. Salve dentro de uma pasta chamada `Semaforo/` (o nome da pasta deve coincidir com `Semaforo.ino`).
+3. Abra `Semaforo.ino` na **Arduino IDE**.
+4. Em **Ferramentas → Placa**, escolha **Arduino Uno** e selecione a porta serial.
+5. Clique em **Carregar (Upload)**.
 
-## Dependências
+## 2. Como o código funciona e como personalizar
 
-Nenhuma biblioteca externa é utilizada; o sketch usa apenas as funções padrão do core Arduino AVR (`pinMode`, `digitalWrite`, `digitalRead`, `delay`).
-
-## Lógica identificada no sketch
-
-- **Variáveis:** `verde = 11`, `amarelo = 12`, `vermelho = 13`, `modo = 0`.
-- **Configuração (`setup()`):** define `11`, `12` e `13` como `OUTPUT` e `4` como `INPUT`. (Nota: o texto do tutorial inverte `INPUT`/`OUTPUT` na explicação, mas o código está correto.)
-- **Ciclo (`loop()`):** enquanto `digitalRead(4) == HIGH || modo == 1`:
-  1. Verde `HIGH` (`4000` ms)
-  2. Amarelo `HIGH` (`1000` ms)
-  3. Vermelho `HIGH` (`3000` ms)
-  4. Define `modo = 1`, mantendo o ciclo automático até o reset.
-
-## Roteiro de preparação — ainda não executado
-
-1. Definir licença e política de manutenção em relação a `aandrelouis/SemaforoPet`.
-2. Instalar Arduino IDE/CLI, selecionar placa `Arduino Uno` (`arduino:avr:uno`) e registrar versões.
-3. Compilar `Semaforo.ino`, gravar na placa e executar [testes](testes.md).
+- O `setup()` configura `11` (`verde`), `12` (`amarelo`) e `13` (`vermelho`) como `OUTPUT`, e o pino `4` como `INPUT`.
+- No `loop()`, quando você pressiona o botão no pino `4` (`HIGH`), a sequência roda e grava `modo = 1`, mantendo o ciclo infinito:
+  - `delay(4000);` → `4` segundos no verde
+  - `delay(1000);` → `1` segundo no amarelo
+  - `delay(3000);` → `3` segundos no vermelho
+- Para mudar os tempos de cada cor, basta alterar os valores em milissegundos dentro das chamadas `delay(...)` e regravar a placa.
