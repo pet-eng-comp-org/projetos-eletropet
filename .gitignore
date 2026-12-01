@@ -1,0 +1,17 @@
+# Configurações locais
+.env
+.env.*
+!.env.example
+secrets.h
+config.local.h
+# Artefatos de compilação e dependências
+.pio/
+build/
+node_modules/
+__pycache__/
+*.pyc
+# Arquivos temporários do sistema
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp

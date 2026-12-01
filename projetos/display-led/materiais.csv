@@ -1,0 +1,6 @@
+item,quantidade,unidade,especificacao,observacoes
+Matriz de LEDs,1,módulo,8x32 com MAX7219,Informado no tutorial; confirmar variante
+NodeMCU,1,placa,ESP8266 ESP-12,Informado no tutorial; confirmar revisão da placa
+Chave,1,unidade,2 posições e 3 pinos,Informado no tutorial
+Alimentação,,conjunto,A dimensionar,Complemento necessário; tensão corrente e conexão pendentes
+Conexões e montagem,,conjunto,A definir conforme esquema,Quantidade de fios conectores e suporte pendente
