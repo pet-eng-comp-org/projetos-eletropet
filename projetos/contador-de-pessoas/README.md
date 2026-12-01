@@ -1,56 +1,52 @@
 # Contador de pessoas
 
-Sistema IoT para a sala do PET Engenharia de Computação da Ufes que contabiliza a quantidade de pessoas no ambiente e mede temperatura e umidade, enviando os dados em tempo real via WebSocket para um servidor web e uma página de monitoramento.
+Construa um contador de fluxo de pessoas em tempo real com monitoramento de temperatura e umidade para exibir em uma página web. Desenvolvido para a sala do PET Engenharia de Computação da Ufes, o projeto combina um **NodeMCU ESP8266**, **dois sensores infravermelhos de obstáculo** (para detectar entrada e saída pela ordem de passagem), um sensor **DHT11** e um servidor **Node.js com WebSocket**.
 
-| Campo | Estado |
+| Informação | Detalhe |
 | --- | --- |
-| Documentação | Em elaboração; revisão pendente |
-| Validação técnica | Não verificado |
-| Responsável atual | A definir pelo EletroPET |
-| Preparação documental | 01/12/2026 |
 | Plataforma | NodeMCU ESP8266 + Node.js (`express`, `ws`) + HTML/CSS/JS |
-| Fontes locais de firmware/software/CAD | Ainda não importadas |
+| Nível sugerido | Intermediário (IoT + WebSocket + servidor local) |
+| Demonstração em vídeo | [YouTube — Contador de Pessoas em funcionamento](https://www.youtube.com/watch?v=T7nUnCJYHRc) |
+| Código original | [andreocunha/Contador_de_Pessoas](https://github.com/andreocunha/Contador_de_Pessoas) |
+| Tutorial original | [Instructables (PT)](https://www.instructables.com/Contador-De-Pessoas/) · [Instructables (EN)](https://www.instructables.com/People-Counter/) |
+| Estado neste acervo | Em elaboração; revisão pendente · Validação técnica: Não verificado |
 
-## Navegação
+## O que você vai precisar
 
-- [Materiais](materiais.csv)
-- [Montagem e segurança elétrica](docs/montagem.md)
-- [Software, firmware e configuração](docs/software.md)
-- [Plano e registro de testes](docs/testes.md)
-- [Inventário de arquivos e pendências](docs/inventario.md)
-- [Créditos e fontes](CREDITOS.md)
+- **1× Placa NodeMCU ESP8266**
+- **2× Sensores de obstáculo reflexivo infravermelho (IR)**
+- **1× Sensor de temperatura e umidade DHT11**
+- Protoboard, jumpers, fonte 5 V (via cabo USB ou PCB) e suporte para alinhar os dois sensores na porta
 
-## Funcionamento identificado
+Veja a lista completa com especificações e observações em [materiais.csv](materiais.csv).
 
-A leitura direta dos fontes em `andreocunha/Contador_de_Pessoas` mostra três subsistemas integrados:
+## Passo a passo para replicar
 
-1. **Firmware (`websocket_nodemcu.ino`):** conecta o NodeMCU ao Wi-Fi, sincroniza o horário via NTP (`pool.ntp.org`, fuso UTC-3), lê dois sensores infravermelhos de obstáculo (`Sensor1` em `D6` e `Sensor2` em `D7`) para identificar a direção de passagem (entrada incrementa `qtdPessoas`; saída decrementa até o mínimo de `0`) e lê temperatura e umidade pelo sensor DHT11 (instanciado no pino `0` / `D3`). Os dados são enviados como string CSV (`temperatura,umidade,dia - hora,qtdPessoas`) via WebSocket.
-2. **Backend (`websocket_web_page/index.js`):** servidor HTTP com `express` servindo a pasta `public/` e servidor WebSocket (`ws`) que armazena a última string recebida na variável `dados` e a reenvia periodicamente (a cada 100 ms) para os clientes conectados.
-3. **Frontend (`websocket_web_page/public/`):** página estática (`index.html`, `styles.css`, `index.js`) que abre conexão WebSocket e atualiza os elementos `#data`, `#contador`, `#temp` e `#umidade` no navegador.
+1. **Separe os componentes:** confira os sensores, resistores/jumpers e alimentação em [materiais.csv](materiais.csv).
+2. **Monte o circuito e posicione os sensores:** ligue os dois sensores IR em `D6` e `D7` e o DHT11 em `D3` (`GPIO0`) seguindo o guia de ligação e os alertas de tensão em [docs/montagem.md](docs/montagem.md).
+3. **Suba o servidor Node.js e grave o firmware:** configure o servidor local (substituindo o antigo endereço do Heroku), defina seu Wi-Fi localmente no firmware e grave o NodeMCU conforme [docs/software.md](docs/software.md).
+4. **Teste entrada, saída e leitura climática:** valide cada etapa na bancada seguindo [docs/testes.md](docs/testes.md).
 
-Não houve compilação, execução do servidor Node.js nem teste físico em hardware nesta etapa.
+## Como funciona na prática
 
-## Como avançar para a reprodução
+- **Entrada (`Sensor1` → `Sensor2`):** quando alguém passa primeiro pelo `Sensor1` (`D6`) e depois pelo `Sensor2` (`D7`), `qtdPessoas` aumenta em `1`.
+- **Saída (`Sensor2` → `Sensor1`):** quando passa na ordem inversa, `qtdPessoas` diminui em `1` (nunca abaixo de `0`).
+- **Painel Web:** sempre que muda a contagem, a temperatura ou a umidade, o NodeMCU envia uma string CSV (`temp,umid,Dia - HH:MM:SS,qtdPessoas`) via WebSocket para o servidor Node.js, que atualiza automaticamente todas as abas abertas no navegador.
 
-1. Conferir licenças do repositório externo e decidir entre manter a fonte externa ou importar os códigos para `firmware/`, `software/` e `hardware/`.
-2. Abrir `ContadorDePessoas.fzz` e `sensorpessoas.brd` para confirmar a alimentação dos sensores IR e do DHT11 (atenção aos níveis de 3,3 V vs. 5 V no ESP8266).
-3. Remover credenciais reais do `.ino`, parametrizar o endereço do servidor WebSocket (atualmente apontado para um app legado do Heroku) e configurar versões das bibliotecas.
-4. Compilar o firmware, subir o servidor Node.js localmente e executar os casos de teste em [testes](docs/testes.md).
+## Dicas e pontos de atenção antes de montar
 
-## Limitações e riscos identificados por leitura
+> [!WARNING]
+> **Três ajustes obrigatórios ao usar o código original:**
+> 1. **Substitua o endereço do servidor e as credenciais:** o sketch original (`websocket_nodemcu.ino`) contém credenciais de Wi-Fi antigas e aponta para `contador-de-pessoas.herokuapp.com` (o plano gratuito do Heroku foi descontinuado em 2022). Configure sua própria rede local e o IP do seu servidor Node.js seguindo [docs/software.md](docs/software.md).
+> 2. **Atenção aos 3,3 V nos sensores IR:** os pinos do NodeMCU operam em **3,3 V**; confirme se os seus módulos IR funcionam alimentados em 3,3 V ou use divisor resistivo nas entradas `D6` e `D7` se alimentá-los em 5 V.
+> 3. **Biblioteca WebSocket correta:** apesar de o texto do Instructables citar `socket.io`, o código real usa WebSocket puro (`ws` no Node.js e `WebSocketsClient.h` no NodeMCU).
 
-- **Credenciais expostas na origem:** o `websocket_nodemcu.ino` original contém SSID e senha de rede Wi-Fi hardcoded; na migração, esses valores não foram reproduzidos e devem ser isolados em arquivo local ignorado pelo Git (`secrets.h`).
-- **Host Heroku legado:** tanto o `.ino` (`contador-de-pessoas.herokuapp.com`, porta 80) quanto `public/index.js` (`wss://contador-de-pessoas.herokuapp.com/`) apontam para uma instância legada do Heroku (cujo plano gratuito foi encerrado em 2022), exigindo atualização de host/porta para execução atual.
-- **Divergência entre texto do tutorial e código:** os tutoriais PT/EN mencionam `socket.io`, porém o código publicado no GitHub utiliza `ws` no backend, `WebSocket` nativo no navegador e `WebSocketsClient.h` no NodeMCU.
-- **Pino de boot no DHT11 e laço bloqueante:** o firmware instancia `DHT dht(0, DHT11)` (`GPIO0` / `D3`, pino de boot do ESP8266) e utiliza `while (1)` sem `yield()` na rotina `contaPessoas()`, o que pode provocar acionamento de watchdog (WDT) se ambos os sensores ficarem bloqueados continuamente.
-- **Vazamento de intervalo e ausência de TLS/autenticação:** no `index.js` do backend, `setInterval` é criado por conexão sem `clearInterval` no evento `close`, e não há autenticação para impedir que qualquer cliente WebSocket sobrescreva `dados`.
+## Referências e transparência
 
-## Pendências prioritárias
+- [Inventário completo de arquivos e anexos](docs/inventario.md)
+- [Créditos, fontes e situação de licenças](CREDITOS.md)
 
-- [ ] Confirmar licenças e definir se o código será mantido na fonte externa ou consolidado neste repositório.
-- [ ] Inspecionar `ContadorDePessoas.fzz` e `sensorpessoas.brd` para confirmar alimentação e pinagem completa.
-- [ ] Isolar credenciais Wi-Fi e atualizar endereço do servidor WebSocket antes de compilar.
-- [ ] Verificar versões do core ESP8266, bibliotecas Arduino e compatibilidade do Node.js atual com `express` / `ws`.
-- [ ] Executar testes de contagem bidirecional, leitura DHT11, reconexão WebSocket e registro de evidências.
+> [!NOTE]
+> Validação técnica atual: **Não verificado** neste repositório até o registro dos ensaios na bancada em [docs/testes.md](docs/testes.md).
 
 [Voltar ao catálogo](../../README.md)
