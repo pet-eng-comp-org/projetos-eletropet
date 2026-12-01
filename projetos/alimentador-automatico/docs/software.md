@@ -4,7 +4,7 @@ Este guia orienta como preparar a Arduino IDE para gravar microcontroladores **A
 
 ## 1. Situação do código-fonte
 
-O repositório informado nos tutoriais (`https://github.com/andreocunha/AtTiny85_Relogio`) retornou **HTTP 404** em `01/12/2026`.
+O repositório externo originalmente citado nos tutoriais (`AtTiny85_Relogio`) retornou **HTTP 404** em `01/12/2026` e ainda não foi localizado nos arquivos internos do EletroPET.
 
 Pelo tutorial em inglês, sabemos que:
 - O arquivo principal do firmware se chama **`attiny85watch.ino`**.

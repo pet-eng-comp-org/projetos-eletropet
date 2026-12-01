@@ -2,7 +2,7 @@
 
 | Material identificado | Onde localizar | Estado local |
 | --- | --- | --- |
-| Repositório `AtTiny85_Relogio` (`attiny85watch.ino` + 3 bibliotecas) | `https://github.com/andreocunha/AtTiny85_Relogio` | Verificado em 01/12/2026: **HTTP 404** (indisponível) |
+| Repositório `AtTiny85_Relogio` (`attiny85watch.ino` + 3 bibliotecas) | Link original citado no Instructables | Verificado em 01/12/2026: **HTTP 404** (indisponível; pendente de recuperação interna pelo EletroPET) |
 | Pasta Google Drive (`EAGLE CAD`) | [Google Drive](https://drive.google.com/drive/folders/1HeXaicl6ardwZr5LtuaeoTvPOFSTYtZ-?usp=sharing) | Referenciada nos tutoriais PT e EN; não inspecionada |
 | `RelogioATtiny85.fzz` | [Tutorial PT](https://www.instructables.com/Alimentador-Autom%C3%A1tico-Usando-ATtiny85/) e [Tutorial EN](https://www.instructables.com/Automatic-Pet-Feeder-Using-AtTiny85/) | Referenciado; download direto sem sessão retorna HTTP 403 (CloudFront) |
 | `relogio.brd` | Tutoriais PT e EN | Referenciado; download direto sem sessão retorna HTTP 403 (CloudFront) |
