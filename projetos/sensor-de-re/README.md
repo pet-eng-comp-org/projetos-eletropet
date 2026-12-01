@@ -12,6 +12,10 @@ Monte um simulador de sensor de estacionamento automotivo desenvolvido pelo **El
 | Tutorial no Instructables | [Instructables — Sensor De Ré](https://www.instructables.com/Sensor-De-R%C3%A9/) |
 | Estado neste acervo | Em elaboração; revisão pendente · Validação técnica: Não verificado |
 
+## Prévia do circuito
+
+![Esquemático do Sensor de Ré](hardware/esquemas/Esquematico_SensorPET.jpg)
+
 ## O que você vai precisar
 
 - **1× Arduino Uno** + cabo USB / fonte 5 V

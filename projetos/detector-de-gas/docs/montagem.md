@@ -11,6 +11,19 @@ Este guia explica como alimentar o **ESP-01** em **3,3 V** usando o regulador **
 - Gravador/adaptador **USB-UART de 3,3 V** (para programar o ESP-01 antes de encaixá-lo no circuito).
 - Protoboard, jumpers e multímetro.
 
+## Diagrama de ligações
+
+```mermaid
+flowchart LR
+  PSU["Fonte 5 V (>= 500 mA)"] -->|"5 V"| REG["Regulador AMS1117 3,3 V"]
+  PSU -->|"5 V (aquecedor)"| MQ9["Módulo MQ-9"]
+  REG -->|"3,3 V"| ESP["ESP-01 (VCC, CH_PD e RST)"]
+  REG -->|"3,3 V"| DHT["Sensor DHT11 (VCC)"]
+  MQ9 -->|"DO (proteger 5 V -> 3,3 V)"| ESP_G2["ESP-01 GPIO2"]
+  DHT -->|"DATA"| ESP_G0["ESP-01 GPIO0"]
+  GND["GND comum (Fonte, AMS1117, MQ-9, DHT11 e ESP-01)"]
+```
+
 ## Tabela de conexões
 
 Pinos de sinal confirmados em [firmware/gas_alert/gas_alert.ino](../firmware/gas_alert/gas_alert.ino):

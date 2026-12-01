@@ -13,6 +13,10 @@ Construa um contador de fluxo de pessoas em tempo real com monitoramento de temp
 | Tutorial no Instructables | [Instructables (PT)](https://www.instructables.com/Contador-De-Pessoas/) · [Instructables (EN)](https://www.instructables.com/People-Counter/) |
 | Estado neste acervo | Em elaboração; revisão pendente · Validação técnica: Não verificado |
 
+## Prévia do circuito
+
+![Esquemático do Contador de Pessoas](hardware/esquemas/ContadorDePessoas.png)
+
 ## O que você vai precisar
 
 - **1× Placa NodeMCU ESP8266**

@@ -9,6 +9,17 @@ Este guia mostra como ligar os três LEDs e o botão de partida no **Arduino Uno
 
 - Protoboard, cabos jumper e cabo USB para o Arduino Uno (`5 V`).
 
+## Diagrama de ligações
+
+```mermaid
+flowchart LR
+  UNO["Arduino Uno"]
+  UNO -->|"D11"| R1["Resistor 220 Ω a 1 kΩ"] --> LV["LED Verde"] --> GND["GND comum"]
+  UNO -->|"D12"| R2["Resistor 220 Ω a 1 kΩ"] --> LA["LED Amarelo"] --> GND
+  UNO -->|"D13"| R3["Resistor 220 Ω a 1 kΩ"] --> LR["LED Vermelho"] --> GND
+  V5["5 V do Arduino"] --> BTN["Botão de partida"] --> D4["Nó conectado ao pino D4"] --> RP["Resistor 10 kΩ (pull-down)"] --> GND
+```
+
 ## Tabela de conexões (confirmada em `Semaforo.ino`)
 
 | Pino no Arduino Uno | Componente | Ligação e polaridade | Observação |

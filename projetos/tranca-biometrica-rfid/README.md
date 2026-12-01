@@ -12,6 +12,10 @@ Monte um sistema de controle de acesso desenvolvido pelo **EletroPET** com **Ard
 | Tutorial no Instructables | [Instructables (PT)](https://www.instructables.com/Tranca-El%C3%A9trica-Com-Biometria-E-Leitor-RFID/) · [Instructables (EN)](https://www.instructables.com/Electric-Door-Lock-With-Fingerprint-Scanner-and-RF/) |
 | Estado neste acervo | Em elaboração; revisão pendente · Validação técnica: Não verificado |
 
+## Prévia do circuito
+
+![Esquemático da Tranca Elétrica com Biometria e RFID](hardware/esquemas/Esquematico_PET_Tranca_bb.png)
+
 ## O que você vai precisar
 
 - **1× Arduino Nano** + cabo mini-USB / fonte para eletrônica
