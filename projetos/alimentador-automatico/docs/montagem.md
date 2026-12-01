@@ -11,6 +11,16 @@ Este guia explica como inspecionar o esquemático original, preparar a placa com
 - Soquete DIP-8 (fortemente recomendado para poder retirar e regravar o ATtiny85 sem dessoldar).
 - Alimentação: pilha botão **CR2032 (3 V)** (confirmar no `relogio.sch` se o relé/motor usa alimentação auxiliar separada).
 
+## Diagrama de blocos
+
+```mermaid
+flowchart LR
+  BAT["Pilha CR2032 (3 V)"] -->|"VCC / GND"| MCU["ATtiny85 (DIP-8)"]
+  MCU <-->|"I2C (confirmar pinos no relogio.sch)"| OLED["Display OLED 0,96 pol."]
+  MCU <-->|"Entradas digitais (confirmar no .sch)"| BTN["2x Push buttons"]
+  MCU -->|"Sinal + Driver/Transistor + Diodo flyback"| REL["Relé + Motor vibracall (verificar fonte no .sch)"]
+```
+
 ## O que conferir no esquemático antes de montar
 
 | Bloco do circuito | O que verificar em `relogio.sch` / `RelogioATtiny85.fzz` |

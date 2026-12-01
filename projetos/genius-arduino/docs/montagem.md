@@ -10,6 +10,18 @@ Este guia reúne o que já está confirmado sobre a ligação física do **Jogo 
 - Protoboard, jumpers, cabo USB para Arduino Uno e multímetro.
 - Alimentação: `5 V` via USB ou fonte externa compatível com o Arduino Uno.
 
+## Diagrama de blocos
+
+```mermaid
+flowchart LR
+  UNO["Arduino Uno (5 V e GND comum)"]
+  UNO <-->|"D12 (confirmado)"| BF["Botão Dificuldade Fácil"]
+  UNO <-->|"D7 (confirmado)"| BD["Botão Dificuldade Difícil"]
+  UNO -->|"4 pinos a confirmar no .fzz"| LEDS["4x LEDs + 4x Resistores 330 Ω"]
+  UNO <-->|"4 pinos a confirmar no .fzz"| BC["4x Botões das cores"]
+  UNO -->|"Pino a confirmar no .fzz"| BUZ["Buzzer + Resistor 1 kΩ"]
+```
+
 ## Conexões confirmadas e pendências do esquema
 
 | Componente | Pino no Arduino Uno | Status / Observação |

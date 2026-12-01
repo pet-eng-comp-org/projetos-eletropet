@@ -11,6 +11,18 @@ Este guia explica como preparar a ligação física entre o **NodeMCU ESP8266** 
 - Multímetro para conferência de continuidade e tensão antes de ligar.
 - Alimentação: 5 V via USB (ou fonte externa 5 V regulada para a matriz, dependendo do projeto da PCB).
 
+## Diagrama de ligações
+
+```mermaid
+flowchart LR
+  MCU["NodeMCU ESP8266"]
+  MAT["Matriz LED 8x32 MAX7219 (lado IN)"]
+  MCU -->|"D8 (GPIO15)"| MAT_CS["CS (Load)"] --> MAT
+  MCU -->|"D7 (GPIO13 - confirmar no .fzz)"| MAT_DIN["DIN (MOSI)"] --> MAT
+  MCU -->|"D5 (GPIO14 - confirmar no .fzz)"| MAT_CLK["CLK (SCK)"] --> MAT
+  PWR["Alimentação + Chave 2 posições (confirmar no .fzz)"] -->|"VCC e GND comum"| MAT
+```
+
 ## Tabela de conexões
 
 Pela leitura do sketch `DISPLAY_PET.ino` e das bibliotecas `FC16` / `LedControlSPIESP8266`:

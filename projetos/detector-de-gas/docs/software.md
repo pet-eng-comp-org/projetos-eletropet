@@ -39,7 +39,26 @@ String event_name2 = "Alerta_Fogo";    // Nome do evento para alta temperatura
 3. A chave secreta ficava disponível em **Webhooks → Documentation** e era copiada para a variável `key`.
 
 > [!NOTE]
-> **Sobre o IFTTT Webhooks:** atualmente, o uso de Webhooks no IFTTT exige plano pago; para replicar gratuitamente hoje, você pode substituir as URLs em `sendAlarmGas()` e `sendAlarmFogo()` por outro serviço compatível (como ntfy.sh, bot do Telegram ou um servidor local na sua rede).
+> **Sobre o IFTTT Webhooks:** atualmente, o uso de Webhooks no IFTTT exige plano pago; para replicar gratuitamente hoje, veja a opção abaixo com **ntfy.sh** (ou adapte para um bot do Telegram / servidor local na sua rede).
+
+### Alternativa gratuita hoje: alertas no celular com ntfy.sh
+
+Você pode receber notificações push gratuitas no celular mantendo [gas_alert.ino](../firmware/gas_alert/gas_alert.ino) praticamente igual:
+
+1. Instale o app gratuito **ntfy** (Android/iOS) ou abra [ntfy.sh](https://ntfy.sh/) no navegador.
+2. Escolha e assine um tópico único difícil de adivinhar (por exemplo, `eletropet-gas-SEU_CODIGO_ALEATORIO`), pois tópicos públicos no `ntfy.sh` não exigem senha.
+3. Em sua cópia local de `gas_alert.ino`, substitua as chamadas de `sendAlarmGas()` / `sendAlarmFogo()` usando `WiFiClient` + `HTTPClient` compatível com o core ESP8266 atual:
+   ```cpp
+   void enviarAlertaNtfy(const String& mensagem) {
+     WiFiClient client;
+     HTTPClient http;
+     http.begin(client, "http://ntfy.sh/SEU_TOPICO_SECRETO");
+     http.addHeader("Title", "Alerta Detector de Gas EletroPET");
+     http.POST(mensagem);
+     http.end();
+   }
+   ```
+   *(Lembre-se de que este continua sendo um protótipo educacional, nunca um equipamento de segurança certificado.)*
 
 ## 4. Como gravar no ESP-01
 

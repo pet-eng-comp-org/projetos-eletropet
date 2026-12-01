@@ -8,6 +8,15 @@ Este guia explica passo a passo como preparar a carcaça plástica, montar o ane
 - Ferro de solda, estanho, termo-retrátil (ou fita isolante), alicate/estilete/tesoura e multímetro.
 - Fita isolante ou *silver tape* e arame fino ou abraçadeiras plásticas para fixação do cooler.
 
+## Diagrama de ligações
+
+```mermaid
+flowchart LR
+  PSU["Fonte 12 V CC (+ e -)"] -->|"+"| SW["Chave gangorra"]
+  SW -->|"+12 V chaveado"| FAN["Cooler 12 V (+ e -)"] --> GND["Retorno negativo (0 V)"]
+  SW -->|"+12 V chaveado"| RES["6x Resistores de 470 Ω (1 por LED)"] --> LEDS["6x LEDs UV (+ para -)"] --> GND
+```
+
 ## Esquema de ligações elétricas
 
 | Origem | Destino | Polaridade / Sinal | Observação |

@@ -11,6 +11,17 @@ Este guia mostra como conectar o joystick e os botões arcade à placa controlad
 - Cabo HDMI (ou adaptador mini-HDMI para HDMI no Raspberry Pi Zero) e adaptador USB OTG se o Raspberry Pi não tiver porta USB-A padrão.
 - Ferramentas de marcenaria (serra copo do diâmetro dos botões, furadeira, parafusos) com uso de EPIs.
 
+## Diagrama de ligações
+
+```mermaid
+flowchart LR
+  JOY["Joystick (4 microswitches)"] -->|"Chicotes"| ENC["Controladora USB (Encoder)"]
+  BTN["Botões arcade (microswitches)"] -->|"Chicotes"| ENC
+  ENC -->|"Cabo USB"| RPI["Raspberry Pi"]
+  PSU["Fonte 5 V regulada (>= 2 A)"] -->|"Energia"| RPI
+  RPI -->|"Cabo HDMI"| MON["Monitor HDMI"]
+```
+
 ## Ligações passo a passo
 
 | Origem | Destino | Conexão | Observação |
