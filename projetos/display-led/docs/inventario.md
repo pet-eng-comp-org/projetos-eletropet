@@ -2,25 +2,17 @@
 
 | Material identificado | Onde localizar | Estado local |
 | --- | --- | --- |
-| `DISPLAY_PET.ino` | [Repositório original](https://github.com/joanavloureiro/Display_LED_matriz) (commit `a1852362dd23`, blob `5d6789a7e48cd5a36eb382b90a59256f46a78c0a`) | Lido; não importado (repositório sem arquivo `LICENSE`) |
-| `Altairis-ESP8266-FC16-master.zip` | Mesmo repositório (blob `e623843acbe81e3e1775e50e2b5fee8771cec216`) | Não auditado; não importado (biblioteca de terceiros) |
-| `LedControlSpipESP8266-master.zip` | Mesmo repositório (blob `7b33570c2458d59c47d86d78bd5c8021ca44fe19`) | Não auditado; não importado (biblioteca de terceiros) |
+| `DISPLAY_PET.ino` | [firmware/DISPLAY_PET/DISPLAY_PET.ino](../firmware/DISPLAY_PET/DISPLAY_PET.ino) | Consolidado localmente com placeholders seguros |
+| Bibliotecas ZIP (`Altairis-ESP8266-FC16`, `LedControlSPIESP8266`) | Pacotes de terceiros (referenciados no tutorial) | Não incorporados (instalação externa orientada em `software.md`) |
 | `displayPET.fzz` | [Tutorial PT](https://www.instructables.com/Display-LED-Matriz-8x32-Com-NodeMCU/) e [Tutorial EN](https://www.instructables.com/8x32-LED-Matrix-Display-With-NODEMCU/) | Referenciado; download direto sem sessão retorna HTTP 403 (CloudFront) |
 | `Display_LED_matriz.tar.gz` | Tutoriais PT e EN | Referenciado; download direto sem sessão retorna HTTP 403 (CloudFront) |
 | `DisplayPET.brd` / `DisplayPET (1).brd` | Tutoriais PT e EN | Referenciado; download direto sem sessão retorna HTTP 403 (CloudFront) |
 | `DisplayPET_Eagle_Kicad_3D.tar.gz` | Tutoriais PT e EN | Referenciado; download direto sem sessão retorna HTTP 403 (CloudFront) |
-| Fotos de componentes, protótipo e modelo 3D (`NodeMCU.jpg`, `Display.jpg`, `Chave.jpg`, `prototipo.jpeg`, `modelo3d.jpeg`, capturas) | Tutoriais PT e EN | Referenciadas; não incorporadas (verificar autoria de fotos de catálogo vs. fotos próprias) |
+| Fotos de componentes, protótipo e modelo 3D | Tutoriais PT e EN | Referenciadas; não incorporadas |
 | Vídeo de demonstração | [YouTube](https://www.youtube.com/watch?v=5f4u0qrlE7Y) | Referenciado |
 
-O tutorial apresenta uma referência textual a pacote ZIP (`DisplayPET_Eagle_Kicad_3D.zip`) e um anexo com extensão `.tar.gz`; conferir o arquivo efetivamente recuperado na migração por meio da página autenticada no Instructables. Em verificação realizada em 01/12/2026, o download direto das URLs de anexos (`content.instructables.com`) sem sessão autenticada retornou HTTP 403 (CloudFront).
+## Próximos passos
 
-## Ordem de trabalho
-
-1. Identificar autores e licenças de cada conjunto.
-2. Recuperar e comparar as versões do sketch no repositório e no pacote do tutorial.
-3. Registrar URLs, revisões, data de recuperação e hashes dos arquivos importados.
-4. Conferir o circuito e completar a lista de materiais.
-5. Fixar dependências e verificar compilação.
-6. Executar os testes físicos e revisar a documentação.
-
-Responsável e prazo: a definir pela comissão. Estes itens são o ponto de partida da etapa 2, não tarefas concluídas nesta entrega.
+1. Baixar `displayPET.fzz`, `DisplayPET.brd` e `DisplayPET_Eagle_Kicad_3D.tar.gz` via sessão autenticada no Instructables e adicionar em `hardware/`.
+2. Exportar imagem legível do esquema para `hardware/esquemas/` e completar alimentação e ligação da chave em [montagem](montagem.md).
+3. Fixar versões exatas das bibliotecas/core, compilar `DISPLAY_PET.ino` e executar os testes em [testes](testes.md).
