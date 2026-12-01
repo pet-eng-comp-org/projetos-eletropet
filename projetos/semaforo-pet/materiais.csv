@@ -1,0 +1,11 @@
+item,quantidade,unidade,especificacao,observacoes
+Arduino Uno R3,1,placa,Arduino Uno R3 (ATmega328P - 5 V),Informado no tutorial
+LED verde,1,unidade,LED 5 mm verde,Informado no tutorial; pino 11 no código
+LED amarelo,1,unidade,LED 5 mm amarelo,Informado no tutorial; pino 12 no código
+LED vermelho,1,unidade,LED 5 mm vermelho,Informado no tutorial; pino 13 no código
+Push button,2,unidade,Chave tátil momentânea,Tutorial lista 2 unidades mas o código lê apenas o pino 4 (confirmar segundo botão como reset ou reserva no .fzz)
+Resistores para LEDs,3,unidade,1 kOhm (listado no texto) ou 220 Ohm (foto anexada) 1/4 W,Confirmar valor adotado em Semaforo 1.0 - fitzing.fzz e semaforo.brd
+Resistor pull-down,1,unidade,10 kOhm 1/4 W,Informado no tutorial para o botão de partida no pino 4
+Protoboard e jumpers,,conjunto,Para montagem de teste,Referenciado no passo de hardware
+Placa de circuito impresso,1,unidade,Conforme semaforo.brd,Opcional após teste em protoboard; arquivo não inspecionado
+Cabo USB / fonte 5 V,1,unidade,Cabo USB tipo B ou fonte 5 V para Arduino Uno,Complemento de alimentação
