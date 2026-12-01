@@ -1,0 +1,10 @@
+item,quantidade,unidade,especificacao,observacoes
+Raspberry Pi,1,placa,Raspberry Pi 1 ou Raspberry Pi Zero (ou equivalente),Informado no tutorial; confirmar modelo exato e adaptadores (mini-HDMI/USB OTG se Pi Zero)
+Cartão microSD,1,unidade,>= 16 GB Classe 10 (recomendado),Necessário para gravar o sistema RetroPie e armazenar jogos livres/legais
+Fonte de alimentação 5 V,1,unidade,Fonte 5 V regulada compatível com o Raspberry Pi escolhido,Complemento necessário; confirmar corrente mínima (ex. >= 2 A a 2.5 A)
+Joystick arcade,1,unidade,Com 4 microswitches direcionais (C/B/E/D),Quantidade mínima para 1 jogador; duplicar para gabinete de 2 jogadores
+Botões arcade,6,unidade,Botões de comando com microswitch (a confirmar quantidade exata),Confirmar quantidade por jogador (ação + Start/Select/Coin) no gabinete
+Placa controladora USB arcade,1,unidade,Interface USB encoder Zero Delay ou equivalente,1 por jogador; liga os botões e o joystick ao Raspberry Pi via USB
+Chicotes de ligação,1,conjunto,Cabos com terminais faston para microswitches e conector do encoder,Normalmente acompanha o kit arcade; confirmar comprimento
+Monitor / tela e cabo de vídeo,1,conjunto,Monitor HDMI (ou com adaptador compatível),Conferir resolução e alimentação do monitor no gabinete
+Gabinete de madeira e ferragens,1,conjunto,Estrutura em MDF/compensado com furação para botões e ventilação,Dimensões e projeto de corte não fornecidos no tutorial (a documentar)
