@@ -2,8 +2,9 @@
 
 Este guia detalha todas as ligações entre o **Arduino Nano**, o **sensor biométrico FPM10A**, o **leitor RFID MFRC522**, o **display OLED I2C**, os **LEDs** e o **relé do fecho elétrico HDL**.
 
-> [!NOTE]
-> Você pode abrir o diagrama gráfico completo [`Esquematico_PET_Tranca.fzz`](https://github.com/andreocunha/Esquematico_Tranca) e `Esquematico_PET_Tranca_bb.png` no repositório original para conferir os detalhes visuais da protoboard e a adaptação de nível lógico do RFID.
+![Esquemático na protoboard — Tranca elétrica com biometria e RFID](../hardware/esquemas/Esquematico_PET_Tranca_bb.png)
+
+O arquivo editável no Fritzing está disponível em [hardware/esquemas/Esquematico_PET_Tranca.fzz](../hardware/esquemas/Esquematico_PET_Tranca.fzz).
 
 ## Ferramentas e alimentação
 
@@ -33,7 +34,7 @@ Este guia detalha todas as ligações entre o **Arduino Nano**, o **sensor biom�
 ## Passo a passo da montagem
 
 1. **Posicione o Arduino Nano e os módulos na protoboard** separando visualmente a linha de `5V` da linha de `3V3` (nunca misture os dois barramentos!).
-2. **Conecte o MFRC522 primeiro conferindo `3,3 V`:** ligue `3.3V` do MFRC522 ao pino `3V3` do Arduino Nano e `GND` ao terra comum. Ligue os pinos SPI (`D9`–`D13`) conferindo em `Esquematico_PET_Tranca.fzz` eventuais divisores resistivos/conversores nos pinos de entrada do MFRC522.
+2. **Conecte o MFRC522 primeiro conferindo `3,3 V`:** ligue `3.3V` do MFRC522 ao pino `3V3` do Arduino Nano e `GND` ao terra comum. Ligue os pinos SPI (`D9`–`D13`) conferindo em [Esquematico_PET_Tranca.fzz](../hardware/esquemas/Esquematico_PET_Tranca.fzz) eventuais divisores resistivos/conversores nos pinos de entrada do MFRC522.
 3. **Conecte o FPM10A e o OLED:** ligue `TX`/`RX` do FPM10A em `D2`/`D3` e `SDA`/`SCL` do OLED em `A4`/`A5`.
 4. **Instale os LEDs e o módulo relé:** conecte os LEDs com seus resistores limitadores em `D5` (vermelho) e `D6` (verde), e o pino de sinal `IN` do relé em `D7`.
 5. **Deixe o fecho elétrico HDL desconectado na primeira fase de testes:** valide primeiro toda a lógica de leitura e o clique do relé em bancada antes de ligar os fios de potência do fecho HDL nos bornes `COM`/`NA` do relé.
