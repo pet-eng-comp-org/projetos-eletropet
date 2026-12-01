@@ -6,13 +6,13 @@ Construa um relógio temporizado compacto e de baixo consumo com **ATtiny85**, *
 | --- | --- |
 | Plataforma | ATtiny85 (programável pela Arduino IDE via ISP) |
 | Nível sugerido | Intermediário (programação ISP do ATtiny85 + hardware compacto) |
-| Repositório citado | `github.com/andreocunha/AtTiny85_Relogio` *(atualmente indisponível — HTTP 404)* |
+| Repositório citado | Repositório antigo `AtTiny85_Relogio` *(atualmente indisponível — HTTP 404)* |
 | Pasta EAGLE referenciada | [Arquivos no Google Drive](https://drive.google.com/drive/folders/1HeXaicl6ardwZr5LtuaeoTvPOFSTYtZ-?usp=sharing) |
-| Tutorial original | [Instructables (PT)](https://www.instructables.com/Alimentador-Autom%C3%A1tico-Usando-ATtiny85/) · [Instructables (EN)](https://www.instructables.com/Automatic-Pet-Feeder-Using-AtTiny85/) |
+| Tutorial no Instructables | [Instructables (PT)](https://www.instructables.com/Alimentador-Autom%C3%A1tico-Usando-ATtiny85/) · [Instructables (EN)](https://www.instructables.com/Automatic-Pet-Feeder-Using-AtTiny85/) |
 | Estado neste acervo | Em elaboração; revisão pendente · Validação técnica: Não verificado |
 
 > [!WARNING]
-> **Aviso sobre os arquivos originais:** o repositório `andreocunha/AtTiny85_Relogio` retornou **HTTP 404** em `01/12/2026`. Para replicar este projeto no momento, verifique a [pasta do Google Drive](https://drive.google.com/drive/folders/1HeXaicl6ardwZr5LtuaeoTvPOFSTYtZ-?usp=sharing) ou baixe `relogio.sch`, `relogio.brd` e `RelogioATtiny85.fzz` com conta logada no Instructables, e aguarde a recuperação do sketch `attiny85watch.ino` e das 3 bibliotecas junto à equipe.
+> **Aviso sobre os arquivos originais:** o repositório externo originalmente citado no Instructables (`AtTiny85_Relogio`) retornou **HTTP 404** em `01/12/2026`. Para replicar este projeto no momento, verifique a [pasta do Google Drive](https://drive.google.com/drive/folders/1HeXaicl6ardwZr5LtuaeoTvPOFSTYtZ-?usp=sharing) ou baixe `relogio.sch`, `relogio.brd` e `RelogioATtiny85.fzz` com conta logada no Instructables, e aguarde a recuperação do sketch `attiny85watch.ino` e das 3 bibliotecas junto aos arquivos internos do EletroPET.
 
 ## O que você vai precisar
 

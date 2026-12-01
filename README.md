@@ -2,7 +2,7 @@
 
 Bem-vindo ao acervo de tutoriais práticos do **EletroPET** — comissão de eletrônica, automação e IoT do **PET Engenharia de Computação da Ufes** (Programa de Educação Tutorial).
 
-Aqui você encontra guias passo a passo para montar, programar e testar nossos projetos com Arduino, ESP8266, ATtiny85 e Raspberry Pi, reunidos a partir dos tutoriais publicados no [perfil Pet EngComp no Instructables](https://www.instructables.com/member/Pet%20EngComp/instructables/) e dos repositórios de código associados.
+Aqui você encontra guias passo a passo para montar, programar e testar nossos projetos com Arduino, ESP8266, ATtiny85 e Raspberry Pi, consolidados a partir dos tutoriais publicados no [perfil Pet EngComp no Instructables](https://www.instructables.com/member/Pet%20EngComp/instructables/) e dos códigos e esquemáticos mantidos pela comissão **EletroPET** diretamente neste repositório.
 
 > [!NOTE]
 > **Transparência sobre os testes:** a documentação foi organizada e revisada a partir dos códigos-fonte e tutoriais originais para servir como guia de montagem. A validação física em bancada na etapa atual está em andamento (`Não verificado` por padrão até o registro de um novo teste em `docs/testes.md`). Confira os alertas elétricos de cada projeto antes de energizar seu circuito.
@@ -33,7 +33,7 @@ Cada pasta em `projetos/` segue a mesma estrutura para facilitar a montagem do z
 1. **Escolha o projeto** na tabela acima e leia o `README.md` para entender o funcionamento e os pontos de atenção.
 2. **Separe os componentes** consultando a lista completa em `materiais.csv`.
 3. **Monte o circuito** seguindo o guia passo a passo de ligação e os cuidados de segurança em `docs/montagem.md`.
-4. **Configure e grave o código** (quando aplicável) seguindo o passo a passo em `docs/software.md` — sempre isolando suas senhas Wi-Fi em arquivos locais ignorados pelo Git.
+4. **Configure e grave o código** (quando aplicável) usando os arquivos em `firmware/` ou `software/` deste repositório e seguindo `docs/software.md` — sempre mantendo suas senhas Wi-Fi apenas no ambiente local.
 5. **Teste etapa por etapa** usando o roteiro de verificação em `docs/testes.md` antes da montagem definitiva em PCB ou gabinete.
 
 ---

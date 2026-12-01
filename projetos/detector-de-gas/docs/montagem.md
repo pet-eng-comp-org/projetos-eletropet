@@ -3,7 +3,7 @@
 Este guia explica como alimentar o **ESP-01** em **3,3 V** usando o regulador **AMS1117**, ligar o **MQ-9** e o **DHT11**, e evitar erros comuns que impedem o boot ou queimam o módulo Wi-Fi.
 
 > [!NOTE]
-> Os arquivos editáveis completos de esquema e PCB estão em `GASKicad/` no repositório [`andreocunha/Detector_Vazamento_Gas_ESP-01_IFTTT`](https://github.com/andreocunha/Detector_Vazamento_Gas_ESP-01_IFTTT) (além de `Detector_Vazamento_Gas.fzz` e `detector.brd` no Instructables). Confira `GASKicad/GAS.sch` antes de soldar a PCB (nota: no KiCad há footprints nomeados `GAS-SENSOR-MQ2` — confirme o espaçamento dos pinos do seu módulo MQ-9).
+> Os arquivos editáveis de esquema e placa no KiCad estão consolidados em [hardware/pcb/GASKicad/](../hardware/pcb/GASKicad/GAS.pro) (`GAS.sch` e `GAS.kicad_pcb`). Atenção ao footprint nomeado `GAS-SENSOR-MQ2` no projeto KiCad: confira o espaçamento dos pinos do seu módulo **MQ-9** antes de mandar fabricar a placa.
 
 ## Ferramentas e alimentação
 
@@ -13,14 +13,14 @@ Este guia explica como alimentar o **ESP-01** em **3,3 V** usando o regulador **
 
 ## Tabela de conexões
 
-Pinos de sinal confirmados no firmware `gas_alert.ino`:
+Pinos de sinal confirmados em [firmware/gas_alert/gas_alert.ino](../firmware/gas_alert/gas_alert.ino):
 
 | Pino no ESP-01 | Função no firmware | Ligação externa | Observação importante |
 | --- | --- | --- | --- |
 | `GPIO0` | `DHT dht(0, DHT11);` | Pino `DATA` do DHT11 | Precisa estar em `HIGH` no boot normal (`LOW` coloca em modo flash) |
 | `GPIO2` | `#define sensor 2` (`INPUT`) | Saída digital `DO` do módulo MQ-9 | Alarme dispara em `LOW`; verificar adaptação de 5 V → 3,3 V |
 | `VCC` | Alimentação lógica | Saída **3,3 V** do AMS1117 | **Nunca ligar em 5 V** |
-| `CH_PD` (`EN`) e `RST` | Habilitação do chip | Nível alto (`3,3 V`, via resistor conforme esquema) | Confirmar em `GASKicad/GAS.sch` |
+| `CH_PD` (`EN`) e `RST` | Habilitação do chip | Nível alto (`3,3 V`, via resistor conforme esquema) | Confirmar em [GAS.sch](../hardware/pcb/GASKicad/GAS.sch) |
 | `GND` | Referência comum | `GND` da fonte 5 V, AMS1117, MQ-9 e DHT11 | Interligar todos os terras |
 
 ## Passo a passo da montagem
@@ -41,4 +41,4 @@ Pinos de sinal confirmados no firmware `gas_alert.ino`:
 
 ## Arquivos de referência
 
-- Inventário dos arquivos KiCad, Fritzing e EAGLE em [docs/inventario.md](inventario.md).
+- Projeto KiCad em [hardware/pcb/GASKicad/](../hardware/pcb/GASKicad/GAS.pro) e inventário em [docs/inventario.md](inventario.md).

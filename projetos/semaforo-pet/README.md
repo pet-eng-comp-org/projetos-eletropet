@@ -1,14 +1,14 @@
 # SemáforoPet
 
-Monte um simulador simples de semáforo veicular com **Arduino Uno**, **3 LEDs** (verde, amarelo e vermelho) e **botão de partida** com resistor pull-down — ótimo projeto introdutório para praticar saídas digitais, entrada com botão e temporização.
+Monte um simulador simples de semáforo veicular desenvolvido pelo **EletroPET** com **Arduino Uno**, **3 LEDs** (verde, amarelo e vermelho) e **botão de partida** com resistor pull-down — ótimo projeto introdutório para praticar saídas digitais, entrada com botão e temporização.
 
 | Informação | Detalhe |
 | --- | --- |
 | Plataforma | Arduino Uno R3 |
 | Nível sugerido | Iniciante (primeiro projeto com Arduino) |
 | Demonstração em vídeo | [YouTube — SemáforoPet em funcionamento](https://www.youtube.com/watch?v=QE1rujrT32k) |
-| Código original | [aandrelouis/SemaforoPet](https://github.com/aandrelouis/SemaforoPet) |
-| Tutorial original | [Instructables — SemáforoPet](https://www.instructables.com/Sem%C3%A1foroPet/) |
+| Firmware neste repositório | [firmware/Semaforo/Semaforo.ino](firmware/Semaforo/Semaforo.ino) |
+| Tutorial no Instructables | [Instructables — SemáforoPet](https://www.instructables.com/Sem%C3%A1foroPet/) |
 | Estado neste acervo | Em elaboração; revisão pendente · Validação técnica: Não verificado |
 
 ## O que você vai precisar
@@ -25,7 +25,7 @@ Veja a lista completa em [materiais.csv](materiais.csv).
 
 1. **Separe os componentes:** confira LEDs, resistores e botão em [materiais.csv](materiais.csv).
 2. **Monte o circuito na protoboard:** ligue os LEDs nos pinos `11`, `12` e `13` e o botão com pull-down de `10 kΩ` no pino `4` seguindo [docs/montagem.md](docs/montagem.md).
-3. **Grave o código `Semaforo.ino`:** baixe e envie para o Arduino Uno sem necessidade de bibliotecas extras seguindo [docs/software.md](docs/software.md).
+3. **Grave o código `Semaforo.ino`:** abra [firmware/Semaforo/Semaforo.ino](firmware/Semaforo/Semaforo.ino) e envie para o Arduino Uno sem necessidade de bibliotecas extras seguindo [docs/software.md](docs/software.md).
 4. **Teste o ciclo:** pressione o botão de início e valide os tempos de `4 s`, `1 s` e `3 s` em [docs/testes.md](docs/testes.md).
 
 ## Como funciona na prática
@@ -40,7 +40,7 @@ Veja a lista completa em [materiais.csv](materiais.csv).
 ## Dicas e pontos de atenção
 
 > [!TIP]
-> **Correção importante em relação ao texto do Instructables:** na explicação escrita do tutorial, o texto inverteu por engano os modos dos pinos (escrevendo `13..11` como `INPUT` e `4` como `OUTPUT`). O arquivo [`Semaforo.ino`](https://github.com/aandrelouis/SemaforoPet/blob/main/Semaforo.ino) publicado no GitHub está **correto** (`11..13` como `OUTPUT` e `4` como `INPUT`).
+> **Correção importante em relação ao texto do Instructables:** na explicação escrita do tutorial, o texto inverteu por engano os modos dos pinos (escrevendo `13..11` como `INPUT` e `4` como `OUTPUT`). O arquivo [firmware/Semaforo/Semaforo.ino](firmware/Semaforo/Semaforo.ino) já está **correto** (`11..13` como `OUTPUT` e `4` como `INPUT`).
 
 - **Valores dos resistores dos LEDs:** o texto do tutorial lista `1 kΩ` enquanto uma foto anexada mostra `220 Ω`; ambos protegem os LEDs em 5 V (`220 Ω` a `330 Ω` deixa os LEDs mais brilhantes; `1 kΩ` deixa mais suaves).
 

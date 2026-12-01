@@ -1,6 +1,6 @@
 # Fontes e limites da consulta
 
-Documentação inicial preparada em `09/11/2026` (piloto Display LED) e ampliada em `01/12/2026` mediante leitura integral das **15 publicações** do perfil [Pet EngComp](https://www.instructables.com/member/Pet%20EngComp/instructables/) no Instructables e dos **repositórios externos** referenciados pelos tutoriais.
+Documentação inicial preparada em `09/11/2026` (piloto Display LED) e ampliada e consolidada em `01/12/2026` a partir das **15 publicações** do perfil institucional [Pet EngComp](https://www.instructables.com/member/Pet%20EngComp/instructables/) no Instructables e dos arquivos técnicos do **EletroPET** incorporados diretamente neste repositório.
 
 ## Publicações no Instructables (15 tutoriais → 10 projetos)
 
@@ -22,23 +22,23 @@ Documentação inicial preparada em `09/11/2026` (piloto Display LED) e ampliada
 | Tranca elétrica | PT | [Tranca Elétrica Com Biometria E Leitor RFID](https://www.instructables.com/Tranca-El%C3%A9trica-Com-Biometria-E-Leitor-RFID/) | 29/03/2020 | CC BY 4.0 / `by-nc-sa` |
 | Tranca elétrica | EN | [Electric Door Lock With Fingerprint Scanner and RFID Reader](https://www.instructables.com/Electric-Door-Lock-With-Fingerprint-Scanner-and-RF/) | 31/03/2020 | CC BY 4.0 / `by-nc-sa` |
 
-## Repositórios externos consultados em 01/12/2026
+## Estado de consolidação técnica neste repositório
 
-| Projeto | Repositório | Estado e revisão consultada | Arquivo `LICENSE` |
-| --- | --- | --- | --- |
-| Display LED matriz 8×32 | [`joanavloureiro/Display_LED_matriz`](https://github.com/joanavloureiro/Display_LED_matriz) | Acessível — `main` (`a1852362dd232e80cf9368f6349e3de6c14af072`) | Ausente |
-| Contador de pessoas | [`andreocunha/Contador_de_Pessoas`](https://github.com/andreocunha/Contador_de_Pessoas) | Acessível — `main` (`762e9d1d0cd9f41b912f9c967a34cb376a9095b0`) | Ausente (`package.json` usa `ISC`) |
-| Detector de gás e temperatura | [`andreocunha/Detector_Vazamento_Gas_ESP-01_IFTTT`](https://github.com/andreocunha/Detector_Vazamento_Gas_ESP-01_IFTTT) | Acessível — `master` (`a3b6b64201b0e1e0f4c79d3b0bb1baece15e3e75`) | Ausente |
-| Sensor de ré | [`BellaGratts/SensorDeRe`](https://github.com/BellaGratts/SensorDeRe) | Acessível — `main` (`3fbbb2fd422f0fab76652ea0a870857b2aa22971`) | Ausente |
-| SemáforoPet | [`aandrelouis/SemaforoPet`](https://github.com/aandrelouis/SemaforoPet) | Acessível — `main` (`9b843723f1cc45f222d1c4e8d9439a498a6b286f`) | Ausente |
-| Tranca elétrica (código) | [`andreocunha/PET_Tranca_EngComp`](https://github.com/andreocunha/PET_Tranca_EngComp) | Acessível — `master` (`ae654726c88f17eb17d03595b590ad84f251f17f`) | Ausente |
-| Tranca elétrica (esquemático) | [`andreocunha/Esquematico_Tranca`](https://github.com/andreocunha/Esquematico_Tranca) | Acessível — `master` (`8fff8a28e26abf67d399f53d42db2446eed2479c`) | Ausente |
-| Jogo Genius com Arduino | `https://gitlab.com/petengcomp/eletropet/jogo_genius` | **Indisponível (HTTP 404)** | — |
-| Alimentador automático | `https://github.com/andreocunha/AtTiny85_Relogio` | **Indisponível (HTTP 404)** | — |
+| Projeto | Arquivos técnicos consolidados localmente | Pendências restantes |
+| --- | --- | --- |
+| Display LED matriz 8×32 | [DISPLAY_PET.ino](../projetos/display-led/firmware/DISPLAY_PET/DISPLAY_PET.ino) | Anexos `.fzz`/`.brd` no Instructables (HTTP 403 sem sessão) |
+| Contador de pessoas | [websocket_nodemcu.ino](../projetos/contador-de-pessoas/firmware/websocket_nodemcu/websocket_nodemcu.ino), [aplicação web](../projetos/contador-de-pessoas/software/websocket_web_page/index.js) e [esquemático Fritzing](../projetos/contador-de-pessoas/hardware/esquemas/ContadorDePessoas.fzz) | Arquivo `.brd` no Instructables |
+| Detector de gás e temperatura | [gas_alert.ino](../projetos/detector-de-gas/firmware/gas_alert/gas_alert.ino) e [projeto KiCad](../projetos/detector-de-gas/hardware/pcb/GASKicad/GAS.pro) | Exportação visual de `GAS.sch` e anexo `.fzz` no Instructables |
+| Sensor de ré | [SensorPET.ino](../projetos/sensor-de-re/firmware/SensorPET/SensorPET.ino) e [esquemático](../projetos/sensor-de-re/hardware/esquemas/Esquematico_SensorPET.jpg) | Revisão da linha `tone` comentada |
+| SemáforoPet | [Semaforo.ino](../projetos/semaforo-pet/firmware/Semaforo/Semaforo.ino) | Anexos `.fzz`/`.brd` no Instructables |
+| Tranca elétrica | [3 pastas de sketches](../projetos/tranca-biometrica-rfid/firmware/Leitura_Cartao_e_Biometria/Leitura_Cartao_e_Biometria.ino) e [esquemático Fritzing](../projetos/tranca-biometrica-rfid/hardware/esquemas/Esquematico_PET_Tranca.fzz) | Modelos 3D da caixa e arquivo `.brd` da PCB |
+| Jogo Genius com Arduino | — | Link original no GitLab retornou **HTTP 404**; anexo `.fzz` no Instructables |
+| Alimentador automático | — | Link original do código retornou **HTTP 404**; anexos `.fzz`/`.brd`/`.sch` no Instructables e pasta Google Drive |
+| Arcade e Matador de mosquitos | Não possuem código próprio | Esquema/medidas do gabinete (`arcade`) e diagrama simples 12 V (`matador-de-mosquitos`) |
 
-## Limites da consulta
+## Limites da consulta e higienização
 
-- **Anexos no Instructables:** em `01/12/2026`, requisições diretas sem sessão autenticada às URLs de anexos (`content.instructables.com` para `.fzz`, `.brd`, `.sch`, `.ino` e `.tar.gz`) retornaram **HTTP 403 (CloudFront)**. Portanto, os arquivos Fritzing e EAGLE não foram abertos nesta etapa.
-- **Bibliotecas ZIP e modelos 3D:** os pacotes `.zip` de bibliotecas (`Display_LED_matriz`, `PET_Tranca_EngComp`) e os arquivos CAD 3D (`GASKicad/` em `Detector_Vazamento_Gas_ESP-01_IFTTT`) não foram descompactados nem auditados quanto às licenças de terceiros.
-- **Segurança de dados:** credenciais Wi-Fi presentes no código original de `Contador_de_Pessoas` e nomes pessoais presentes em `nomeDoUsuario.ino` de `PET_Tranca_EngComp` foram omitidos intencionalmente da documentação.
+- **Anexos no Instructables:** em `01/12/2026`, requisições diretas sem sessão autenticada às URLs de anexos (`content.instructables.com` para `.fzz`, `.brd`, `.sch`, `.ino` e `.tar.gz`) retornaram **HTTP 403 (CloudFront)**.
+- **Higienização de segurança e privacidade:** credenciais Wi-Fi antigas encontradas no código original do Contador de Pessoas e nomes pessoais encontrados em `nomeDoUsuario.ino` da Tranca foram substituídos por placeholders genéricos antes da consolidação neste repositório.
+- **Bibliotecas e modelos de terceiros:** pacotes `.zip` de bibliotecas externas e modelos CAD 3D de terceiros não foram copiados; cada `docs/software.md` indica a instalação pelas fontes oficiais.
 - **Validação física:** nenhuma compilação nem ensaio em bancada foi executado; todos os projetos permanecem com validação técnica `Não verificado`.

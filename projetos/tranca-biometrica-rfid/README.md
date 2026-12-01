@@ -1,15 +1,15 @@
 # Tranca elétrica com biometria e RFID
 
-Monte um sistema de controle de acesso com **Arduino Nano**, **leitor biométrico óptico FPM10A** e **leitor RFID MFRC522 (13,56 MHz)** para destravar um **fecho elétrico HDL FEC-91 CA** via relé — permitindo entrar por impressão digital, cartão/tag RFID ou celular com NFC, com mensagens em um **display OLED 0,91"**.
+Monte um sistema de controle de acesso desenvolvido pelo **EletroPET** com **Arduino Nano**, **leitor biométrico óptico FPM10A** e **leitor RFID MFRC522 (13,56 MHz)** para destravar um **fecho elétrico HDL FEC-91 CA** via relé — permitindo entrar por impressão digital, cartão/tag RFID ou celular com NFC, com mensagens em um **display OLED 0,91"**.
 
 | Informação | Detalhe |
 | --- | --- |
 | Plataforma | Arduino Nano (ATmega328P — 5 V) |
 | Nível sugerido | Intermediário / Avançado (SPI 3,3 V + UART + I2C + fecho elétrico) |
 | Demonstração em vídeo | [YouTube — Tranca em funcionamento](https://youtu.be/R6g6OCcaGnA) |
-| Código original | [andreocunha/PET_Tranca_EngComp](https://github.com/andreocunha/PET_Tranca_EngComp) |
-| Esquemático original | [andreocunha/Esquematico_Tranca](https://github.com/andreocunha/Esquematico_Tranca) |
-| Tutorial original | [Instructables (PT)](https://www.instructables.com/Tranca-El%C3%A9trica-Com-Biometria-E-Leitor-RFID/) · [Instructables (EN)](https://www.instructables.com/Electric-Door-Lock-With-Fingerprint-Scanner-and-RF/) |
+| Firmware neste repositório | [firmware/Cadastro_Biometria/](firmware/Cadastro_Biometria/Cadastro_Biometria.ino) · [firmware/Cadastro_RFID/](firmware/Cadastro_RFID/Cadastro_RFID.ino) · [firmware/Leitura_Cartao_e_Biometria/](firmware/Leitura_Cartao_e_Biometria/Leitura_Cartao_e_Biometria.ino) |
+| Esquemático neste repositório | [hardware/esquemas/Esquematico_PET_Tranca.fzz](hardware/esquemas/Esquematico_PET_Tranca.fzz) |
+| Tutorial no Instructables | [Instructables (PT)](https://www.instructables.com/Tranca-El%C3%A9trica-Com-Biometria-E-Leitor-RFID/) · [Instructables (EN)](https://www.instructables.com/Electric-Door-Lock-With-Fingerprint-Scanner-and-RF/) |
 | Estado neste acervo | Em elaboração; revisão pendente · Validação técnica: Não verificado |
 
 ## O que você vai precisar
@@ -27,8 +27,8 @@ Veja a lista completa em [materiais.csv](materiais.csv).
 ## Passo a passo para replicar
 
 1. **Separe os componentes e a fonte do fecho:** confira todos os itens e atenções sobre o módulo relé em [materiais.csv](materiais.csv).
-2. **Monte o circuito na protoboard:** ligue o FPM10A (`D2`/`D3`), o MFRC522 (`D9`–`D13` em **3,3 V**!), o OLED (`A4`/`A5`), os LEDs (`D5`/`D6`) e o relé (`D7`) seguindo [docs/montagem.md](docs/montagem.md).
-3. **Execute os 3 programas na ordem certa:** como a memória do Arduino Nano é pequena, o cadastro e a leitura ficam em 3 sketches separados — siga a sequência (1. `Cadastro_Biometria` → 2. `Cadastro_RFID` → 3. `Leitura_Cartao_e_Biometria`) em [docs/software.md](docs/software.md).
+2. **Monte o circuito na protoboard:** ligue o FPM10A (`D2`/`D3`), o MFRC522 (`D9`–`D13` em **3,3 V**!), o OLED (`A4`/`A5`), os LEDs (`D5`/`D6`) e o relé (`D7`) seguindo o esquemático em [docs/montagem.md](docs/montagem.md).
+3. **Execute os 3 programas na ordem certa:** como a memória do Arduino Nano é pequena, o cadastro e a leitura ficam em 3 pastas locais em `firmware/` — siga a sequência (1. `Cadastro_Biometria` → 2. `Cadastro_RFID` → 3. `Leitura_Cartao_e_Biometria`) em [docs/software.md](docs/software.md).
 4. **Teste na bancada antes de instalar na porta:** valide o relé sem o fecho conectado, teste autorizados/negados e só depois acople o fecho HDL usando [docs/testes.md](docs/testes.md).
 
 ## Como funciona na prática
@@ -40,7 +40,7 @@ Veja a lista completa em [materiais.csv](materiais.csv).
 
 > [!WARNING]
 > **Leia antes de ligar qualquer fio:**
-> 1. **O leitor MFRC522 usa `3,3 V` — nunca ligue no `5V`!** Confira também em `Esquematico_PET_Tranca.fzz` como os sinais SPI (`D9`–`D13`) do Arduino Nano (5 V) são adaptados para o MFRC522.
+> 1. **O leitor MFRC522 usa `3,3 V` — nunca ligue no `5V`!** Confira também em [hardware/esquemas/Esquematico_PET_Tranca.fzz](hardware/esquemas/Esquematico_PET_Tranca.fzz) como os sinais SPI (`D9`–`D13`) do Arduino Nano (5 V) são adaptados para o MFRC522.
 > 2. **Não ligue o fecho HDL direto no pino `D7`:** o fecho elétrico HDL FEC-91 CA precisa de fonte própria compatível e deve ser chaveado pelos contatos isolados do módulo relé.
 > 3. **Mantenha chave mecânica reserva:** caso falte energia elétrica na sala, tenha sempre abertura mecânica tradicional funcionando.
 

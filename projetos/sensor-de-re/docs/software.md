@@ -1,20 +1,25 @@
 # Software e configuração — Sensor de ré
 
-Este guia mostra como baixar, ajustar (inclusive reativando o buzzer, se desejar) e gravar `Código_SensorPET.ino` no **Arduino Uno**.
+Este guia mostra como abrir, ajustar (inclusive reativando o buzzer, se desejar) e gravar o firmware local [SensorPET.ino](../firmware/SensorPET/SensorPET.ino) no **Arduino Uno**.
 
 ## 1. O que você precisa instalar
 
 - **Arduino IDE** (ou Arduino CLI) com suporte à placa **Arduino Uno**.
 - **Biblioteca:** `LiquidCrystal.h` (já vem instalada nativamente com a Arduino IDE).
 
-## 2. Como obter o código
+## 2. Como abrir o código
 
-1. Baixe [`Código_SensorPET.ino`](https://github.com/BellaGratts/SensorDeRe/blob/main/Código_SensorPET.ino) no repositório [`BellaGratts/SensorDeRe`](https://github.com/BellaGratts/SensorDeRe).
-2. Ao salvar no seu computador, coloque em uma pasta com o mesmo nome do arquivo `.ino` (dica: evite acentos no nome da pasta/arquivo se alguma versão da Arduino IDE reclamar, por exemplo `SensorPET/SensorPET.ino`).
+O código já está consolidado neste repositório:
+
+1. Clone o repositório oficial do EletroPET:
+   ```bash
+   git clone https://github.com/pet-eng-comp-org/projetos-eletropet.git
+   ```
+2. Abra o arquivo [firmware/SensorPET/SensorPET.ino](../firmware/SensorPET/SensorPET.ino) diretamente na Arduino IDE.
 
 ## 3. Ajuste recomendado antes de gravar (reativar o buzzer)
 
-No arquivo original do GitHub, a linha `45` que faz o buzzer apitar está comentada:
+No arquivo consolidado, preservamos o comportamento original em que a linha `45` do buzzer está comentada:
 
 ```cpp
 if(cm<100){

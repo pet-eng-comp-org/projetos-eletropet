@@ -1,29 +1,33 @@
 # Software e configuração — Display LED matriz 8×32
 
-Este guia mostra como preparar a Arduino IDE, instalar as bibliotecas corretas, configurar suas credenciais e gravar o firmware `DISPLAY_PET.ino` no NodeMCU ESP8266.
+Este guia mostra como preparar a Arduino IDE, instalar as bibliotecas corretas, configurar suas credenciais e gravar o firmware local [DISPLAY_PET.ino](../firmware/DISPLAY_PET/DISPLAY_PET.ino) no NodeMCU ESP8266.
 
 ## 1. O que você precisa instalar
 
 1. **Arduino IDE** (ou Arduino CLI) com suporte à placa **ESP8266** (`esp8266` via Gerenciador de Placas — selecione **NodeMCU 1.0 (ESP-12E Module)**).
-2. **Bibliotecas ZIP fornecidas no repositório original** ([joanavloureiro/Display_LED_matriz](https://github.com/joanavloureiro/Display_LED_matriz)):
-   - `Altairis-ESP8266-FC16-master.zip` (`FC16.h` e `FC16_Font.h`)
-   - `LedControlSpipESP8266-master.zip` (`LedControlSPIESP8266.h`)
-3. **Bibliotecas para o servidor web assíncrono:**
+2. **Bibliotecas necessárias:**
+   - `FC16` (`FC16.h` e `FC16_Font.h` — biblioteca Altairis ESP8266 FC16)
+   - `LedControlSPIESP8266` (`LedControlSPIESP8266.h` — controle MAX7219 via SPI de hardware no ESP8266)
    - `ESPAsyncTCP` (`ESPAsyncTCP.h`)
    - `ESPAsyncWebServer` (`ESPAsyncWebServer.h`)
    - `ESP8266WiFi.h` (já incluída no pacote de placa ESP8266)
 
-> [!TIP]
-> Na Arduino IDE, instale os dois arquivos `.zip` do repositório original usando **Sketch → Incluir Biblioteca → Adicionar biblioteca .ZIP** em vez de baixar versões aleatórias com nomes parecidos, pois o sketch depende diretamente das assinaturas dessas duas bibliotecas.
+> [!NOTE]
+> Por política de licenciamento de terceiros deste repositório, os arquivos `.zip` das bibliotecas não ficam armazenados aqui. Os pacotes originais de dependência também estão anexados em `Display_LED_matriz.tar.gz` na página autenticada do tutorial no Instructables, ou podem ser obtidos pelos respectivos repositórios oficiais (Altairis `ESP8266-FC16`, `LedControlSPIESP8266`, `ESPAsyncTCP` e `ESPAsyncWebServer`) e adicionados via **Sketch → Incluir Biblioteca → Adicionar biblioteca .ZIP**.
 
-## 2. Como obter o código-fonte
+## 2. Como abrir o código-fonte
 
-1. Baixe o arquivo [`DISPLAY_PET.ino`](https://github.com/joanavloureiro/Display_LED_matriz/blob/main/DISPLAY_PET.ino) e os dois `.zip` em [joanavloureiro/Display_LED_matriz](https://github.com/joanavloureiro/Display_LED_matriz).
-2. Se você quiser manter o projeto organizado no padrão Arduino, salve o arquivo dentro de uma pasta com o mesmo nome: `DISPLAY_PET/DISPLAY_PET.ino`.
+O código já está consolidado neste repositório:
+
+1. Clone o repositório oficial do EletroPET:
+   ```bash
+   git clone https://github.com/pet-eng-comp-org/projetos-eletropet.git
+   ```
+2. Abra o arquivo [firmware/DISPLAY_PET/DISPLAY_PET.ino](../firmware/DISPLAY_PET/DISPLAY_PET.ino) diretamente na Arduino IDE.
 
 ## 3. Configurações antes de gravar
 
-Abra `DISPLAY_PET.ino` e edite as credenciais de rede e de acesso à página web no início do arquivo (use seus próprios dados apenas localmente — **nunca suba senhas reais para o Git**):
+No início de [DISPLAY_PET.ino](../firmware/DISPLAY_PET/DISPLAY_PET.ino), substitua os placeholders pelas suas credenciais locais (**nunca faça commit com sua senha real**):
 
 ```cpp
 // Defina o nome e a senha da sua rede Wi-Fi local
@@ -32,7 +36,7 @@ const char *password = "SUA_SENHA_WIFI";
 
 // Defina o usuário e a senha que serão pedidos ao abrir a página do painel
 const char *http_username = "admin";
-const char *http_password = "SENHA_DO_PAINEL";
+const char *http_password = "SUA_SENHA_PAINEL";
 ```
 
 Outros parâmetros que você pode personalizar no código:
