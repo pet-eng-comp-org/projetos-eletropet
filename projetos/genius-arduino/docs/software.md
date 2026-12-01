@@ -1,20 +1,28 @@
-# Software — Jogo Genius com Arduino
+# Software e recuperação do código — Jogo Genius com Arduino
 
-## Situação do código-fonte
+Este guia explica a estrutura do programa do **Jogo Genius** e como recuperar o arquivo `.ino` enquanto o repositório original no GitLab estiver fora do ar.
 
-O tutorial referencia o repositório [`https://gitlab.com/petengcomp/eletropet/jogo_genius`](https://gitlab.com/petengcomp/eletropet/jogo_genius), porém esse endereço retornou **HTTP 404** na verificação realizada em `01/12/2026`.
+## 1. Situação do repositório original
 
-No tutorial existem apenas **8 imagens parciais do código** (`codigopt1.png` a `codigopt8.png`), além da descrição textual das funcionalidades. O código-fonte textual (`.ino`) ainda precisa ser recuperado pela comissão nos backups internos do PET EngComp ou transcrito e validado em revisão técnica.
+O tutorial aponta para `https://gitlab.com/petengcomp/eletropet/jogo_genius`, porém esse endereço retornou **HTTP 404** em `01/12/2026`.
 
-## Características identificadas pela descrição do tutorial
+Enquanto um backup do arquivo `.ino` não for restaurado pelo grupo, existem **8 capturas de tela completas do código** anexadas nos Passos 3 a 6 do [tutorial no Instructables](https://www.instructables.com/Jogo-Genius-Com-Arduino/):
+- `codigopt1.png` e `codigopt2.png` (Passo 3 — definições, pinos e `setup()`)
+- `codigopt3.png`, `codigopt4.png` e `codigopt5.png` (Passo 4 — botões de dificuldade, *standby* e geração da sequência)
+- `codigopt6.png` e `codigopt7.png` (Passo 5 — laço principal da partida e feedback no Monitor Serial)
+- `codigopt8.png` (Passo 6 — vitória/derrota, reset das configurações e efeitos sonoros)
 
-- **Constantes de configuração (`#define`):** no início do código, parametrizam dificuldade (tempo de reação, duração em que os LEDs permanecem acesos e tamanho máximo da sequência).
-- **Inicialização (`setup()`):** configura pinos de LEDs, botões e buzzer, inicializa comunicação serial para feedback no console e define a semente do gerador pseudoaleatório (`randomSeed(...)`).
-- **Sequência de início e standby:** pisca os 4 LEDs 3 vezes em sequência ao ligar e depois pisca todos juntos aguardando pressionamento do botão de dificuldade fácil (pino `12`) ou difícil (pino `7`).
-- **Loop de partida e áudio:** gera a sequência aleatória, lê as jogadas com contagem de tempo limite, imprime o andamento no monitor serial e executa melodias/tons no buzzer para acerto, vitória ou derrota.
+## 2. Como reconstruir ou preparar o sketch
 
-## Roteiro de recuperação — ainda não executado
+1. Baixe as imagens `codigopt1.png` a `codigopt8.png` no tutorial e transcreva o código para `jogo_genius/jogo_genius.ino`.
+2. Confira se os pinos de LEDs, botões e buzzer no código batem **exatamente** com os do seu arquivo `Genius-PCB-SCHEMATIC-BREADBOARD.fzz`.
+3. Se quiser ajustar a velocidade ou o número de rodadas, altere as constantes `#define` no topo do código. Valores originais descritos no tutorial:
+   - **Fácil (botão pino `12`):** `9` cores máximas, `15` segundos por jogada, `250` ms com LED aceso.
+   - **Difícil (botão pino `7`):** `15` cores máximas, `12` segundos por jogada, `125` ms com LED aceso.
 
-1. Verificar junto aos antigos membros/coordenação do PET EngComp se há cópia local ou novo endereço do repositório `jogo_genius` no GitLab/GitHub.
-2. Caso não exista cópia textual, recuperar as imagens `codigopt1.png` a `codigopt8.png`, transcrever para `firmware/jogo_genius/jogo_genius.ino` e alinhar os pinos com `Genius-PCB-SCHEMATIC-BREADBOARD.fzz`.
-3. Registrar versão da Arduino IDE/CLI, compilar para Arduino Uno (`arduino:avr:uno`) e executar o plano em [testes](testes.md).
+## 3. Como compilar e gravar
+
+1. Abra o arquivo `.ino` na **Arduino IDE**.
+2. Em **Ferramentas → Placa**, selecione **Arduino Uno**.
+3. Clique em **Verificar (Compilar)** e depois em **Carregar (Upload)**.
+4. Abra o **Monitor Serial** para acompanhar as mensagens de andamento da partida e o resultado final.

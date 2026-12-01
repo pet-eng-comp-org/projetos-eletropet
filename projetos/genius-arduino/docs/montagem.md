@@ -1,31 +1,36 @@
 # Montagem — Jogo Genius com Arduino
 
-Estado: **em elaboração; aguardando inspeção de `Genius-PCB-SCHEMATIC-BREADBOARD.fzz` e `montagem-SCHEMATIC.png`**. Não utilizar esta página isoladamente como mapa completo de ligações.
+Este guia reúne o que já está confirmado sobre a ligação física do **Jogo Genius** e mostra como obter o mapa completo de pinos no arquivo Fritzing original antes de ligar a placa.
 
-## Referências
+> [!NOTE]
+> O esquema completo está no arquivo **`Genius-PCB-SCHEMATIC-BREADBOARD.fzz`** (junto com as imagens `montagem-BREADBOARD.png`, `montagem-SCHEMATIC.png` e `montagem-PCB.png`) nos Passos 2 e 7 do [tutorial no Instructables](https://www.instructables.com/Jogo-Genius-Com-Arduino/). Como o download direto sem login retorna bloqueio do CloudFront, abra a página logado no Instructables para baixar o `.fzz` e conferir cada pino dos LEDs, botões de cor e buzzer.
 
-- Tutorial original: [Jogo Genius Com Arduino](https://www.instructables.com/Jogo-Genius-Com-Arduino/).
-- Arquivos referenciados: `Genius-PCB-SCHEMATIC-BREADBOARD.fzz`, `montagem-BREADBOARD.png`, `montagem-SCHEMATIC.png`, `montagem-PCB.png`, `pcb-3d-front.png`, `pcb-3d-back.png`.
+## Ferramentas e alimentação
 
-## O que está confirmado e o que falta
+- Protoboard, jumpers, cabo USB para Arduino Uno e multímetro.
+- Alimentação: `5 V` via USB ou fonte externa compatível com o Arduino Uno.
 
-| Elemento | Evidência disponível | Conferência necessária |
+## Conexões confirmadas e pendências do esquema
+
+| Componente | Pino no Arduino Uno | Status / Observação |
 | --- | --- | --- |
-| Botão dificuldade fácil | Texto do tutorial (Passo 8) informa **pino 12** do Arduino | Confirmar se usa `INPUT_PULLUP` interno ou resistor externo no `.fzz` |
-| Botão dificuldade difícil | Texto do tutorial (Passo 8) informa **pino 7** do Arduino | Confirmar se usa `INPUT_PULLUP` interno ou resistor externo no `.fzz` |
-| 4 LEDs + 4 resistores de 330 Ω | Listados no tutorial | Confirmar pinos digitais correspondentes no `.fzz` / `montagem-SCHEMATIC.png` |
-| 4 botões de cores | Listados no tutorial | Confirmar pinos e topologia de pull-up/pull-down no `.fzz` |
-| Buzzer + resistor de 1 kΩ | Listados no tutorial | Confirmar pino PWM/digital e se há resistor em série com o buzzer |
-| Alimentação e terra | Arduino Uno (5 V) | Conferir distribuição de `5V` e `GND` na protoboard e na PCB |
+| Botão **Dificuldade Fácil** | `D12` | Confirmado no Passo 8 do tutorial; conferir no `.fzz` se usa `INPUT_PULLUP` ou resistor externo |
+| Botão **Dificuldade Difícil** | `D7` | Confirmado no Passo 8 do tutorial; conferir no `.fzz` se usa `INPUT_PULLUP` ou resistor externo |
+| **4 LEDs** coloridos + **4 resistores de 330 Ω** | *A confirmar no `.fzz`* | Ligue sempre 1 resistor de `330 Ω` em série com cada LED, atentando para a polaridade (perna maior = anodo `+`) |
+| **4 botões** das cores | *A confirmar no `.fzz`* | Conferir pinos e ligação (pull-up interno ou resistor externo) |
+| **1 Buzzer** + **1 resistor de 1 kΩ** | *A confirmar no `.fzz`* | Conferir pino digital/PWM e papel do resistor de `1 kΩ` no esquema |
+| `5V` e `GND` | `5V` / `GND` | Referência comum para botões, catodos dos LEDs e buzzer |
+
+## Passo a passo da montagem
+
+1. **Baixe e abra `Genius-PCB-SCHEMATIC-BREADBOARD.fzz` no Fritzing** (ou visualize `montagem-BREADBOARD.png` / `montagem-SCHEMATIC.png` no tutorial) para anotar os pinos exatos de cada cor e do buzzer.
+2. **Posicione os 4 LEDs e os 6 botões na protoboard** mantendo cada botão alinhado à sua cor correspondente para facilitar a jogabilidade.
+3. **Instale os resistores de `330 Ω`** em série com cada um dos 4 LEDs e o resistor de `1 kΩ` conforme o esquemático.
+4. **Ligue os botões de dificuldade** aos pinos `D12` (Fácil) e `D7` (Difícil) e os demais fios seguindo o `.fzz`.
+5. **Confira polaridade dos LEDs e ausência de curto entre `5V` e `GND`** antes de conectar o cabo USB ao Arduino.
+6. **Opcional — PCB:** o mesmo arquivo `.fzz` contém a aba de layout da PCB (`montagem-PCB.png`) caso queira fabricar a placa definitiva.
 
 ## Cuidados de segurança elétrica
 
-1. **Polaridade e corrente dos LEDs:** verificar anodo/catodo de cada LED e garantir os resistores de `330 Ω` em série antes de energizar os pinos do Arduino Uno.
-2. **Corrente no pino do buzzer:** caso o buzzer seja passivo/ativo ligado diretamente a um pino digital do ATmega328P, manter a corrente por pino dentro dos limites seguros (`<= 20 mA` recomendado, `40 mA` máximo absoluto); o resistor de `1 kΩ` listado nos componentes deve ter sua posição confirmada no esquema.
-3. **Conferência pré-energização:** verificar ausência de curtos entre `5V` e `GND` antes de conectar o Arduino à porta USB.
-
-## Roteiro para concluir a montagem documentada
-
-1. Baixar `Genius-PCB-SCHEMATIC-BREADBOARD.fzz` autenticado no Instructables e abrir no Fritzing.
-2. Exportar o esquemático em PNG/PDF/SVG para `hardware/esquemas/` e preencher a tabela completa de pinos.
-3. Montar em protoboard e validar antes de produzir a PCB.
+- Nunca ligue os LEDs diretamente nos pinos do Arduino Uno sem os resistores de `330 Ω`.
+- Verifique se o buzzer não excede a corrente segura do pino do ATmega328P (`<= 20 mA` recomendado), mantendo o resistor/ligação prevista no esquema.

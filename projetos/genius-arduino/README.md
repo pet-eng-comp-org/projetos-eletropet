@@ -1,46 +1,49 @@
 # Jogo Genius com Arduino
 
-Recriação eletrônica do clássico jogo de memória Genius utilizando Arduino Uno, quatro LEDs coloridos, seis botões (quatro para as cores e dois para seleção de dificuldade) e um buzzer para efeitos sonoros.
+Construa sua própria versão eletrônica do clássico jogo de memória **Genius** com **Arduino Uno**, **4 LEDs coloridos**, **6 botões táteis** (4 para as cores e 2 para escolher a dificuldade) e **1 buzzer** para efeitos sonoros.
 
-| Campo | Estado |
+| Informação | Detalhe |
 | --- | --- |
-| Documentação | Em elaboração; revisão pendente |
-| Validação técnica | Não verificado |
-| Responsável atual | A definir pelo EletroPET |
-| Preparação documental | 01/12/2026 |
 | Plataforma | Arduino Uno |
-| Fontes locais de firmware/CAD | Ainda não importadas (repositório GitLab em HTTP 404) |
+| Nível sugerido | Iniciante (LEDs, botões, buzzer e lógica de jogo) |
+| Repositório citado | `gitlab.com/petengcomp/eletropet/jogo_genius` *(atualmente indisponível — HTTP 404)* |
+| Tutorial original | [Instructables — Jogo Genius Com Arduino](https://www.instructables.com/Jogo-Genius-Com-Arduino/) |
+| Estado neste acervo | Em elaboração; revisão pendente · Validação técnica: Não verificado |
 
-## Navegação
+> [!WARNING]
+> **Aviso sobre o código-fonte:** o repositório original no GitLab (`gitlab.com/petengcomp/eletropet/jogo_genius`) retornou HTTP 404 em `01/12/2026`. Para replicar o projeto neste momento, será necessário baixar o esquema Fritzing (`Genius-PCB-SCHEMATIC-BREADBOARD.fzz`) com conta logada no Instructables e recuperar o código a partir das 8 imagens de código publicadas no tutorial (ou de um backup interno do PET EngComp).
 
-- [Materiais](materiais.csv)
-- [Montagem e segurança elétrica](docs/montagem.md)
-- [Software e recuperação do código](docs/software.md)
-- [Plano e registro de testes](docs/testes.md)
-- [Inventário de arquivos e pendências](docs/inventario.md)
-- [Créditos e fontes](CREDITOS.md)
+## O que você vai precisar
 
-## Funcionamento identificado
+- **1× Arduino Uno** + cabo USB / fonte 5 V
+- **4× LEDs de cores diferentes** + **4× Resistores de 330 Ω**
+- **6× Botões táteis (pushbutton)** (4 para jogar + 2 para dificuldade)
+- **1× Buzzer 5 V** + **1× Resistor de 1 kΩ**
+- Protoboard, jumpers e, opcionalmente, placa PCB
 
-Pela leitura do tutorial [Jogo Genius Com Arduino](https://www.instructables.com/Jogo-Genius-Com-Arduino/):
+Veja a lista completa em [materiais.csv](materiais.csv).
 
-1. Ao energizar, os 4 LEDs piscam em sequência três vezes e passam a piscar em conjunto (*modo standby*) aguardando a escolha de dificuldade.
-2. Dois botões selecionam a dificuldade: pino `12` (fácil: sequência máxima de 9 cores, 15 s de resposta, LED aceso por 1/4 s) e pino `7` (difícil: sequência máxima de 15 cores, 12 s de resposta, LED aceso por 1/8 s).
-3. O Arduino gera uma sequência aleatória e o jogador deve repeti-la nos 4 botões correspondentes antes de esgotar o tempo, com retorno visual/sonoro e mensagens no console serial até vitória ou erro.
+## Passo a passo para replicar
 
-Não houve recuperação do sketch original, compilação nem teste em hardware nesta etapa.
+1. **Separe os componentes:** confira as quantidades e resistores em [materiais.csv](materiais.csv).
+2. **Monte o circuito na protoboard:** consulte os pinos já conhecidos (`12` para fácil e `7` para difícil) e como abrir o esquema completo `.fzz` em [docs/montagem.md](docs/montagem.md).
+3. **Recupere e configure o código:** siga as orientações para recuperar o sketch a partir do tutorial e personalizar os `#define` de dificuldade em [docs/software.md](docs/software.md).
+4. **Teste as duas dificuldades:** valide inicialização, sequência, tempo limite e áudio usando [docs/testes.md](docs/testes.md).
 
-## Limitações e pendências conhecidas
+## Como jogar (regras implementadas no projeto)
 
-- **Repositório de código indisponível (HTTP 404):** o link oficial informado no tutorial (`https://gitlab.com/petengcomp/eletropet/jogo_genius`) retornou HTTP 404 em verificação de 01/12/2026. Existem apenas capturas parciais do código (`codigopt1.png` a `codigopt8.png`) no tutorial.
-- **Pinagem parcial na documentação em texto:** apenas os pinos `12` e `7` (botões de dificuldade) são citados no texto; a pinagem completa dos 4 LEDs, dos 4 botões de cor e do buzzer depende de inspeção do arquivo `Genius-PCB-SCHEMATIC-BREADBOARD.fzz` ou das imagens `montagem-SCHEMATIC.png` e `montagem-BREADBOARD.png`.
-- **Anexo Fritzing com download direto bloqueado:** o acesso direto ao `.fzz` via `content.instructables.com` sem sessão retorna HTTP 403 (CloudFront).
+1. Ao ligar, os **4 LEDs piscam em sequência 3 vezes** e depois passam a piscar todos juntos (*modo standby*) aguardando você escolher o nível:
+   - **Dificuldade Fácil** (botão no pino `12`): sequência máxima de **9 cores**, tempo limite de **15 s** para responder e cada LED acende por **1/4 s** (`250` ms).
+   - **Dificuldade Difícil** (botão no pino `7`): sequência máxima de **15 cores**, tempo limite de **12 s** para responder e cada LED acende por **1/8 s** (`125` ms).
+2. O Arduino mostra uma sequência aleatória de cores (que aumenta em `+1` cor a cada acerto).
+3. Se você completar todas as rodadas do nível escolhido, vence com música de vitória; se errar uma cor ou estourar o tempo, o jogo reinicia para o *standby* aguardando nova escolha de dificuldade.
 
-## Pendências prioritárias
+## Referências e transparência
 
-- [ ] Localizar backup interno do código original no GitLab/arquivos do PET EngComp (ou reconstruir e validar a partir das capturas `codigopt1..8.png` com revisão humana).
-- [ ] Baixar e abrir `Genius-PCB-SCHEMATIC-BREADBOARD.fzz` para registrar o mapa completo de pinos e resistores (incluindo pull-up/pull-down dos 6 botões).
-- [ ] Confirmar licença do tutorial e incorporar código/esquema após revisão.
-- [ ] Executar testes funcionais de dificuldade, temporização, áudio e vitória/derrota.
+- [Inventário de anexos, imagens do código e pendências](docs/inventario.md)
+- [Créditos, fontes e situação de licenças](CREDITOS.md)
+
+> [!NOTE]
+> Validação técnica atual: **Não verificado** neste repositório até a recuperação do sketch e registro dos testes na bancada em [docs/testes.md](docs/testes.md).
 
 [Voltar ao catálogo](../../README.md)
