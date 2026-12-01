@@ -1,37 +1,56 @@
-# Software — Detector de gás e temperatura
+# Software e configuração — Detector de gás e temperatura
 
-## Fonte consultada
+Este guia orienta como preparar a Arduino IDE, configurar suas credenciais e o webhook de alerta, gravar `gas_alert.ino` no **ESP-01** e lidar com compatibilidades atuais.
 
-- [`gas_alert.ino`](https://github.com/andreocunha/Detector_Vazamento_Gas_ESP-01_IFTTT/blob/master/gas_alert.ino) no repositório `andreocunha/Detector_Vazamento_Gas_ESP-01_IFTTT` (commit `a3b6b64201b0e1e0f4c79d3b0bb1baece15e3e75`, blob SHA `dfb8b90d182e2f8d2e7f85ac02b1d9a1ee7ec046`).
-- Tutorial de configuração do IFTTT no `README.md` do mesmo repositório (blob SHA `3fea906470e0c77ff83d10903440a9616b63b086`).
+## 1. O que você precisa instalar
 
-O código não foi incorporado para `firmware/` nesta etapa.
+1. **Arduino IDE** (ou Arduino CLI) com suporte à placa **ESP8266** (selecione **Generic ESP8266 Module** no Gerenciador de Placas).
+2. **Bibliotecas necessárias:**
+   - `DHT sensor library` (`DHT.h`) — da Adafruit (requer `Adafruit Unified Sensor`)
+   - `ESP8266WiFi.h` e `ESP8266HTTPClient.h` (já incluídas no pacote ESP8266)
 
-## Dependências identificadas no sketch
+## 2. Como obter o código
 
-| Cabeçalho | Finalidade | Versão validada |
-| --- | --- | --- |
-| `ESP8266WiFi.h` | Conexão Wi-Fi em modo `WIFI_STA` | Core ESP8266 pendente |
-| `ESP8266HTTPClient.h` | Requisição HTTP GET para webhook IFTTT | Core ESP8266 pendente |
-| `DHT.h` (Adafruit DHT sensor library) | Leitura de temperatura no DHT11 (`GPIO0`) | Pendente |
+Baixe `gas_alert.ino` no repositório [`andreocunha/Detector_Vazamento_Gas_ESP-01_IFTTT`](https://github.com/andreocunha/Detector_Vazamento_Gas_ESP-01_IFTTT) e salve dentro de uma pasta com o mesmo nome: `gas_alert/gas_alert.ino`.
 
-> **Nota de compatibilidade:** `gas_alert.ino` utiliza a assinatura legada `http.begin(url)` (linhas 55 e 66). Em versões mais recentes do core `esp8266` para Arduino, `ESP8266HTTPClient::begin(String)` foi depreciado ou removido em favor de `http.begin(wifiClient, url)`. A compilação atual não foi testada.
+## 3. Configurando Wi-Fi e webhook antes de gravar
 
-## Configurações e parâmetros identificados
+No início de `gas_alert.ino`, preencha suas credenciais locais e a chave do serviço de notificação:
 
-| Parâmetro | Valor no código original | Observação |
-| --- | --- | --- |
-| Monitor serial | `115200` baud | — |
-| Pino do sensor de gás | `2` (`GPIO2`) | Entrada digital; dispara alarme em `LOW` |
-| Pino do DHT11 | `0` (`GPIO0`) | Tipo `DHT11`; dispara alarme quando `t >= 40` °C |
-| Intervalo de leitura | `2500` ms | `delay(2500)` no início do `loop()` |
-| Credenciais Wi-Fi | `ssid`, `password` (mascarados com `*` na origem) | Isolar em `secrets.h` local ignorado pelo Git |
-| IFTTT Webhooks | `key`, `event_name1 = "Alerta_Gas"`, `event_name2 = "Alerta_Fogo"` | Requisição para `http://maker.ifttt.com/trigger/<evento>/with/key/<key>` |
+```cpp
+char ssid[] = "SUA_REDE_WIFI";         // Nome da sua rede Wi-Fi
+char password[] = "SUA_SENHA_WIFI";    // Senha da sua rede Wi-Fi
 
-## Roteiro de preparação — ainda não executado
+String key = "SUA_CHAVE_WEBHOOK";      // Chave secreta do serviço de alerta
+String event_name1 = "Alerta_Gas";     // Nome do evento para gás
+String event_name2 = "Alerta_Fogo";    // Nome do evento para alta temperatura
+```
 
-1. Definir com a comissão a importação ou manutenção externa de `gas_alert.ino` (na futura pasta `firmware/gas_alert/gas_alert.ino`).
-2. Instalar Arduino IDE/CLI, pacote de placa `esp8266` (Generic ESP8266 Module) e biblioteca `DHT`, registrando as versões exatas.
-3. Separar `ssid`, `password` e `key` do IFTTT em arquivo local ignorado pelo Git (`.gitignore` já ignora `secrets.h`).
-4. Avaliar a migração do endpoint IFTTT Webhooks (atualmente pago no IFTTT e via HTTP simples) para solução local ou HTTPS institucional, se necessário.
-5. Compilar, gravar com adaptador USB-UART de 3,3 V e executar o plano em [testes](testes.md).
+> [!NOTE]
+> **Sobre o IFTTT Webhooks:** no tutorial original (2020), o `README.md` do repositório mostra o passo a passo para criar uma *applet* **Webhooks → Notifications** gratuita no IFTTT. Atualmente, o uso de Webhooks no IFTTT requer plano pago; para replicar sem custo, você pode substituir as URLs em `sendAlarmGas()` e `sendAlarmFogo()` por outro serviço compatível (como ntfy.sh, bot do Telegram ou um servidor local na sua rede).
+
+## 4. Como gravar no ESP-01
+
+1. Encaixe o ESP-01 em um **gravador USB-UART de 3,3 V** em modo de gravação (`GPIO0` conectado ao `GND` durante a energização/reset).
+2. Na Arduino IDE, vá em **Ferramentas → Placa** e selecione **Generic ESP8266 Module**.
+3. Clique em **Carregar (Upload)**.
+4. Após gravar, desconecte `GPIO0` do `GND` (ou mude a chave do gravador para modo UART/execução), abra o **Monitor Serial** a **`115200` baud** e confira a conexão Wi-Fi e o IP exibido.
+
+## 5. Como o código funciona
+
+- A cada `2500` ms, o `loop()` verifica `digitalRead(2)` (saída digital do MQ-9):
+  - Quando vai a `LOW` e `flagGas == 0`, marca `flagGas = 1` e chama `sendAlarmGas()`.
+  - Quando volta a `HIGH`, zera `flagGas = 0` para permitir novos alertas futuros.
+- Em seguida, lê a temperatura via `dht.readTemperature()`:
+  - Se retornar `NaN`, imprime falha no serial e aguarda o próximo ciclo.
+  - Se `t >= 40` e `flagFogo == 0`, marca `flagFogo = 1` e chama `sendAlarmFogo()`; quando `t < 40`, zera `flagFogo = 0`.
+
+## 6. Solução de problemas ao compilar em versões atuais
+
+- **Erro de compilação em `http.begin("http://...")`:** versões mais novas do core `esp8266` exigem passar um `WiFiClient` antes da URL:
+  ```cpp
+  WiFiClient client;
+  HTTPClient http;
+  http.begin(client, "http://maker.ifttt.com/trigger/" + event_name1 + "/with/key/" + key);
+  ```
+- **Queda de Wi-Fi:** no código original, `WiFi.begin(...)` só roda no `setup()`. Se o roteador reiniciar, o ESP-01 precisará ser reiniciado (ou receber uma checagem `WiFi.status() != WL_CONNECTED` no `loop()`).

@@ -1,38 +1,64 @@
-# Software — Tranca elétrica com biometria e RFID
+# Software e configuração — Tranca elétrica com biometria e RFID
 
-## Fontes consultadas
+Como o **Arduino Nano** tem pouca memória Flash/RAM, o projeto é dividido em **3 programas separados** que você deve gravar em sequência na placa. Siga os passos abaixo na ordem exata!
 
-Arquivos lidos diretamente em [`andreocunha/PET_Tranca_EngComp`](https://github.com/andreocunha/PET_Tranca_EngComp) no commit `ae654726c88f17eb17d03595b590ad84f251f17f`:
+## 1. O que você precisa instalar
 
-- `Cadastro_Biometria/` (`Cadastro_Biometria.ino`, `apagaDigital.ino`, `cadastraDigital.ino`, `mostraDigitais.ino`, `readnumber.ino`)
-- `Cadastro_RFID/` (`Cadastro_RFID.ino`)
-- `Leitura_Cartao_e_Biometria/` (`Leitura_Cartao_e_Biometria.ino`, `leituraBiometrica.ino`, `leituraRfid.ino`, `nomeDoUsuario.ino`)
+1. **Arduino IDE** (selecione **Ferramentas → Placa → Arduino Nano** e verifique o **Processador**: *ATmega328P* ou *ATmega328P (Old Bootloader)* dependendo da sua placa).
+2. **Bibliotecas necessárias** (disponíveis no repositório [`andreocunha/PET_Tranca_EngComp`](https://github.com/andreocunha/PET_Tranca_EngComp) e no Gerenciador de Bibliotecas):
+   - `Adafruit_Fingerprint.h` (arquivo `Adafruit-Fingerprint-Sensor-Library-master.zip`)
+   - `MFRC522.h` (arquivo `MFRC522.zip`)
+   - `SSD1306Ascii` (`SSD1306Ascii.h` e `SSD1306AsciiAvrI2c.h` — instalada pelo Gerenciador de Bibliotecas da Arduino IDE; usa muito menos RAM que a biblioteca gráfica padrão)
+   - `SoftwareSerial.h`, `SPI.h` e `Wire.h` (já inclusas no Arduino)
 
-Os arquivos (incluindo os dois `.zip` de bibliotecas) não foram importados para este repositório nesta etapa.
+## 2. Como baixar os códigos
 
-## Dependências identificadas
+Baixe ou clone [`andreocunha/PET_Tranca_EngComp`](https://github.com/andreocunha/PET_Tranca_EngComp). Você verá três pastas de sketches:
 
-| Biblioteca / Cabeçalho | Uso | Origem no repositório original | Versão validada |
-| --- | --- | --- | --- |
-| `Adafruit_Fingerprint.h` | Leitor biométrico FPM10A (`57600` baud) | `Adafruit-Fingerprint-Sensor-Library-master.zip` | Pendente |
-| `MFRC522.h` | Leitor RFID 13,56 MHz (SPI) | `MFRC522.zip` | Pendente |
-| `SSD1306Ascii.h` e `SSD1306AsciiAvrI2c.h` | Display OLED 128×32 I2C (`0x3C`) com baixo uso de RAM | Instalação externa (Library Manager) | Pendente |
-| `SoftwareSerial.h`, `SPI.h`, `Wire.h` | Comunicação serial em software, SPI e I2C | Bibliotecas padrão do core `arduino:avr` | Core pendente |
+1. `Cadastro_Biometria/` (5 abas)
+2. `Cadastro_RFID/` (1 arquivo)
+3. `Leitura_Cartao_e_Biometria/` (4 abas)
 
-## Fluxo dos três sketches
+## 3. Passo 1 — Cadastrar as digitais (`Cadastro_Biometria.ino`)
 
-1. **`Cadastro_Biometria.ino`:** conecta ao sensor FPM10A em `57600` baud (`SoftwareSerial(2, 3)`), exibe menu no monitor serial (`9600` baud) com opções `1` (cadastrar), `2` (remover) e `3` (listar digitais armazenadas na memória interna do sensor).
-2. **`Cadastro_RFID.ino`:** inicializa o MFRC522 e imprime no monitor serial (`9600` baud) o UID em hexadecimal formatado com dois pontos (`XX:XX:XX:XX`) quando um cartão/tag compatível é aproximado.
-3. **`Leitura_Cartao_e_Biometria.ino`:** executa `leituraBiometrica()` e `leituraRfid()` no `loop()`.
-   - Na leitura biométrica válida (`ID != -1`), chama `nomeDoUsuario(ID)`, exibe identificação no OLED, aciona `trancaRele` por `250` ms e retorna ao repouso. Em caso de falha na busca (`fingerFastSearch()`), exibe `"NEGADO!"` e acende o LED vermelho por `1200` ms.
-   - Na leitura RFID, compara o UID com os valores configurados em `leituraRfid.ino` (no repositório original, substituídos por `"00:00:00:00"` como placeholder), chamando `permitido()` (pulso de `250` ms em `trancaRele`) ou `negado()` (`2000` ms de `"NEGADO!"`).
+1. Abra `Cadastro_Biometria/Cadastro_Biometria.ino` na Arduino IDE (todas as 5 abas serão abertas juntas) e carregue para o Arduino Nano.
+2. Abra o **Monitor Serial** ajustado para **`9600` baud**.
+3. O sensor deve responder `Sensor biometrico encontrado!` e exibir o menu:
+   - Digite `1` para cadastrar uma nova digital (escolha o número de `ID` quando pedido e anote o `ID` de cada pessoa).
+   - Digite `2` para apagar uma digital.
+   - Digite `3` para listar os `ID`s já gravados na memória interna do FPM10A (ele guarda até 128 digitais mesmo desligado da energia).
 
-## Privacidade e higienização antes de importar
+## 4. Passo 2 — Descobrir o código dos cartões RFID (`Cadastro_RFID.ino`)
 
-O arquivo `Leitura_Cartao_e_Biometria/nomeDoUsuario.ino` no repositório original mapeia intervalos numéricos de `ID` para nomes de antigos usuários exibidos no display OLED. **Esses nomes pessoais não foram copiados para este acervo.** Em uma futura consolidação em `firmware/`, substituir por um mapeamento genérico/local ignorado pelo Git ou manter apenas identificadores de exemplo.
+1. Abra `Cadastro_RFID/Cadastro_RFID.ino` e carregue para o Arduino Nano.
+2. Abra o **Monitor Serial** a **`9600` baud**.
+3. Aproxime cada cartão, chaveiro tag ou celular com NFC do leitor MFRC522.
+4. Anote o código hexadecimal exibido na tela (exemplo fictício: `A1:B2:C3:D4`) para cada cartão autorizado.
 
-## Roteiro de preparação — ainda não executado
+## 5. Passo 3 — Configurar e gravar o código principal (`Leitura_Cartao_e_Biometria.ino`)
 
-1. Auditar licenças das bibliotecas `.zip` e decidir entre mantê-las via Gerenciador de Bibliotecas com versão fixada ou referenciadas.
-2. Instalar Arduino IDE/CLI, selecionar placa `Arduino Nano` (`arduino:avr:nano`), registrar versões exatas do core e das 3 bibliotecas.
-3. Compilar os três sketches, corrigir inicialização segura de `trancaRele` no `setup()` e executar os casos em [testes](testes.md).
+Abra `Leitura_Cartao_e_Biometria/Leitura_Cartao_e_Biometria.ino` (4 abas) e personalize **duas abas** antes de gravar:
+
+1. **Na aba `leituraRfid.ino`:** substitua os placeholders `"00:00:00:00"` pelos UIDs reais que você anotou no Passo 2:
+   ```cpp
+   if (strID.indexOf("A1:B2:C3:D4") >= 0) {
+     permitido();
+   }
+   else if (strID.indexOf("11:22:33:44") >= 0) {
+     permitido();
+   }
+   ```
+2. **Na aba `nomeDoUsuario.ino`:** substitua os `ID`s e nomes de exemplo pelos `ID`s cadastrados no Passo 1 (mantendo seus dados locais — não publique listas reais de usuários no GitHub):
+   ```cpp
+   if (ID == 0 || ID == 1) {
+     Serial.println(F("Usuario 1"));
+     oled.println("Usuario 1");
+   }
+   ```
+3. **Carregue `Leitura_Cartao_e_Biometria.ino`** para o Arduino Nano. A partir daqui a tranca está pronta para operar de forma autônoma!
+
+## 6. Dicas e solução de problemas
+
+- **"NAO foi possivel encontrar o sensor biometrico."**: inverta os fios `TX` e `RX` do FPM10A entre `D2` e `D3` e confira a alimentação de `5 V` do sensor.
+- **Display OLED não acende:** confirme se o endereço I2C do seu módulo é `0x3C` (ou altere `#define I2C_ADDRESS 0x3C` para `0x3D` se necessário) e confira `A4`/`A5`.
+- **Relé acionado invertido ao ligar:** adicione `digitalWrite(trancaRele, LOW);` no `setup()` (ou `HIGH` caso use módulo relé ativo em `LOW`, invertendo também `permitido()` e `nomeDoUsuario()`).

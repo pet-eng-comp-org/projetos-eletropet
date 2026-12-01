@@ -1,20 +1,23 @@
-# Plano e registro de testes — Alimentador automático com ATtiny85
+# Roteiro e registro de testes — Alimentador automático com ATtiny85
 
-Estado inicial: **não executado**. O firmware e as bibliotecas ainda precisam ser recuperados.
+Após recuperar `attiny85watch.ino` e montar o circuito em protoboard, execute as verificações abaixo.
 
-## Ambiente a registrar
+> [!NOTE]
+> Estado atual no acervo: **não executado / pendente** (aguardando recuperação de `attiny85watch.ino` e das 3 bibliotecas).
+
+## Ambiente do teste (preencha ao executar)
 
 - Data, responsável e revisor: pendentes.
-- Origem do código recuperado (`attiny85watch.ino` e 3 bibliotecas): pendente.
-- Core ATtiny, clock/fusíveis, programador ISP e versão da Arduino IDE/CLI: pendentes.
+- Origem do código recuperado e bibliotecas usadas: pendentes.
+- Core ATtiny, clock configurado, programador ISP e versão da Arduino IDE/CLI: pendentes.
 
-| ID | Procedimento | Resultado esperado | Resultado observado | Estado | Evidência |
+| ID | O que testar | Resultado esperado | Resultado observado | Estado | Evidência |
 | --- | --- | --- | --- | --- | --- |
-| T01 | Recuperar código/bibliotecas e compilar para ATtiny85 | Compilação concluída dentro dos limites de flash/SRAM (8 KB / 512 B) | Não executado | Pendente | — |
-| T02 | Gravar bootloader/fusíveis e firmware via ISP | Gravação e verificação sem erros | Não executado | Pendente | — |
-| T03 | Energizar em bancada e testar exibição no OLED 0,96" | Horário legível no display sem travamentos | Não executado | Pendente | — |
-| T04 | Ajustar hora e alarme pelos dois botões táteis | Navegação e alteração de horário responsivas (com *debounce*) | Não executado | Pendente | — |
-| T05 | Aguardar transição para o horário programado | Saída de acionamento dispara relé/motor pelo tempo previsto sem resetar o ATtiny85 | Não executado | Pendente | — |
-| T06 | Avaliar autonomia e queda de tensão na pilha CR2032 durante acionamento | Medir tensão da célula em repouso e sob carga | Não executado | Pendente | — |
+| T01 | Compilar `attiny85watch.ino` para ATtiny85 | Compilação cabe dentro dos 8 KB de Flash / 512 B de SRAM | Não executado | Pendente | — |
+| T02 | Gravar bootloader/fuses e firmware via ISP | Gravação concluída e verificada sem erros | Não executado | Pendente | — |
+| T03 | Ligar circuito com display OLED 0,96" | Horário aparece nítido no OLED sem travar | Não executado | Pendente | — |
+| T04 | Ajustar hora e horário do disparo pelos 2 botões | Botões respondem de forma estável | Não executado | Pendente | — |
+| T05 | Aguardar o horário programado | Relé aciona o motor *vibracall* pelo tempo previsto sem reiniciar o chip | Não executado | Pendente | — |
+| T06 | Medir tensão da bateria CR2032 em repouso e durante o acionamento | Verificar se a tensão não cai abaixo do mínimo de operação do ATtiny85 | Não executado | Pendente | — |
 
-Atualizar o README e o catálogo apenas após recuperar os arquivos e registrar evidências nesta tabela.
+Atualize o `README.md` e o catálogo principal apenas após registrar as evidências nesta tabela.

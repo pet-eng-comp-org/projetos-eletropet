@@ -1,38 +1,39 @@
 # Montagem — Sensor de ré
 
-Estado: **em elaboração; pinagem lógica extraída do firmware, aguardando conferência detalhada de `Esquematico_SensorPET.jpg` para resistores, potenciômetro e backlight do LCD**.
+Este guia mostra exatamente onde ligar cada pino do **Display LCD 16×2**, do **HC-SR04**, do **buzzer** e dos **4 LEDs** no **Arduino Uno**.
 
-## Referências
+> [!NOTE]
+> Você também pode abrir a imagem [`Esquematico_SensorPET.jpg`](https://github.com/BellaGratts/SensorDeRe/blob/main/Esquematico_SensorPET.jpg) no repositório original ou inspecionar a montagem interativa no [Tinkercad](https://www.tinkercad.com/things/aId6H0RIsX6).
 
-- Tutorial original: [Sensor De Ré](https://www.instructables.com/Sensor-De-R%C3%A9/).
-- Esquema citado no repositório original: `Esquematico_SensorPET.jpg` em [`BellaGratts/SensorDeRe`](https://github.com/BellaGratts/SensorDeRe) e simulação no [Tinkercad](https://www.tinkercad.com/things/aId6H0RIsX6).
+## Ferramentas e alimentação
 
-## Conexões identificadas pelo firmware (`Código_SensorPET.ino`)
+- Protoboard, cabos jumper, cabo USB para Arduino Uno e multímetro.
+- Alimentação: `5 V` via porta USB do Arduino Uno (todos os módulos deste projeto trabalham nativamente em 5 V).
 
-| Origem (Arduino Uno) | Destino | Função / Sinal | Evidência e observação |
+## Tabela de conexões (confirmada em `Código_SensorPET.ino`)
+
+| Pino no Arduino Uno | Componente | Pino no módulo / componente | Função |
 | --- | --- | --- | --- |
-| `D2` | LCD 16×2 (`RS`) | Seleção de registro | `LiquidCrystal lcd(2, 3, 4, 5, 6, 7);` |
-| `D3` | LCD 16×2 (`E`) | Enable | Mesmo construtor `LiquidCrystal` |
-| `D4` | LCD 16×2 (`D4`) | Barramento de dados (4 bits) | Mesmo construtor `LiquidCrystal` |
-| `D5` | LCD 16×2 (`D5`) | Barramento de dados (4 bits) | Mesmo construtor `LiquidCrystal` |
-| `D6` | LCD 16×2 (`D6`) | Barramento de dados (4 bits) | Mesmo construtor `LiquidCrystal` |
-| `D7` | LCD 16×2 (`D7`) | Barramento de dados (4 bits) | Mesmo construtor `LiquidCrystal` |
-| `D8` | HC-SR04 (`ECHO`) | Entrada de eco (`INPUT`) | `#define echo 8` |
-| `D9` | HC-SR04 (`TRIG`) | Disparo do pulso (`OUTPUT`) | `#define gatilho 9` |
-| `D10` | Piezo buzzer (`+`) | Saída PWM/tom (`tone`) | `#define buz 10` (confirmar resistor em série no esquema) |
-| `A0` | LED Azul (`75..100` cm) | Saída digital (`OUTPUT`) | `#define LedAzul A0` (via resistor limitador) |
-| `A1` | LED Verde (`50..74` cm) | Saída digital (`OUTPUT`) | `#define LedVerde A1` (via resistor limitador) |
-| `A2` | LED Amarelo (`25..49` cm) | Saída digital (`OUTPUT`) | `#define LedAmarelo A2` (via resistor limitador) |
-| `A3` | LED Vermelho (`0..24` cm) | Saída digital (`OUTPUT`) | `#define LedVermelho A3` (via resistor limitador) |
-| `5V` / `GND` | HC-SR04, LCD, potenciômetro (`V0`) e catodos | Alimentação e terra comum | Confirmar resistor do backlight (`220 Ω`) e pino `RW` do LCD ligado ao `GND` em `Esquematico_SensorPET.jpg` |
+| `D2` | LCD 16×2 | `RS` | Seleção de registro |
+| `D3` | LCD 16×2 | `E` | Enable |
+| `D4` | LCD 16×2 | `D4` | Dados 4 bits |
+| `D5` | LCD 16×2 | `D5` | Dados 4 bits |
+| `D6` | LCD 16×2 | `D6` | Dados 4 bits |
+| `D7` | LCD 16×2 | `D7` | Dados 4 bits |
+| `D8` | HC-SR04 | `ECHO` | Retorno do pulso ultrassônico |
+| `D9` | HC-SR04 | `TRIG` | Disparo do pulso ultrassônico |
+| `D10` | Piezo buzzer | Terminal positivo (`+`) | Saída de áudio (`tone`) — confirmar resistor em série em `Esquematico_SensorPET.jpg` |
+| `A0` | LED Azul (`75..100` cm) | Anodo (`+`) via resistor `330 Ω` | Indicador de distância longa |
+| `A1` | LED Verde (`50..74` cm) | Anodo (`+`) via resistor `330 Ω` | Indicador de distância média-longa |
+| `A2` | LED Amarelo (`25..49` cm) | Anodo (`+`) via resistor `330 Ω` | Indicador de atenção |
+| `A3` | LED Vermelho (`0..24` cm) | Anodo (`+`) via resistor `330 Ω` | Indicador de proximidade crítica |
+| `5V` e `GND` | HC-SR04, LCD, potenciômetro e catodos | `VCC`/`GND`/`V0`/`RW`/`A`/`K` | Conferir `RW` no `GND`, potenciômetro no `V0` (contraste) e resistor `220 Ω` no backlight (`A`) |
 
-## Cuidados de segurança elétrica
+## Passo a passo da montagem
 
-1. **Compatibilidade 5 V:** todos os componentes listados (Arduino Uno, HC-SR04 e LCD 16×2 padrão HD44780) operam em **5 V**, dispensando conversão de nível lógico neste arranjo.
-2. **Limitação de corrente em LEDs, backlight e buzzer:** conferir antes de energizar que cada LED possui resistor limitador (330 Ω), que o backlight do LCD (pinos `A`/`K`) possui resistor limitador (220 Ω) e que o pino `RW` do LCD está ligado ao `GND`.
-3. **Potenciômetro de contraste (`V0`):** evitar curto-circuito entre `5V` e `GND` ao ligar os terminais extremos do potenciômetro na protoboard.
-
-## Roteiro para concluir a montagem documentada
-
-1. Inspecionar `Esquematico_SensorPET.jpg` (após confirmação de licença/importação para `hardware/esquemas/`) e confirmar a alocação exata dos cinco resistores de 330 Ω e do resistor de 220 Ω.
-2. Montar em protoboard com fonte/USB desligada, conferir ligações e executar os testes em [testes](testes.md).
+1. **Distribua `5V` e `GND`** nos barramentos laterais da protoboard.
+2. **Monte o LCD 16×2:** encaixe o display na protoboard, ligue `VSS` e `RW` ao `GND`, `VDD` ao `5V`, `V0` ao pino central do potenciômetro (extremos em `5V` e `GND`), o backlight (`A` via resistor `220 Ω` ao `5V` e `K` ao `GND`), e os 6 pinos de controle/dados em `D2`–`D7` conforme a tabela.
+3. **Instale o HC-SR04:** aponte os transdutores para uma área livre e conecte `VCC` → `5V`, `GND` → `GND`, `TRIG` → `D9` e `ECHO` → `D8`.
+4. **Instale os 4 LEDs em fila:** ligue os catodos (`-`) ao `GND` e cada anodo (`+`) através de um resistor de `330 Ω` aos pinos `A0` (Azul), `A1` (Verde), `A2` (Amarelo) e `A3` (Vermelho). (No Arduino Uno, os pinos analógicos `A0`–`A3` funcionam normalmente como saídas digitais.)
+5. **Instale o buzzer:** conecte o negativo ao `GND` e o positivo ao pino `D10` (conferindo em `Esquematico_SensorPET.jpg` o resistor em série).
+6. **Confira tudo antes de conectar o USB:** garanta que o potenciômetro não esteja fechando curto entre `5V` e `GND`.

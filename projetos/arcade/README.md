@@ -1,53 +1,48 @@
 # Arcade de jogos antigos
 
-Estação de entretenimento retrô construída com Raspberry Pi de entrada (Pi 1/Zero), sistema RetroPie, joystick e botões arcade ligados a controladores USB e gabinete em madeira.
+Construa um fliperama retrô de mesa usando um **Raspberry Pi**, o sistema **RetroPie**, um **joystick** e **botões arcade** ligados por placas controladoras USB dentro de um gabinete de madeira personalizado.
 
-| Campo | Estado |
+| Informação | Detalhe |
 | --- | --- |
-| Documentação | Em elaboração; revisão pendente |
-| Validação técnica | Não verificado |
-| Responsável atual | A definir pelo EletroPET |
-| Preparação documental | 01/12/2026 |
-| Plataforma | Raspberry Pi (1 / Zero) + RetroPie + controladores USB |
-| Fontes locais de esquemas/imagens | Ainda não importadas |
+| Plataforma | Raspberry Pi (1 / Zero ou superior compatível com RetroPie) |
+| Nível sugerido | Iniciante (montagem mecânica, USB e gravação de sistema em SD) |
+| Tutorial original | [Instructables — Arcade De Jogos Antigos](https://www.instructables.com/Arcade-De-Jogos-Antigos/) |
+| Estado neste acervo | Em elaboração; revisão pendente · Validação técnica: Não verificado |
 
-## Navegação
+## O que você vai precisar
 
-- [Materiais](materiais.csv)
-- [Montagem e segurança elétrica](docs/montagem.md)
-- [Software e configuração do RetroPie](docs/software.md)
-- [Plano e registro de testes](docs/testes.md)
-- [Inventário de arquivos e pendências](docs/inventario.md)
-- [Créditos e fontes](CREDITOS.md)
+- **1× Raspberry Pi** (no projeto original: Pi 1 ou Pi Zero) + fonte 5 V dedicada + cartão microSD (>= 16 GB)
+- **1× Kit joystick + botões arcade** com **placa controladora USB** (*USB arcade encoder*) e chicotes
+- **1× Monitor / tela HDMI** e cabo compatível
+- Estrutura de madeira perfurada para montar os controles e acomodar os componentes
 
-## Funcionamento identificado
+Veja a lista detalhada com observações sobre adaptadores em [materiais.csv](materiais.csv).
 
-Pela leitura do tutorial [Arcade De Jogos Antigos](https://www.instructables.com/Arcade-De-Jogos-Antigos/):
+## Passo a passo para replicar
 
-1. Os botões de ação/comando e os quatro eixos direcionais do joystick são ligados individualmente às entradas de um ou mais controladores USB (*USB arcade encoders*).
-2. O controlador USB e o monitor são conectados ao Raspberry Pi (modelo 1 ou Zero no projeto original), acondicionados em uma estrutura de madeira perfurada sob medida.
-3. O sistema operacional RetroPie é gravado e inicializado no Raspberry Pi, onde cada entrada do controle USB é mapeada e os jogos compatíveis são carregados legalmente.
+1. **Separe os componentes:** confira se há necessidade de adaptador mini-HDMI ou USB OTG caso escolha um Raspberry Pi Zero em [materiais.csv](materiais.csv).
+2. **Ligue os botões ao encoder USB e construa o gabinete:** conecte os microswitches do joystick e dos botões à placa controladora USB e monte a estrutura seguindo [docs/montagem.md](docs/montagem.md).
+3. **Instale e configure o RetroPie:** grave a imagem oficial do RetroPie no microSD e faça o mapeamento inicial dos botões seguindo [docs/software.md](docs/software.md).
+4. **Teste antes de fechar o gabinete:** valide controles, imagem, som e temperatura seguindo [docs/testes.md](docs/testes.md).
 
-Não houve montagem, gravação de imagem nem teste físico nesta etapa.
+## Como usar
 
-## Como avançar para a reprodução
+1. Ligue o monitor e o Raspberry Pi na tomada.
+2. Após o boot no **EmulationStation**, navegue pelos consoles usando o joystick e selecione um jogo com o botão configurado como `A` / `Start`.
+3. Sempre encerre o sistema pelo menu (**Quit → Shutdown System**) antes de desligar a tomada para não corromper o cartão microSD.
 
-1. Recuperar a imagem `Arcade Schematic.png` do tutorial original (após conferência de licença/autoria) ou elaborar um diagrama próprio para `hardware/esquemas/`.
-2. Definir o modelo exato de Raspberry Pi, placa controladora USB (1 ou 2 jogadores), monitor/cabo de vídeo e fonte de alimentação no [inventário de materiais](materiais.csv).
-3. Instalar a imagem do RetroPie compatível com o modelo escolhido seguindo [software](docs/software.md).
-4. Validar controles, vídeo, áudio e aquecimento em bancada antes de fechar o gabinete e registrar em [testes](docs/testes.md).
+## Dicas e pontos de atenção
 
-## Limitações e pendências conhecidas
+- **Direitos autorais de jogos:** utilize apenas jogos livres (*homebrew*) ou adquiridos legalmente pelas fornecedoras oficiais; nunca hospede ROMs comerciais neste repositório.
+- **Escolha do Raspberry Pi:** o tutorial original usa um Raspberry Pi 1/Zero (suficiente para consoles de 8/16 bits), mas modelos mais recentes (como Pi 3/4) rodam mais sistemas com folga e dispensam adaptadores OTG.
+- **Dimensões da caixa de madeira:** o tutorial original não inclui medidas de corte; meça primeiro o diâmetro da furação dos seus botões (geralmente 28 mm ou 30 mm) e a altura interna do joystick antes de cortar a madeira.
 
-- **Ausência de código próprio e medidas mecânicas:** o tutorial não fornece código customizado, arquivo CAD/corte do gabinete de madeira nem lista detalhada de quantidades de botões, cabos e fonte.
-- **Direitos autorais de jogos (ROMs):** nenhuma ROM protegida por direitos autorais deve ser incluída neste repositório; utilizar apenas títulos adquiridos legalmente ou jogos livres/*homebrew* para testes.
-- **Desempenho em Raspberry Pi 1/Zero:** modelos de entrada limitam a emulação de sistemas mais exigentes; confirmar sistemas compatíveis antes de reproduzir.
+## Referências e transparência
 
-## Pendências prioritárias
+- [Inventário de imagens e pendências](docs/inventario.md)
+- [Créditos, fontes e situação de licenças](CREDITOS.md)
 
-- [ ] Completar quantidades exatas de botões, controladores USB, fonte e dimensões do gabinete.
-- [ ] Inspecionar `Arcade Schematic.png` e registrar o mapa completo de ligações do encoder USB.
-- [ ] Confirmar licença do tutorial e autoria do esquema/fotos antes de importar imagens.
-- [ ] Executar testes funcionais de inicialização, mapeamento de botões e estabilidade térmica.
+> [!NOTE]
+> Validação técnica atual: **Não verificado** neste repositório até o registro dos testes na bancada em [docs/testes.md](docs/testes.md).
 
 [Voltar ao catálogo](../../README.md)

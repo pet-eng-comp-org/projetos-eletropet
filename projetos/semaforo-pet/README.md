@@ -1,48 +1,55 @@
 # SemáforoPet
 
-Simulador de semáforo veicular baseado em Arduino Uno R3, com três LEDs (verde, amarelo e vermelho) e acionamento inicial por botão tátil com trava lógica contínua.
+Monte um simulador simples de semáforo veicular com **Arduino Uno**, **3 LEDs** (verde, amarelo e vermelho) e **botão de partida** com resistor pull-down — ótimo projeto introdutório para praticar saídas digitais, entrada com botão e temporização.
 
-| Campo | Estado |
+| Informação | Detalhe |
 | --- | --- |
-| Documentação | Em elaboração; revisão pendente |
-| Validação técnica | Não verificado |
-| Responsável atual | A definir pelo EletroPET |
-| Preparação documental | 01/12/2026 |
 | Plataforma | Arduino Uno R3 |
-| Fontes locais de firmware/CAD | Ainda não importadas |
+| Nível sugerido | Iniciante (primeiro projeto com Arduino) |
+| Demonstração em vídeo | [YouTube — SemáforoPet em funcionamento](https://www.youtube.com/watch?v=QE1rujrT32k) |
+| Código original | [aandrelouis/SemaforoPet](https://github.com/aandrelouis/SemaforoPet) |
+| Tutorial original | [Instructables — SemáforoPet](https://www.instructables.com/Sem%C3%A1foroPet/) |
+| Estado neste acervo | Em elaboração; revisão pendente · Validação técnica: Não verificado |
 
-## Navegação
+## O que você vai precisar
 
-- [Materiais](materiais.csv)
-- [Montagem e pinagem](docs/montagem.md)
-- [Software e divergências do texto](docs/software.md)
-- [Plano e registro de testes](docs/testes.md)
-- [Inventário de arquivos e pendências](docs/inventario.md)
-- [Créditos e fontes](CREDITOS.md)
+- **1× Arduino Uno R3** + cabo USB / fonte 5 V
+- **3× LEDs de 5 mm** (1 verde, 1 amarelo e 1 vermelho)
+- **3× Resistores limitadores** para os LEDs (`220 Ω` a `1 kΩ` — ver observação abaixo)
+- **1× Botão tátil (*pushbutton*)** (o tutorial lista 2 unidades, mas o código lê apenas 1 botão no pino `4`) + **1× Resistor de `10 kΩ`** (pull-down)
+- Protoboard, jumpers e, opcionalmente, PCB (`semaforo.brd`)
 
-## Funcionamento identificado
+Veja a lista completa em [materiais.csv](materiais.csv).
 
-Pela leitura direta de `Semaforo.ino` em [`aandrelouis/SemaforoPet`](https://github.com/aandrelouis/SemaforoPet):
+## Passo a passo para replicar
 
-1. Os pinos `11` (`verde`), `12` (`amarelo`) e `13` (`vermelho`) são configurados como saída (`OUTPUT`), e o pino `4` é configurado como entrada (`INPUT`) para o botão de partida.
-2. Enquanto o botão em `4` não for pressionado (`HIGH`) e `modo == 0`, o semáforo permanece apagado.
-3. Após o primeiro acionamento do botão em `4`, o ciclo executa continuamente (`modo = 1`):
-   - Verde aceso por `4000` ms;
-   - Amarelo aceso por `1000` ms;
-   - Vermelho aceso por `3000` ms.
+1. **Separe os componentes:** confira LEDs, resistores e botão em [materiais.csv](materiais.csv).
+2. **Monte o circuito na protoboard:** ligue os LEDs nos pinos `11`, `12` e `13` e o botão com pull-down de `10 kΩ` no pino `4` seguindo [docs/montagem.md](docs/montagem.md).
+3. **Grave o código `Semaforo.ino`:** baixe e envie para o Arduino Uno sem necessidade de bibliotecas extras seguindo [docs/software.md](docs/software.md).
+4. **Teste o ciclo:** pressione o botão de início e valide os tempos de `4 s`, `1 s` e `3 s` em [docs/testes.md](docs/testes.md).
 
-Não houve compilação nem teste em hardware físico nesta etapa.
+## Como funciona na prática
 
-## Limitações e divergências identificadas por leitura
+1. Ao energizar o Arduino, todos os LEDs ficam apagados até que você aperte o botão ligado ao pino `4`.
+2. Após o primeiro clique, o semáforo entra em ciclo contínuo:
+   - **Verde (`11`)** aceso por `4` segundos (`4000` ms);
+   - **Amarelo (`12`)** aceso por `1` segundo (`1000` ms);
+   - **Vermelho (`13`)** aceso por `3` segundos (`3000` ms).
+3. Para parar e voltar a aguardar o botão, aperte o botão `RESET` do Arduino.
 
-- **Inversão na explicação textual do tutorial:** o Passo 4 do tutorial no Instructables descreve por engano "pinos de 13 a 11 como INPUT e o pino 4 como OUTPUT", porém o código real (`Semaforo.ino`) faz o oposto e correto (`11`, `12` e `13` como `OUTPUT`; `4` como `INPUT`).
-- **Quantidade de botões e valores de resistores:** o Passo 1 lista `2 Push Button`, `3 Resistências de 1k ohms` e `1 Resistencia de 10k ohms` (além de uma foto nomeada `Resistor 220R.jpg`), enquanto `Semaforo.ino` lê apenas um botão no pino `4` (com pull-down). Conferir em `Semaforo 1.0 - fitzing.fzz` e `semaforo.brd` se o segundo botão é reset físico ou reserva na PCB.
-- **Ciclo irreversível após partida:** uma vez `modo = 1`, o ciclo só interrompe com reset físico do Arduino.
+## Dicas e pontos de atenção
 
-## Pendências prioritárias
+> [!TIP]
+> **Correção importante em relação ao texto do Instructables:** na explicação escrita do tutorial, o texto inverteu por engano os modos dos pinos (escrevendo `13..11` como `INPUT` e `4` como `OUTPUT`). O arquivo [`Semaforo.ino`](https://github.com/aandrelouis/SemaforoPet/blob/main/Semaforo.ino) publicado no GitHub está **correto** (`11..13` como `OUTPUT` e `4` como `INPUT`).
 
-- [ ] Confirmar licença de `aandrelouis/SemaforoPet` e do tutorial antes de incorporar `Semaforo.ino`, `.fzz` e `.brd`.
-- [ ] Inspecionar `Semaforo 1.0 - fitzing.fzz` e `semaforo.brd` para confirmar o papel do segundo botão e os valores exatos dos resistores dos LEDs.
-- [ ] Compilar e validar em bancada registrando resultados em [testes](docs/testes.md).
+- **Valores dos resistores dos LEDs:** o texto do tutorial lista `1 kΩ` enquanto uma foto anexada mostra `220 Ω`; ambos protegem os LEDs em 5 V (`220 Ω` a `330 Ω` deixa os LEDs mais brilhantes; `1 kΩ` deixa mais suaves).
+
+## Referências e transparência
+
+- [Inventário de anexos e arquivos PCB](docs/inventario.md)
+- [Créditos, fontes e situação de licenças](CREDITOS.md)
+
+> [!NOTE]
+> Validação técnica atual: **Não verificado** neste repositório até o registro dos ensaios na bancada em [docs/testes.md](docs/testes.md).
 
 [Voltar ao catálogo](../../README.md)

@@ -1,34 +1,46 @@
-# Montagem — Display LED
+# Montagem — Display LED matriz 8×32
 
-Estado: **aguardando conferência do esquema original**. Não utilizar esta página isoladamente como mapa de ligação.
+Este guia explica como preparar a ligação física entre o **NodeMCU ESP8266** e a **matriz de LEDs 8×32 (MAX7219)** em protoboard antes de partir para uma placa PCB definitiva.
 
-## Referências
+> [!NOTE]
+> O esquema Fritzing (`displayPET.fzz`) e o layout EAGLE (`DisplayPET.brd`) estão disponíveis na página autenticada do [tutorial original](https://www.instructables.com/Display-LED-Matriz-8x32-Com-NodeMCU/), mas ainda não foram abertos nesta etapa. Use a tabela abaixo junto com a conferência visual do arquivo `.fzz` antes de energizar.
 
-O [tutorial original](https://www.instructables.com/Display-LED-Matriz-8x32-Com-NodeMCU/) referencia o esquema Fritzing `displayPET.fzz`, a placa `DisplayPET.brd` e o pacote `DisplayPET_Eagle_Kicad_3D.tar.gz`. Esses arquivos ainda não foram importados ou inspecionados nesta etapa.
+## Ferramentas e alimentação
 
-## O que está confirmado e o que falta
+- Protoboard, cabos jumper macho-fêmea / macho-macho e cabo micro-USB de dados.
+- Multímetro para conferência de continuidade e tensão antes de ligar.
+- Alimentação: 5 V via USB (ou fonte externa 5 V regulada para a matriz, dependendo do projeto da PCB).
 
-| Elemento | Evidência disponível | Conferência necessária |
-| --- | --- | --- |
-| Seleção do display (CS) | Sketch declara `csPin = D8` (GPIO15 no NodeMCU ESP8266) | Comparar com a conexão CS no esquema `displayPET.fzz` e na placa `DisplayPET.brd` |
-| Quantidade de módulos | Sketch declara quatro módulos (`numberOfHorizontalDisplays = 4`) | Conferir orientação e encadeamento físicos (DIN → DOUT) |
-| Dados e clock (SPI) | Biblioteca `LedControlSPIESP8266.h` / `FC16.h` utiliza SPI de hardware do ESP8266 | Confirmar na biblioteca e no esquema se usa D7 (GPIO13/MOSI) para DIN e D5 (GPIO14/SCK) para CLK |
-| Alimentação e terra | Não definidos nesta documentação | Conferir se o módulo MAX7219 opera alimentado em 5 V (`VIN`/`VU`) ou 3,3 V, a corrente máxima com todos os LEDs acesos e o referenciamento de terra comum |
-| Chave 2 posições (3 pinos) | Listada no tutorial (PT e EN) | Conferir se atua como corte de alimentação ou seleção de estado e qual a capacidade de corrente |
+## Tabela de conexões
 
-## Cuidados de segurança elétrica (a conferir antes de energizar)
+Pela leitura do sketch `DISPLAY_PET.ino` e das bibliotecas `FC16` / `LedControlSPIESP8266`:
 
-1. **Tensão lógica vs. alimentação do MAX7219:** os GPIOs do NodeMCU ESP8266 operam em **3,3 V** e não são garantidamente tolerantes a 5 V, enquanto muitos módulos de matriz MAX7219 especificam alimentação típica de 5 V (`VIH` mínimo de 3,5 V no datasheet do MAX7219). Conferir no esquema e em bancada se o display opera com confiabilidade a partir da lógica de 3,3 V do ESP8266 (ou se há adaptação de nível/alimentação).
-2. **Orçamento de corrente:** uma matriz 8×32 (4 módulos MAX7219 = 256 LEDs) pode exigir pico elevado quando vários LEDs acendem simultaneamente; verificar a capacidade da fonte e do regulador 3,3 V do NodeMCU para não sobrecarregar o regulador interno.
-3. **Pino de boot (`D8` / GPIO15):** no ESP8266, GPIO15 precisa permanecer em nível baixo na inicialização; o pino `CS` do MAX7219 ou eventuais resistores externos não devem mantê-lo em nível alto durante o boot.
+| Pino na matriz MAX7219 | Pino no NodeMCU | GPIO (ESP8266) | Função e observação |
+| --- | --- | --- | --- |
+| `CS` (Load) | `D8` | `GPIO15` | Seleção do display (`const int csPin = D8;` no código) |
+| `DIN` (Data In) | `D7` | `GPIO13` | Dados SPI (`MOSI` hardware do ESP8266 — confirmar no `.fzz`) |
+| `CLK` (Clock) | `D5` | `GPIO14` | Clock SPI (`SCK` hardware do ESP8266 — confirmar no `.fzz`) |
+| `VCC` | `VIN` / `VU` ou `3V3` | — | **Confirmar no `.fzz`:** verificar se a matriz recebe 5 V (`VIN`/`VU`) ou 3,3 V |
+| `GND` | `GND` | — | Referência comum obrigatória entre NodeMCU, matriz e fonte |
+| Chave 2 posições (3 pinos) | — | — | **Confirmar no `.fzz`:** verificar se corta a alimentação da placa/display |
 
-## Roteiro para concluir a montagem documentada
+## Passo a passo da montagem
 
-1. Abrir o arquivo Fritzing e exportar uma imagem legível para `hardware/esquemas/`.
-2. Registrar uma tabela completa de conexões, distinguindo nomes impressos na placa de números GPIO.
-3. Completar alimentação, conectores e materiais de montagem no CSV.
-4. Montar e conferir a continuidade com o circuito desenergizado.
-5. Realizar a primeira energização e registrar resultado no documento de testes.
-6. Fotografar a montagem real, registrando autoria e revisão.
+1. **Posicione os componentes na protoboard:** encaixe o NodeMCU de modo que ambas as fileiras de pinos fiquem acessíveis.
+2. **Confira o sentido da matriz:** o módulo 8×32 possui lado de entrada (`IN`: `VCC`, `GND`, `DIN`, `CS`, `CLK`) e lado de saída (`OUT`). Conecte os fios sempre no lado de **entrada (`IN`)**.
+3. **Ligue os sinais SPI:** conecte `CS` ao pino `D8`, e confira no arquivo `displayPET.fzz` as ligações exatas de `DIN` (`D7`) e `CLK` (`D5`).
+4. **Ligue a alimentação e a chave:** faça a ligação do `GND` comum e do `VCC` conforme o esquema `displayPET.fzz`, incluindo a chave seletora de 2 posições.
+5. **Confira tudo antes de ligar o USB:** verifique com multímetro se não há curto-circuito entre `VCC` e `GND`.
+6. **Opcional — placa PCB:** após validar tudo na protoboard, você pode fabricar a placa usando `DisplayPET.brd` e os arquivos 3D em `DisplayPET_Eagle_Kicad_3D.tar.gz` (anexados no tutorial do Instructables).
 
-As pastas de hardware e imagens devem ser criadas quando os arquivos forem incorporados. Nenhuma pinagem de dados/clock foi presumida.
+## Cuidados de segurança elétrica
+
+> [!WARNING]
+> **Tensão lógica (3,3 V vs. 5 V) e pino de boot (`D8`):**
+> - Os GPIOs do NodeMCU ESP8266 operam em **3,3 V**. Embora muitos módulos MAX7219 aceitem sinais lógicos de 3,3 V quando alimentados a 5 V (ou operem com tensão reduzida), o datasheet do MAX7219 especifica `VIH` mínimo de 3,5 V; confira no `.fzz` como o circuito alimenta o módulo e valide o funcionamento estável em bancada.
+> - Uma matriz 8×32 possui **256 LEDs** (4 módulos MAX7219). Em brilho máximo, o pico de corrente pode ser alto — evite alimentar cargas elevadas pelo pino `3V3` do regulador interno do NodeMCU.
+> - O pino `D8` (`GPIO15`) precisa permanecer em nível baixo durante a inicialização do ESP8266; garanta que o circuito ligado a `CS` não mantenha `D8` forçado em nível alto no boot.
+
+## Arquivos de referência
+
+- Esquema Fritzing e PCB referenciados em [docs/inventario.md](inventario.md).

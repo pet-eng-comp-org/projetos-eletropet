@@ -1,30 +1,35 @@
 # Montagem — Alimentador automático com ATtiny85
 
-Estado: **em elaboração; aguardando inspeção de `RelogioATtiny85.fzz`, `relogio.sch` e `relogio.brd`**. Não utilizar esta página isoladamente como instrução de ligação.
+Este guia explica como inspecionar o esquemático original, preparar a placa com **ATtiny85**, **OLED 0,96"** e **CR2032**, e quais cuidados elétricos observar antes de ligar o **relé** e o **motor *vibracall***.
 
-## Referências
+> [!NOTE]
+> O esquema completo está nos arquivos **`RelogioATtiny85.fzz`**, **`relogio.sch`** (anexado no tutorial EN) e **`relogio.brd`**, disponíveis na página autenticada do Instructables ou na [pasta do Google Drive](https://drive.google.com/drive/folders/1HeXaicl6ardwZr5LtuaeoTvPOFSTYtZ-?usp=sharing). Consulte esses arquivos para confirmar a pinagem exata antes de soldar.
 
-- Tutoriais originais: [PT](https://www.instructables.com/Alimentador-Autom%C3%A1tico-Usando-ATtiny85/) e [EN](https://www.instructables.com/Automatic-Pet-Feeder-Using-AtTiny85/).
-- Arquivos referenciados: `RelogioATtiny85.fzz`, `relogio.sch`, `relogio.brd`, `RelogioATtiny85_PET.png`, `ATtiny85_Relogio.png` e pasta do [Google Drive](https://drive.google.com/drive/folders/1HeXaicl6ardwZr5LtuaeoTvPOFSTYtZ-?usp=sharing).
+## Ferramentas e alimentação
 
-## O que está confirmado e o que falta
+- Protoboard, jumpers, ferro de solda, multímetro e **programador ISP** (ex.: um Arduino Uno configurado como *Arduino as ISP*) para gravar o ATtiny85 antes de encaixá-lo no circuito.
+- Soquete DIP-8 (fortemente recomendado para poder retirar e regravar o ATtiny85 sem dessoldar).
+- Alimentação: pilha botão **CR2032 (3 V)** (confirmar no `relogio.sch` se o relé/motor usa alimentação auxiliar separada).
 
-| Elemento | Evidência disponível | Conferência necessária |
-| --- | --- | --- |
-| Microcontrolador | ATtiny85 (alimentação ~3 V via CR2032) | Conferir encapsulamento (DIP-8 com soquete) e pino de reset (`PB5`) |
-| Display OLED 0,96" | Listado nos tutoriais PT e EN | Confirmar pinos `SDA`/`SCL` no ATtiny85 (`PB0`/`PB2` em USI I2C) em `relogio.sch` |
-| 2 botões de ajuste | Listados nos tutoriais PT e EN | Confirmar pinos conectados e se há pull-up externo |
-| Relé e motor *vibracall* | Citados no Passo 4 do tutorial EN | Confirmar pino de controle, transistor/driver, diodo de proteção (*flyback*) e fonte da carga |
-| Alimentação por CR2032 | Especificada no tutorial EN | Confirmar se a CR2032 alimenta apenas lógica/OLED ou também a bobina do relé/motor |
+## O que conferir no esquemático antes de montar
 
-## Cuidados de segurança elétrica (a conferir antes de montar)
+| Bloco do circuito | O que verificar em `relogio.sch` / `RelogioATtiny85.fzz` |
+| --- | --- |
+| **ATtiny85** | Pinos de alimentação (`VCC` pino 8, `GND` pino 4) e pino `RESET` (`PB5`, pino 1) |
+| **Display OLED 0,96"** | Pinos I2C (`SDA`/`SCL`, tipicamente `PB0`/`PB2` no ATtiny85) e alimentação 3 V |
+| **2× Push buttons** | Pinos digitais de entrada e presença de resistores pull-up/pull-down |
+| **Relé + motor *vibracall*** | Pino de controle no ATtiny85, transistor/driver, diodo de proteção (*flyback*) e fonte da carga |
 
-1. **Capacidade de corrente da pilha CR2032:** uma célula CR2032 possui alta resistência interna e corrente contínua recomendada muito baixa (poucos miliampères). Alimentar diretamente uma bobina de relé ou motor *vibracall* a partir de uma única CR2032 pode causar queda brusca de tensão e reset do ATtiny85; verificar em `relogio.sch` se há alimentação auxiliar separada ou supercapacitor/pilhas para o atuador.
-2. **Carga indutiva (relé e motor):** qualquer bobina de relé ou motor CC ligada ao circuito exige transistor/driver (os pinos do ATtiny85 não devem acionar bobina diretamente) e diodo de roda-livre (*flyback*, ex.: 1N4148/1N4007) contra picos de tensão reversa.
-3. **Pino RESET (`PB5`) e gravação ISP:** evitar soldar o ATtiny85 diretamente na placa sem soquete DIP-8 ou conector ICSP, facilitando regravações sem risco de travar o pino `RESET` por fusíveis incorretos.
+## Passo a passo da montagem
 
-## Roteiro para concluir a montagem documentada
+1. **Baixe e abra `relogio.sch` / `RelogioATtiny85.fzz`** para anotar cada pino do ATtiny85 (DIP-8).
+2. **Monte primeiro em protoboard usando um soquete/jumpers**, testando o ATtiny85 já gravado com o display OLED e os dois botões.
+3. **Verifique a etapa do relé e motor *vibracall*** em bancada, medindo a tensão da CR2032 durante o acionamento.
+4. **Passe para a placa de fenolite ou PCB (`relogio.brd`)** apenas após validar o funcionamento completo na protoboard.
 
-1. Recuperar `relogio.sch`, `relogio.brd` e `RelogioATtiny85.fzz` (via sessão autenticada no Instructables ou Google Drive).
-2. Exportar o esquemático para `hardware/esquemas/` e preencher a tabela completa de pinos e conexões.
-3. Verificar tensão e consumo em bancada antes de montar na placa definitiva.
+## Cuidados de segurança elétrica
+
+> [!WARNING]
+> **Leia antes de montar a etapa do relé/motor:**
+> - **Corrente da pilha CR2032:** uma CR2032 fornece poucos miliampères contínuos e sofre queda rápida de tensão sob pico de carga. Se o relé ou o motor *vibracall* puxarem corrente diretamente da CR2032 sem estágio adequado ou alimentação auxiliar, o ATtiny85 pode reiniciar na hora do disparo. Confira como `relogio.sch` resolve essa alimentação.
+> - **Cargas indutivas exigem driver e diodo *flyback*:** nunca acione uma bobina de relé ou motor diretamente pelo pino do ATtiny85; utilize transistor/driver e diodo de roda-livre (*flyback*) em paralelo com a bobina.
