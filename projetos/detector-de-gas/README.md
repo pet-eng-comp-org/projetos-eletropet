@@ -1,59 +1,54 @@
 # Detector de gás e temperatura
 
-Projeto residencial e didático com ESP-01 (ESP8266) que monitora presença de gases inflamáveis/monóxido de carbono via módulo MQ-9 e temperatura ambiente via sensor DHT11, disparando notificações para celular por meio de webhooks do IFTTT.
+Monte um monitor IoT didático com **ESP-01 (ESP8266)**, sensor de gás **MQ-9** e sensor de temperatura **DHT11** que envia alertas para o celular via webhooks quando detecta gás inflamável na faixa configurada ou temperatura igual ou superior a `40 °C`.
 
-| Campo | Estado |
+| Informação | Detalhe |
 | --- | --- |
-| Documentação | Em elaboração; revisão pendente |
-| Validação técnica | Não verificado |
-| Responsável atual | A definir pelo EletroPET |
-| Preparação documental | 01/12/2026 |
 | Plataforma | Módulo Wi-Fi ESP-01 (ESP8266) |
-| Fontes locais de firmware/CAD | Ainda não importadas |
+| Nível sugerido | Intermediário (ESP-01, regulação 3,3 V e webhooks) |
+| Demonstração em vídeo | [YouTube — Detector de Gás em funcionamento](https://www.youtube.com/watch?v=7A-mquzERpM) |
+| Código e KiCad originais | [andreocunha/Detector_Vazamento_Gas_ESP-01_IFTTT](https://github.com/andreocunha/Detector_Vazamento_Gas_ESP-01_IFTTT) |
+| Tutorial original | [Instructables (PT)](https://www.instructables.com/Detector-De-Vazamento-De-G%C3%A1s-E-Altas-Temperaturas/) · [Instructables (EN)](https://www.instructables.com/Gas-Leak-and-High-Temperatures-Detector/) |
+| Estado neste acervo | Em elaboração; revisão pendente · Validação técnica: Não verificado |
 
 > [!WARNING]
-> **Aviso de segurança:** este é um projeto acadêmico/didático sem certificação metrológica ou de segurança contra incêndio e vazamentos. **Não deve substituir** detectores comerciais certificados em ambientes críticos ou residenciais.
+> **Aviso importante de segurança:** este é um projeto educacional para aprendizado de eletrônica e IoT. Ele **não substitui** detectores comerciais certificados contra vazamento de gás ou incêndio. Não faça testes com chama aberta nem libere gás combustível em ambientes fechados.
 
-## Navegação
+## O que você vai precisar
 
-- [Materiais](materiais.csv)
-- [Montagem e segurança elétrica](docs/montagem.md)
-- [Software, firmware e IFTTT](docs/software.md)
-- [Plano e registro de testes](docs/testes.md)
-- [Inventário de arquivos e pendências](docs/inventario.md)
-- [Créditos e fontes](CREDITOS.md)
+- **1× Módulo Wi-Fi ESP-01 (ESP8266 — 3,3 V)** + gravador USB-UART de 3,3 V
+- **1× Módulo sensor de gás MQ-9** (saída digital `DO`)
+- **1× Sensor de temperatura e umidade DHT11**
+- **1× Regulador de tensão AMS1117 3,3 V** (com capacitores de desacoplamento conforme esquema)
+- **1× Fonte 5 V estabilizada** (>= 500 mA), protoboard, jumpers e eventual divisor de tensão para proteger `GPIO2`
 
-## Funcionamento identificado
+Veja a lista completa em [materiais.csv](materiais.csv).
 
-Pela leitura direta de `gas_alert.ino` no repositório [`andreocunha/Detector_Vazamento_Gas_ESP-01_IFTTT`](https://github.com/andreocunha/Detector_Vazamento_Gas_ESP-01_IFTTT):
+## Passo a passo para replicar
 
-1. No `setup()`, o ESP-01 inicia comunicação serial a `115200` baud, inicializa o sensor DHT11 em `GPIO0` e configura `GPIO2` como entrada digital para o módulo MQ-9, conectando-se em modo estação (`WIFI_STA`) à rede configurada.
-2. No `loop()`, a cada `2500` ms o firmware lê a saída digital do MQ-9 (`digitalRead(2)`): quando o pino vai a `LOW` e `flagGas == 0`, executa `sendAlarmGas()` para disparar o evento `Alerta_Gas` no IFTTT e evita reenvios repetidos enquanto o sinal permanecer em `LOW`.
-3. Em seguida lê a temperatura do DHT11 (`dht.readTemperature()`): se a leitura for válida e `t >= 40` °C com `flagFogo == 0`, executa `sendAlarmFogo()` para disparar o evento `Alerta_Fogo` no IFTTT; quando `t < 40` °C, limpa `flagFogo`.
+1. **Separe os componentes e o gravador:** confira todos os itens (incluindo fonte 5 V e adaptador USB-UART 3,3 V) em [materiais.csv](materiais.csv).
+2. **Monte a alimentação de 3,3 V e os sensores:** ligue o regulador AMS1117, o MQ-9 (`GPIO2`) e o DHT11 (`GPIO0`) seguindo o guia e os cuidados críticos de 3,3 V vs. 5 V em [docs/montagem.md](docs/montagem.md).
+3. **Configure e grave `gas_alert.ino`:** ajuste seu Wi-Fi e sua chave de webhook (ou endpoint alternativo ao IFTTT) e grave no ESP-01 conforme [docs/software.md](docs/software.md).
+4. **Teste em bancada de forma segura:** valide tensão de 3,3 V, boot do ESP-01, leitura do DHT11 e disparo do alarme usando [docs/testes.md](docs/testes.md).
 
-Não houve compilação, calibração do sensor MQ-9 nem teste físico nesta etapa.
+## Como funciona na prática
 
-## Como avançar para a reprodução
+- Ao ligar, o ESP-01 conecta ao Wi-Fi e passa a ler os sensores a cada `2,5` segundos.
+- **Detecção de gás:** quando o comparador digital do módulo MQ-9 vai a nível `LOW` (conforme o limiar ajustado no trimpot da placa), o ESP-01 dispara uma única requisição de alerta (`Alerta_Gas`) até o sinal voltar a `HIGH`.
+- **Alta temperatura:** quando o DHT11 mede `>= 40 °C`, o ESP-01 dispara uma única requisição de alerta (`Alerta_Fogo`) até a temperatura cair abaixo de `40 °C`.
 
-1. Definir com a comissão a licença e a política de consolidação de `andreocunha/Detector_Vazamento_Gas_ESP-01_IFTTT` (incluindo os arquivos KiCad em `GASKicad/`).
-2. Inspecionar `Detector_Vazamento_Gas.fzz`, `detector.brd` e `GASKicad/GAS.sch` para confirmar a alimentação de 5 V vs. 3,3 V, divisor resistivo/proteção de `GPIO2` e resistores de pull-up de boot no ESP-01.
-3. Atualizar a API de `ESP8266HTTPClient` (se compilar em cores recentes), isolar `ssid`, `password` e `key` do IFTTT em arquivo local ignorado pelo Git e avaliar alternativa ao IFTTT Webhooks (atualmente recurso pago no IFTTT).
-4. Executar testes em bancada em ambiente controlado e registrar os resultados em [testes](docs/testes.md).
+## Dicas e pontos de atenção antes de montar
 
-## Limitações e riscos identificados por leitura
+- **Atenção ao nível lógico de 5 V do MQ-9:** o MQ-9 usa aquecedor de `5 V` e normalmente gera `5 V` na saída digital `DO`, enquanto o ESP-01 aceita no máximo **`3,3 V`** nos GPIOs. Confira o esquemático `GASKicad/GAS.sch` e use divisor resistivo/conversor de nível antes de ligar `DO` no `GPIO2`.
+- **Pinos de boot (`GPIO0` e `GPIO2`):** ambos definem o modo de boot do ESP-01 ao ligar; verifique se o sensor MQ-9 (`HIGH` em repouso) e o DHT11 não puxam esses pinos para `LOW` durante a energização.
+- **Webhooks do IFTTT:** o código original envia alertas para `maker.ifttt.com`, porém o recurso Webhooks do IFTTT passou a exigir plano pago na plataforma — veja alternativas em [docs/software.md](docs/software.md).
 
-- **Pinos de boot do ESP-01 (`GPIO0` e `GPIO2`):** o projeto usa `GPIO0` para o DHT11 e `GPIO2` para o MQ-9; ambos precisam estar em nível `HIGH` durante o reset/energização para que o ESP-01 execute o firmware da flash normalmente.
-- **Compatibilidade de tensão (5 V vs. 3,3 V) e aquecedor do MQ-9:** o regulador AMS1117 alimenta o ESP-01 em 3,3 V, mas o MQ-9 requer alimentação de 5 V para seu elemento aquecedor e pode apresentar saída digital em 5 V; a ligação direta em `GPIO2` sem adaptação de nível coloca o ESP8266 em risco.
-- **Dependência de serviço externo (IFTTT Webhooks):** os alertas dependem de acesso à internet, da conta/chave no IFTTT (cujo recurso Webhooks passou a exigir plano pago na plataforma) e usam HTTP sem criptografia (`http://maker.ifttt.com/...`).
-- **Leitura exclusivamente digital do MQ-9:** como o ESP-01 não expõe o pino ADC facilmente, o firmware usa o comparador digital do módulo MQ-9 (limiar ajustado apenas pelo trimpot da placa), sem calibração quantitativa de ppm nem compensação térmica/pré-aquecimento no código.
-- **Sem tratamento de queda de Wi-Fi no `loop()`:** a conexão Wi-Fi é feita apenas no `setup()`.
+## Referências e transparência
 
-## Pendências prioritárias
+- [Inventário completo de arquivos, modelos KiCad e pendências](docs/inventario.md)
+- [Créditos, fontes e situação de licenças](CREDITOS.md)
 
-- [ ] Auditar licenças do repositório externo (inclusive modelos 3D importados em `GASKicad/`).
-- [ ] Conferir esquemático (`GAS.sch`, `Detector_Vazamento_Gas.fzz` e `detector.brd`) quanto a proteção de 3,3 V e boot do ESP-01.
-- [ ] Atualizar `gas_alert.ino` para usar `secrets.h` (ou equivalente) e verificar compatibilidade com core ESP8266 atual.
-- [ ] Definir alternativa de notificação caso o IFTTT Webhooks não esteja disponível.
-- [ ] Executar testes de bancada (comportamento sem rede, leitura DHT11 e disparo seguro do MQ-9).
+> [!NOTE]
+> Validação técnica atual: **Não verificado** neste repositório até o registro dos ensaios na bancada em [docs/testes.md](docs/testes.md).
 
 [Voltar ao catálogo](../../README.md)
