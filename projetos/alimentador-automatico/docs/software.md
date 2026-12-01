@@ -1,17 +1,26 @@
-# Software — Alimentador automático com ATtiny85
+# Software e gravação do ATtiny85 — Alimentador automático
 
-## Situação do código-fonte
+Este guia orienta como preparar a Arduino IDE para gravar microcontroladores **ATtiny85** e o que é necessário recuperar para compilar o projeto original.
 
-O repositório referenciado nos tutoriais ([`https://github.com/andreocunha/AtTiny85_Relogio`](https://github.com/andreocunha/AtTiny85_Relogio)) retornou **HTTP 404** na verificação em `01/12/2026`.
+## 1. Situação do código-fonte
 
-Pelas instruções publicadas nos tutoriais PT e EN:
-- O arquivo principal do sketch chama-se **`attiny85watch.ino`** (informação presente no Passo 3 da versão em inglês).
-- O repositório original incluía **3 pastas de bibliotecas** que deveriam ser copiadas para `Arduino/libraries/` (provavelmente bibliotecas adaptadas para OLED/USI I2C e controle de tempo no ATtiny85; a confirmação depende da recuperação dos arquivos).
-- A programação do ATtiny85 pela Arduino IDE segue o procedimento padrão com programador ISP (os tutoriais referenciam o guia *ATtiny85 Primeiros Passos* do portal Vida de Silício).
-- O tutorial EN informa que os dois botões ajustam o relógio e o código aciona o relé quando o horário atinge `12:00 am` (configurável no código).
+O repositório informado nos tutoriais (`https://github.com/andreocunha/AtTiny85_Relogio`) retornou **HTTP 404** em `01/12/2026`.
 
-## Roteiro de recuperação — ainda não executado
+Pelo tutorial em inglês, sabemos que:
+- O arquivo principal do firmware se chama **`attiny85watch.ino`**.
+- O pacote original trazia **3 pastas de bibliotecas** que devem ser copiadas para `Arduino/libraries/` (bibliotecas de display OLED e relógio/USI I2C compatíveis com ATtiny85).
+- Os dois botões permitem acertar a hora, e o relé é programado para acionar às `12:00 am` no exemplo original (horário ajustável no código).
 
-1. Verificar com antigos integrantes do PET EngComp ou na pasta do [Google Drive](https://drive.google.com/drive/folders/1HeXaicl6ardwZr5LtuaeoTvPOFSTYtZ-?usp=sharing) se há cópia de `attiny85watch.ino` e das 3 bibliotecas originais.
-2. Registrar exatamente o core ATtiny utilizado na Arduino IDE (ex.: `ATTinyCore` ou `damellis/attiny`), clock/fusíveis (ex.: 1 MHz ou 8 MHz interno) e programação via Arduino como ISP.
-3. Compilar e executar os casos descritos em [testes](testes.md).
+## 2. Como configurar a Arduino IDE para o ATtiny85 (via ISP)
+
+Diferente do Arduino Uno, o **ATtiny85** não tem porta USB integrada — você precisa de um **Arduino Uno como gravador ISP** (ou gravador USBasp), seguindo o roteiro citado no tutorial original (*ATtiny85 Primeiros Passos*):
+
+1. Instale o suporte ao ATtiny85 na Arduino IDE (via *Gerenciador de Placas*, adicionando a URL do pacote `ATTinyCore` ou `damellis/attiny`).
+2. Carregue o exemplo **ArduinoISP** (`Arquivo → Exemplos → 11.ArduinoISP → ArduinoISP`) no seu Arduino Uno.
+3. Conecte os pinos ISP do Uno ao ATtiny85 (`D10 → RESET`, `D11 → PB0/MOSI`, `D12 → PB1/MISO`, `D13 → PB2/SCK`, `5V → VCC`, `GND → GND`, além do capacitor de `10 µF` entre `RESET` e `GND` do Arduino Uno).
+4. Em **Ferramentas**, selecione **Placa: ATtiny25/45/85**, **Processador: ATtiny85**, o clock interno (ex.: 1 MHz ou 8 MHz — confirmar após recuperar o código) e **Programador: Arduino as ISP**.
+5. Execute **Gravar Bootloader** (para ajustar os *fuses* de clock na primeira vez) e depois **Carregar usando Programador**.
+
+## 3. Próximo passo para habilitar a compilação
+
+Recuperar `attiny85watch.ino` e as 3 pastas de bibliotecas nos backups do PET EngComp (ou verificar a [pasta do Google Drive](https://drive.google.com/drive/folders/1HeXaicl6ardwZr5LtuaeoTvPOFSTYtZ-?usp=sharing)) e testar a compilação antes de gravar no chip.
