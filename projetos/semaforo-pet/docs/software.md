@@ -1,14 +1,16 @@
 # Software e configuração — SemáforoPet
 
-Este projeto usa apenas funções padrão do Arduino — **não precisa instalar nenhuma biblioteca externa**.
+Este projeto usa apenas funções padrão do Arduino — **não precisa instalar nenhuma biblioteca externa** e o código já está consolidado neste repositório.
 
-## 1. Como obter e gravar o código
+## 1. Como abrir e gravar o código
 
-1. Baixe o arquivo [`Semaforo.ino`](https://github.com/aandrelouis/SemaforoPet/blob/main/Semaforo.ino) no repositório [`aandrelouis/SemaforoPet`](https://github.com/aandrelouis/SemaforoPet).
-2. Salve dentro de uma pasta chamada `Semaforo/` (o nome da pasta deve coincidir com `Semaforo.ino`).
-3. Abra `Semaforo.ino` na **Arduino IDE**.
-4. Em **Ferramentas → Placa**, escolha **Arduino Uno** e selecione a porta serial.
-5. Clique em **Carregar (Upload)**.
+1. Clone o repositório oficial do EletroPET:
+   ```bash
+   git clone https://github.com/pet-eng-comp-org/projetos-eletropet.git
+   ```
+2. Abra [firmware/Semaforo/Semaforo.ino](../firmware/Semaforo/Semaforo.ino) na **Arduino IDE**.
+3. Em **Ferramentas → Placa**, escolha **Arduino Uno** e selecione a porta serial.
+4. Clique em **Carregar (Upload)**.
 
 ## 2. Como o código funciona e como personalizar
 
