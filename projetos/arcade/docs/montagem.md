@@ -1,31 +1,34 @@
 # Montagem — Arcade de jogos antigos
 
-Estado: **em elaboração; aguardando inspeção de `Arcade Schematic.png` e levantamento dimensional do gabinete**.
+Este guia mostra como conectar o joystick e os botões arcade à placa controladora USB (*encoder*), ligar tudo ao **Raspberry Pi** e preparar o gabinete de madeira.
 
-## Referências
+> [!NOTE]
+> O tutorial original traz a imagem esquemática `Arcade Schematic.png` no [Passo 1 do Instructables](https://www.instructables.com/Arcade-De-Jogos-Antigos/) (ainda não importada neste repositório).
 
-- Tutorial original: [Arcade De Jogos Antigos](https://www.instructables.com/Arcade-De-Jogos-Antigos/).
-- Imagem esquemática referenciada no Passo 1: `Arcade Schematic.png` (ainda não incorporada).
+## Ferramentas e alimentação
 
-## Arquitetura de conexões (a confirmar no esquema)
+- Fonte **5 V regulada** compatível com o seu modelo de Raspberry Pi (recomenda-se >= 2 A a 2,5 A para evitar alertas de subtensão ao alimentar o controlador USB).
+- Cabo HDMI (ou adaptador mini-HDMI para HDMI no Raspberry Pi Zero) e adaptador USB OTG se o Raspberry Pi não tiver porta USB-A padrão.
+- Ferramentas de marcenaria (serra copo do diâmetro dos botões, furadeira, parafusos) com uso de EPIs.
 
-| Origem | Destino | Tipo de ligação | Observação |
+## Ligações passo a passo
+
+| Origem | Destino | Conexão | Observação |
 | --- | --- | --- | --- |
-| Microswitches do joystick (Cima, Baixo, Esquerda, Direita) | Entradas direcionais da placa controladora USB | Chicote 2 fios (sinal + GND comum) ou conector 5 pinos | Cada direção conectada individualmente ao encoder USB |
-| Microswitches dos botões arcade | Entradas digitais da placa controladora USB | Chicote 2 fios (contato NA + GND) | Mapear logicamente no primeiro boot do RetroPie |
-| Placa controladora USB | Porta USB do Raspberry Pi | Cabo USB | Se Raspberry Pi Zero, requer adaptador USB OTG / hub alimentado |
-| Saída de vídeo do Raspberry Pi | Monitor | Cabo HDMI (ou mini-HDMI para HDMI no Pi Zero) | Conferir necessidade de adaptador |
-| Fonte de alimentação 5 V | Entrada de energia do Raspberry Pi | Cabo micro-USB | Não alimentar o Raspberry Pi pela USB do monitor se a corrente for insuficiente |
+| Microswitches do joystick (4 direções: Cima, Baixo, Esquerda, Direita) | Entradas direcionais do controlador USB | Chicote de 2 fios por chave (ou conector 5 pinos) | Ligue cada direção em uma entrada separada |
+| Microswitches dos botões arcade | Entradas digitais do controlador USB | Chicote de 2 fios (contato NA + comum) | Os botões podem ser ligados em qualquer entrada livre e mapeados depois no RetroPie |
+| Placa controladora USB | Porta USB do Raspberry Pi | Cabo USB | Para 2 jogadores, use um segundo encoder USB |
+| Saída HDMI do Raspberry Pi | Monitor | Cabo HDMI | Ligue antes de energizar o Raspberry Pi |
+| Fonte 5 V | Entrada de energia do Raspberry Pi | Cabo micro-USB | Não alimente pela porta USB do monitor |
+
+## Passo a passo da montagem
+
+1. **Teste primeiro na bancada (fora da madeira):** conecte o joystick e os botões ao controlador USB, ligue o controlador USB e o monitor ao Raspberry Pi e valide tudo antes de montar a caixa.
+2. **Marque e fure a madeira:** meça o diâmetro exato dos botões (normalmente 28 mm ou 30 mm) e a base metálica do joystick, faça os furos no tampo superior e preveja aberturas de ventilação na caixa.
+3. **Fixe os controles e passe os chicotes:** encaixe os botões, parafuse o joystick por baixo do tampo e conecte os terminais *faston* dos chicotes nos microswitches.
+4. **Organize Raspberry Pi, monitor e fiação interna:** fixe as placas de forma firme, mantendo cabos de força AC (se houver) bem isolados e longe das conexões USB.
 
 ## Cuidados de segurança elétrica e mecânica
 
-1. **Alimentação separada do monitor vs. Raspberry Pi:** utilizar fonte dedicada de 5 V com corrente adequada para evitar quedas de tensão (*undervoltage*) quando o controlador USB e os LEDs (se houver botões iluminados) estiverem conectados.
-2. **Ligação direta em GPIO vs. encoder USB:** caso uma versão futura substitua o controlador USB por ligação direta nos pinos GPIO do Raspberry Pi, lembrar que os GPIOs do Raspberry Pi operam em **3,3 V** (nunca aplicar 5 V de LEDs/alimentação nos pinos de entrada).
-3. **Ventilação e fixação:** prever aberturas de ventilação no gabinete de madeira e fixação firme das fontes e cabos de rede elétrica AC (se o monitor usar alimentação interna).
-4. **Ferramentas de marcenaria:** o corte e a furação da caixa de madeira exigem EPIs e supervisão adequada.
-
-## Roteiro para concluir a montagem documentada
-
-1. Inspecionar `Arcade Schematic.png` e exportar/registrar o diagrama final em `hardware/esquemas/`.
-2. Registrar medidas, diâmetro dos furos dos botões (tipicamente 28 mm ou 30 mm) e lista completa de madeira/ferragens.
-3. Montar em bancada (Raspberry Pi + encoder + botões) antes de instalar no gabinete e executar os testes em [testes](testes.md).
+- Evite usar ligações diretas nos pinos GPIO do Raspberry Pi se já estiver usando encoder USB; se algum dia optar por GPIO direto, lembre-se de que o Raspberry Pi opera em **3,3 V** (nunca aplique 5 V de LEDs de botões nos GPIOs).
+- Mantenha ventilação adequada no gabinete para evitar superaquecimento do Raspberry Pi e da fonte.
